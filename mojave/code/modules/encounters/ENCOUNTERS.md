@@ -95,6 +95,38 @@ Stepping along a line doesn't cross it, and a blocked arrival tile refuses you r
 bullets and thrown items don't cross, and nothing can be shot through it. Sound and mob chases stop at the
 mouth too. Rail lines don't cross pocket mouths.
 
+## Crawlspaces
+
+A space too low to stand in, on any map. Paint `/area/ms13/crawlspace` over it and put a
+`/obj/structure/ms13_crawl_gap` on its first tile, with walls everywhere else.
+
+- **Getting in:** the gap blocks anyone standing, so you lie down first. It's opaque, so the far side stays
+  hidden until you're in it. Small mobs fit without lying down. NPCs won't path in.
+- **Inside:** you can't stand up, the map zooms in 1.5 times past fitting the window and darkens at the edges,
+  and the area has no sunlight, so you only have a dim glow to feel your way by. Bring a light. Leaving lets you
+  get back up, if you didn't choose to stay down.
+- **Gear:** gear larger than the gap's `max_gear`, worn or in hand, won't fit, and power armor never does. Set
+  `max_gear` to `WEIGHT_CLASS_NORMAL` on a tight gap to keep out backpacks and rifles. Gaps always let you
+  out from inside, whatever you've picked up, so nobody can get trapped.
+- **As a pocket entrance:** put a gap on each tile of a mouth and set its `view_depth` to 0. Vehicles can't use it.
+
+A scope used inside still widens the view while it's up, and the close zoom comes back when it's put away.
+The zoom crops the edges of the view, which takes HUD pieces anchored to the view's edge with it, like alerts and
+action buttons. Resizing the window while inside only takes effect the next time you go in.
+
+## Crawling under things
+
+Lying down, you can crawl under tables and vehicle wrecks. Anyone under one can't stand up until they crawl
+out, the map zooms in close like in a crawlspace, and NPCs won't path under. Gear larger than bulky, worn or in hand, won't fit, and neither will power armor: bumping the object says which item is the problem. Someone placed or thrown onto a table stays on
+top of it, and so does anyone moving along tables from there. Under a table, the tabletop draws over you and takes 40% of bullets from more than a tile away.
+
+Set `crawl_under` on a type or a placed object to change what can be crawled under. Low walls, counters, bars,
+conveyor belts, crafting benches, cable reels and dice tables can't. A flipped table can't, and a table won't
+flip with someone under it.
+
+**A hidden way in:** put a pocket mouth on the same tile as a table or a wreck, with `view_depth` at 0. Only
+someone crawling reaches it, and the table gives nothing away. Each tile of the mouth needs its own table.
+
 ## What happens to a level
 
 BYOND can't remove z-levels, so they're reused, and at most 4 exist at once. When a level has had no

@@ -5207,6 +5207,7 @@
 #include "mojave\code\modules\clothing\spacesuits\power_armor.dm"
 #include "mojave\code\modules\clothing\spacesuits\power_armor_modules.dm"
 #include "mojave\code\modules\clothing\spacesuits\power_armor_parts.dm"
+#include "mojave\code\modules\encounters\crawlspaces.dm"
 #include "mojave\code\modules\encounters\encounters.dm"
 #include "mojave\code\modules\encounters\pockets.dm"
 #include "mojave\code\modules\jobs\jobs.dm"
