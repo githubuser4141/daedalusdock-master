@@ -29,7 +29,6 @@
 
 /obj/structure/closet/ms13/grave/Initialize()
 	. = ..()
-	register_context()
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = .proc/on_entered,
 	)
