@@ -43,7 +43,9 @@
 	return TRUE
 
 /obj/item/ammo_casing/proc/tk_firing(mob/living/user, atom/fired_from)
-	return fired_from.loc != user ? TRUE : FALSE
+	// MOJAVE EDIT: a mob firing its own built-in gun passes itself as fired_from. That isn't telekinesis: it was
+	// thrown back a tile by the recoil on every shot, and its rounds could hit it.
+	return fired_from != user && fired_from.loc != user
 
 /obj/item/ammo_casing/proc/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
 	if (!loaded_projectile)
