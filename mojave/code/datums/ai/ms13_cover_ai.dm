@@ -208,6 +208,14 @@
 	var/atom/target = target_key && controller.blackboard[target_key]
 	if(target && ms13_can_see(pawn, target, MS13_AI_SIGHT_RANGE))
 		pawn.RangedAttack(target)
+	// Going to look at a last known spot blocks planning, so it can't notice the enemy coming back into view by
+	// itself: it walked on into them and shoved them about instead of shooting. Seeing one ends the walk.
+	if(!target_key)
+		var/datum/targeting_strategy/targeting = GET_TARGETING_STRATEGY(controller.blackboard[BB_TARGETING_STRATEGY])
+		for(var/mob/living/candidate in view(MS13_AI_SIGHT_RANGE, pawn))
+			if(candidate != pawn && targeting?.can_attack(pawn, candidate, MS13_AI_SIGHT_RANGE))
+				controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, candidate)
+				return BEHAVIOR_PERFORM_COOLDOWN | BEHAVIOR_PERFORM_SUCCESS
 	if(get_dist(pawn, controller.current_movement_target) <= required_distance)
 		return BEHAVIOR_PERFORM_COOLDOWN | BEHAVIOR_PERFORM_SUCCESS
 	return BEHAVIOR_PERFORM_COOLDOWN
