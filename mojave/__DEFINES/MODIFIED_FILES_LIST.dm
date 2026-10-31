@@ -2,6 +2,8 @@
 
 /*
  code/__HELPERS/view.dm,
+ code/datums/components/seethrough.dm,
+ code/datums/components/seethrough_mob.dm,
  code/datums/chatmessage.dm,
  code/datums/actions/mobs/charge.dm,
  code/modules/mapping/reader.dm,

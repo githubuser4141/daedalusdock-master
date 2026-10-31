@@ -103,6 +103,7 @@
 	user_overlay.override = TRUE
 	//Special plane so we can click through the overlay
 	user_overlay.plane = SEETHROUGH_PLANE
+	user_overlay.mouse_opacity = MOUSE_OPACITY_TRANSPARENT // MOJAVE EDIT - the plane is shared, see mojave's plane_master.dm
 
 	//These are inherited, but we already use the atom's loc so we end up at double the pixel offset
 	user_overlay.pixel_x = 0

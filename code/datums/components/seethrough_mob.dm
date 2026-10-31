@@ -69,6 +69,7 @@
 
 	if(clickthrough) //Without this we can click ourselves if there is no other target when seethrough
 		trickery_image.plane = SEETHROUGH_PLANE
+		trickery_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT // MOJAVE EDIT - the plane is shared, see mojave's plane_master.dm
 
 	fool.client.images += trickery_image
 

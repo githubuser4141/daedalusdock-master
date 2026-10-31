@@ -609,3 +609,38 @@ TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/door/civ96/tank)
 /obj/structure/window/ms13_vehicle_wall/solid/door/civ96/tank
 	max_integrity = 2000
 	bullet_damage_ratio = 0.05
+
+#ifdef UNIT_TESTS
+/datum/unit_test/ms13_vehicle_hull_clicks
+	name = "VEHICLES: Hull doors and shutters take real clicks, on a plane the client lets clicks reach"
+
+/datum/unit_test/ms13_vehicle_hull_clicks/Run()
+	var/atom/movable/screen/plane_master/seethrough/shared_master = /atom/movable/screen/plane_master/seethrough
+	if(initial(shared_master.mouse_opacity) == MOUSE_OPACITY_TRANSPARENT)
+		Fail("The plane vehicle hulls are drawn on ignores clicks again.")
+	var/datum/space_level/level = SSmapping.add_new_zlevel("Hull clicks", list())
+	for(var/turf/ground in block(locate(20, 20, level.z_value), locate(50, 50, level.z_value)))
+		ground.ChangeTurf(/turf/open/floor/plating)
+	var/obj/structure/ms13_vehicle_frame/armored_truck_front_left/pivot = allocate(/obj/structure/ms13_vehicle_frame/armored_truck_front_left, locate(35, 35, level.z_value))
+	var/obj/structure/window/ms13_vehicle_wall/solid/door/door
+	var/obj/structure/window/ms13_vehicle_wall/shuttered/shuttered
+	for(var/obj/structure/window/ms13_vehicle_wall/wall as anything in pivot.vehicle.walls)
+		if(istype(wall, /obj/structure/window/ms13_vehicle_wall/solid/door))
+			door = wall
+		else if(istype(wall, /obj/structure/window/ms13_vehicle_wall/shuttered))
+			shuttered = wall
+	var/mob/living/carbon/human/consistent/user = allocate(/mob/living/carbon/human/consistent, locate(25, 25, level.z_value))
+	for(var/from_outside in list(FALSE, TRUE))
+		user.forceMove(from_outside ? get_step(door, door.dir) : get_turf(door))
+		door.close(user)
+		click_wrapper(user, door)
+		if(!door.opened)
+			Fail("Clicking a vehicle door did nothing (from outside: [from_outside]).")
+		user.forceMove(from_outside ? get_step(shuttered, shuttered.dir) : get_turf(shuttered))
+		var/was_closed = shuttered.shutters_closed
+		click_wrapper(user, shuttered)
+		if(shuttered.shutters_closed == was_closed)
+			Fail("Clicking vehicle shutters did nothing (from outside: [from_outside]).")
+	for(var/atom/movable/part as anything in (pivot.vehicle.get_all_parts() | pivot.vehicle.get_manifest()))
+		qdel(part)
+#endif

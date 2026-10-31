@@ -11,6 +11,8 @@ TYPEINFO_DEF(/obj/structure/ms13/bridge)
 	max_integrity = 100
 	layer = ABOVE_OPEN_TURF_LAYER
 	plane = GAME_PLANE
+	// Drawn on a plane above mobs: clicks go through, to whoever is standing on it.
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
 
 	/// Remember initial sprite
@@ -119,6 +121,7 @@ TYPEINFO_DEF(/obj/structure/ms13/bridge_stakes)
 	max_integrity = 100
 	layer = ABOVE_OPEN_TURF_LAYER
 	plane = GAME_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 
 /obj/structure/ms13/bridge_stakes/Initialize(mapload)
