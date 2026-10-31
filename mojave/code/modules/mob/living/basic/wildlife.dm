@@ -444,7 +444,8 @@ GLOBAL_LIST_EMPTY(ms13_wildlife)
 	if(retreating && animal.health >= animal.maxHealth * den.recover_health)
 		retreating = FALSE
 	var/mob/living/attacker = aggressor_ref?.resolve()
-	if(can_hunt(attacker) && (attacker in view(7, animal)))
+	// It knows where the hurt came from: a line of sight, not view(), which loses an attacker standing in the dark.
+	if(can_hunt(attacker) && can_see(animal, attacker, 7))
 		if(retreating || combat_strength(animal, TRUE) < combat_strength(attacker, TRUE))
 			if(job == "escape" && target && get_dist(target, attacker) > get_dist(animal, attacker))
 				return
@@ -548,6 +549,14 @@ GLOBAL_LIST_EMPTY(ms13_wildlife)
 				continue
 			if(!length(SSpathfinder.jps_pathfind_now(pawn, exit, max_steps = 2, mintargetdist = 0, exclude = away_from)))
 				continue
+			// Keep running the same way while it's clear and still gaining ground. A one-tile hop per decision read as
+			// edging back and forth under fire rather than fleeing.
+			var/datum/can_pass_info/pass_info = new(pawn, get_access())
+			for(var/i in 1 to 3)
+				var/turf/further = get_step(exit, direction)
+				if(!isfloorturf(further) || ignored(further) || further.is_blocked_turf(source_atom = pawn) || get_dist(further, away_from) <= get_dist(exit, away_from) || exit.LinkBlockedWithAccess(further, pass_info))
+					break
+				exit = further
 			start_job("escape", exit)
 			return TRUE
 		return FALSE

@@ -961,14 +961,19 @@ TYPEINFO_DEF(/obj/machinery/door/unpowered/ms13/seethrough/frame)
 	for(var/motorised in list(FALSE, TRUE))
 		if(motorised)
 			door.install_motor()
-		if(!controller.choose_patrol(TRUE, get_turf(wolf)) || controller.job_target?.resolve() != door_tile)
+		// Through the gap, and on beyond it while the way stays clear.
+		var/turf/fled_to = controller.choose_patrol(TRUE, get_turf(wolf)) && controller.job_target?.resolve()
+		if(!fled_to || fled_to.y != door_tile.y || fled_to.x < door_tile.x)
 			Fail("A fleeing radroach rejected its only usable door gap (motorised: [motorised]).")
+		var/turf/reached
 		for(var/tick in 1 to 3)
 			controller.process(1)
 			sleep(1 SECONDS)
-			if(get_turf(roach) == door_tile)
+			reached = get_turf(roach)
+			if(reached.x >= door_tile.x)
 				break
-		if(get_turf(roach) != door_tile || !door.density)
+		// The door is the only way east, so anywhere past it on its row means it went under.
+		if(reached.y != door_tile.y || reached.x < door_tile.x || !door.density)
 			Fail("A fleeing radroach did not actually slip under the closed door (motorised: [motorised]).")
 		controller.clear_job()
 		roach.forceMove(origin)
