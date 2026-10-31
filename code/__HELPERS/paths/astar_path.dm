@@ -69,7 +69,7 @@
 	src.skip_first = skip_first
 	src.use_diagonals = use_diagonals
 	src.on_finish = on_finish
-	src.heuristic = heuristic || CALLBACK(src, PROC_REF(generic_heuristic))
+	src.heuristic = heuristic // MOJAVE EDIT: null means generic_heuristic(), called directly rather than through a callback
 
 /datum/pathfind/astar/Destroy(force, ...)
 	. = ..()
@@ -147,6 +147,9 @@
 		open_binary_tree.len--
 
 		var/turf/current_node_turf = current_node.turf
+		// MOJAVE EDIT: a better route to a queued turf queues a new node rather than digging the old one out of the list.
+		if(open_turf_to_node[current_node_turf] != current_node)
+			continue
 		closed[current_node_turf] = ALL
 
 		if(max_steps && current_node.real_dist_from_start > max_steps)
@@ -160,15 +163,15 @@
 		// Scan cardinal turfs for valid movements.
 		for(var/scan_direction in use_diagonals ? all_search_dirs : lateral_search_dirs)
 			var/turf/searching_turf = get_step(current_node_turf, scan_direction)
+			if(!searching_turf)
+				continue
 			var/is_diagonal = ISDIAGONALDIR(scan_direction)
 			if(closed[searching_turf] & scan_direction)
 				continue // Turf is known to be blocked from this direction, skip!
-
-			if(!(is_diagonal ? can_step_diagonal(current_node_turf, searching_turf) : CAN_STEP(current_node_turf, searching_turf, simulated_only, pass_info, avoid)))
-				closed[searching_turf] |= scan_direction
-				continue // Turf cannot be entered, atleast from this direction. Skip!
-
-			// At this point we consider this turf a valid node.
+			// MOJAVE EDIT: a dense wall is dense from every side, so it's ruled out once.
+			if(searching_turf.density && searching_turf.pathing_pass_method == TURF_PATHING_PASS_DENSITY)
+				closed[searching_turf] = ALL
+				continue
 
 			var/datum/astar_node/existing_node = open_turf_to_node[searching_turf]
 
@@ -189,24 +192,29 @@
 				distance_g += 1
 				real_distance += 1
 
-			// If the node already exists, update it to reflect new information. Maybe we found a shorter path to it, or similar.
-			if(existing_node)
-				if(distance_g < existing_node.dist_from_start_g)
-					existing_node.prev_node = current_node
-					existing_node.dist_from_start_g = distance_g
-					existing_node.real_dist_from_start = real_distance
-					existing_node.total_cost_f = distance_g + existing_node.heuristic_h
-					open_binary_tree -= existing_node
-					binary_insert_node(existing_node)
+			// MOJAVE EDIT: nothing past the step budget can still reach the end in time. Unpruned, an unreachable target
+			// had every turf within max_steps searched.
+			if(max_steps && real_distance + steps_left_at_least(searching_turf) > max_steps)
+				continue
+			// No better than the route already queued: skip it before the costly step check below.
+			if(existing_node && distance_g >= existing_node.dist_from_start_g)
 				continue
 
-			// The node isn't known to us so we need to check the heuristic.
-			var/heuristic_h = heuristic.Invoke(searching_turf, end)
-			if(heuristic_h == 0)
+			if(!(is_diagonal ? can_step_diagonal(current_node_turf, searching_turf) : CAN_STEP(current_node_turf, searching_turf, simulated_only, pass_info, avoid)))
 				closed[searching_turf] |= scan_direction
-				continue
+				continue // Turf cannot be entered, atleast from this direction. Skip!
 
-			// Node is not known, create it.
+			var/heuristic_h
+			if(existing_node)
+				heuristic_h = existing_node.heuristic_h
+			else
+				// The node isn't known to us so we need to check the heuristic.
+				heuristic_h = heuristic ? heuristic.Invoke(searching_turf, end) : generic_heuristic(searching_turf, end)
+				if(heuristic_h == 0)
+					closed[searching_turf] |= scan_direction
+					continue
+
+			// A new node, or a better route's copy of a queued one.
 			var/datum/astar_node/new_node = new /datum/astar_node
 			new_node.turf = searching_turf
 			new_node.total_cost_f = distance_g + heuristic_h
@@ -253,20 +261,27 @@
 	return FALSE
 
 
-/// The generic heuristic, euclidean distance.
+/// MOJAVE EDIT: the generic heuristic, a lower bound on the cost to get within mintargetdist of the end: grid distance
+/// moving in four directions, octile with diagonals (no diagonal costs under sqrt(2)). Straight-line distance
+/// undercut both, which widened every search.
 /datum/pathfind/astar/proc/generic_heuristic(turf/searching_turf, turf/end)
-	return max(1, get_dist_euclidean(searching_turf, end)) // MOJAVE EDIT - zero means impassable, including the goal.
+	var/dx = max(0, abs(searching_turf.x - end.x) - mintargetdist)
+	var/dy = max(0, abs(searching_turf.y - end.y) - mintargetdist)
+	var/cost = use_diagonals ? max(dx, dy) + (sqrt(2) - 1) * min(dx, dy) : dx + dy
+	return max(1, cost) // MOJAVE EDIT - zero means impassable, including the goal.
+
+/// MOJAVE EDIT: the fewest steps of real_dist_from_start (a diagonal counts as two) still needed to get within mintargetdist.
+/datum/pathfind/astar/proc/steps_left_at_least(turf/searching_turf)
+	return max(0, abs(searching_turf.x - end.x) - mintargetdist) + max(0, abs(searching_turf.y - end.y) - mintargetdist)
 
 /// Called when we've hit the goal with the node that represents the last tile, then sets the path var to that path so it can be returned by [datum/pathfind/proc/search]
 /datum/pathfind/astar/proc/unwind_path(datum/astar_node/unwind_node)
 	path = new()
-	var/turf/iter_turf = unwind_node.turf
-	path += iter_turf
-
-	var/datum/astar_node/iter_node = unwind_node.prev_node
+	var/datum/astar_node/iter_node = unwind_node
 	while(iter_node)
-		path.Insert(1, iter_node.turf)
+		path += iter_node.turf
 		iter_node = iter_node.prev_node
+	reverse_range(path) // MOJAVE EDIT: built end first and flipped once, rather than inserting at the front each step
 
 	return path
 

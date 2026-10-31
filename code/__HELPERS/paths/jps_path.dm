@@ -1,3 +1,7 @@
+/// MOJAVE EDIT: whether a search with steps_left to go can't reach the goal from turf even in a straight line. Every
+/// move, diagonals included, costs one step, so the straight-line count is get_dist().
+#define JPS_OUT_OF_REACH(turf, steps_left) ((steps_left) < max(0, get_dist(turf, end) - mintargetdist))
+
 /// The JPS Node datum represents a turf that we find interesting enough to add to the open list and possibly search for new tiles from
 /datum/jps_node
 	/// The turf associated with this node
@@ -125,7 +129,7 @@
 
 	while(!open.is_empty() && !path)
 		var/datum/jps_node/current_processed_node = open.pop() //get the lower f_value turf in the open list
-		if(max_steps && (current_processed_node.number_tiles > max_steps))//if too many steps, don't process that path
+		if(max_steps && JPS_OUT_OF_REACH(current_processed_node.tile, max_steps - current_processed_node.number_tiles))
 			continue
 
 		var/turf/current_turf = current_processed_node.tile
@@ -271,15 +275,16 @@
 			if(parent_node) // if this is a direct lateral scan we can wrap up, if it's a subscan from a diag, we need to let the diag make their node first, then finish
 				unwind_path(final_node)
 			return final_node
-		else if(found_turfs[current_turf]) // already visited, essentially in the closed list
-			return
-		else
-			found_turfs[current_turf] = original_turf
 
-		// MOJAVE EDIT: a diagonal's subscan (no parent) is held to the steps its diagonal has left. Unbounded, every
-		// diagonal step scanned sideways to the first obstacle, which on open ground is the map edge.
-		if(steps_taken > (parent_node ? max_steps - parent_node.number_tiles : budget))
+		// MOJAVE EDIT: a diagonal's subscan (no parent) is held to the steps its diagonal has left, and no scan goes on
+		// once the goal is out of reach of the steps left, as nothing further along can get there either. Unbounded,
+		// scans ran to the first obstacle, which on open ground is the map edge.
+		if(JPS_OUT_OF_REACH(current_turf, (parent_node ? max_steps - parent_node.number_tiles : budget) - steps_taken))
 			return
+
+		if(found_turfs[current_turf]) // already visited, essentially in the closed list
+			return
+		found_turfs[current_turf] = original_turf
 
 		var/interesting = FALSE // have we found a forced neighbor that would make us add this turf to the open list?
 
@@ -334,14 +339,14 @@
 			found_turfs[current_turf] = original_turf
 			unwind_path(final_node)
 			return
-		else if(found_turfs[current_turf]) // already visited, essentially in the closed list
-			return
-		else
-			found_turfs[current_turf] = original_turf
 
 		var/budget = max_steps - (parent_node.number_tiles + steps_taken)
-		if(budget < 0)
+		if(JPS_OUT_OF_REACH(current_turf, budget))
 			return
+
+		if(found_turfs[current_turf]) // already visited, essentially in the closed list
+			return
+		found_turfs[current_turf] = original_turf
 
 		var/interesting = FALSE // have we found a forced neighbor that would make us add this turf to the open list?
 		var/datum/jps_node/possible_child_node // otherwise, did one of our lateral subscans turn up something?
@@ -443,3 +448,5 @@
 		if(!iter_object.CanAStarPass(reverse_dir, pass_info))
 			return TRUE
 	return FALSE
+
+#undef JPS_OUT_OF_REACH
