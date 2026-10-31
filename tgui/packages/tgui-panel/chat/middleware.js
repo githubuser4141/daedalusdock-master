@@ -28,8 +28,17 @@ import { selectChat, selectCurrentChatPage } from './selectors';
 // List of blacklisted tags
 const FORBID_TAGS = ['a', 'iframe', 'link', 'video'];
 
+let lastSavedState;
+let lastSavedMessage;
+
 const saveChatToStorage = async (store) => {
   const state = selectChat(store.getState());
+  const newestMessage = chatRenderer.messages[chatRenderer.messages.length - 1];
+  if (state === lastSavedState && newestMessage === lastSavedMessage) {
+    return;
+  }
+  lastSavedState = state;
+  lastSavedMessage = newestMessage;
   const fromIndex = Math.max(
     0,
     chatRenderer.messages.length - MAX_PERSISTED_MESSAGES,
