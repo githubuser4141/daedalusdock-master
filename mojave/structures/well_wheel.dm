@@ -30,7 +30,8 @@ GLOBAL_LIST_EMPTY(water_wells_in_world)
 
 /obj/structure/ms13/well/Destroy(force)
 	GLOB.water_wells_in_world -= src
-	..()
+	STOP_PROCESSING(SSobj, src)
+	return ..()
 
 /obj/structure/ms13/well/process()
 
