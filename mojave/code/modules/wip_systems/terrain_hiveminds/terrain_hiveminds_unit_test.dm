@@ -666,6 +666,8 @@
 	qdel(blocked_door)
 	var/mob/living/simple_animal/chicken/test_corpse = new(claimed_turf)
 	test_corpse.set_stat(DEAD)
+	// The unit's own AI reports on the same cooldown; if it just did, this call would be skipped.
+	COOLDOWN_RESET(test_unit, corpse_report_cooldown)
 	test_unit.find_local_corpses()
 	TEST_ASSERT_EQUAL(live_network.find_reported_corpse(test_worker), test_corpse, "A worker could not retrieve a corpse reported by another network member.")
 	TEST_ASSERT(live_network.claim_corpse(test_corpse, test_worker), "A reported corpse could not be reserved by a worker.")
@@ -1039,6 +1041,10 @@
 	for(var/haunting in 1 to 10)
 		qdel(new /datum/hallucination/ms13_marker(haunted, TRUE, 1))
 	qdel(haunted)
+	// Remaking takes two pulses, so the change can be seen.
+	COOLDOWN_RESET(marker, influence_cooldown)
+	marker.process(1)
+	TEST_ASSERT(!QDELETED(remote_corpse), "A Marker skipped the visible stage of remaking a corpse.")
 	COOLDOWN_RESET(marker, influence_cooldown)
 	marker.process(1)
 	TEST_ASSERT(QDELETED(remote_corpse) && length(marker_network.units) == 1, "An uncontained Marker did not remotely resurrect a corpse away from biomass.")
