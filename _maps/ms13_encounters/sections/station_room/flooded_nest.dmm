@@ -1,0 +1,91 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/obj/effect/ms13_encounter/spawn_point/secret_cache,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+"b" = (
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+"c" = (
+/obj/effect/ms13_encounter/spawn_point/ghoul,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+"d" = (
+/obj/structure/ms13/bonepile,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+"e" = (
+/obj/effect/ms13_encounter/spawn_point/remains,
+/obj/effect/ms13_encounter/spawn_point/loot_junk,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+"f" = (
+/obj/item/paper/ms13{
+	info = "It came up the sump. It came up wearing Dunn.";
+	name = "wet page"
+	},
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/template_noop)
+
+(1,1,1) = {"
+b
+b
+b
+b
+b
+a
+"}
+
+(2,1,1) = {"
+b
+c
+b
+b
+c
+b
+"}
+
+(3,1,1) = {"
+b
+b
+b
+b
+b
+b
+"}
+
+(4,1,1) = {"
+b
+e
+b
+d
+b
+b
+"}
+
+(5,1,1) = {"
+b
+b
+b
+b
+b
+b
+"}
+
+(6,1,1) = {"
+b
+c
+b
+b
+c
+b
+"}
+
+(7,1,1) = {"
+f
+b
+b
+b
+b
+b
+"}

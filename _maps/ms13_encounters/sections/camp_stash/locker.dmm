@@ -1,0 +1,31 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/obj/structure/ms13/trash/wood,
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/template_noop,
+/area/template_noop)
+"c" = (
+/obj/structure/closet/crate/ms13/footlocker,
+/obj/effect/ms13_encounter/spawn_point/loot_gear,
+/turf/template_noop,
+/area/template_noop)
+
+(1,1,1) = {"
+b
+b
+a
+"}
+
+(2,1,1) = {"
+b
+c
+b
+"}
+
+(3,1,1) = {"
+b
+b
+b
+"}

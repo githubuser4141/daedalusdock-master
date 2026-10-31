@@ -615,6 +615,9 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 		var/region_result = cross_surface_region(direction, bypass_cooldown)
 		if(!isnull(region_result))
 			return region_result
+	var/pocket_result = cross_pocket_mouth(direction, bypass_cooldown)
+	if(!isnull(pocket_result))
+		return pocket_result
 	var/incline_result = climb_incline(direction, bypass_cooldown)
 	if(!isnull(incline_result))
 		return incline_result

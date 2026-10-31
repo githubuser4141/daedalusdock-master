@@ -1,0 +1,65 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/obj/effect/ms13_encounter/spawn_point/secret_cache,
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/template_noop,
+/area/template_noop)
+"c" = (
+/obj/structure/chair/ms13/metal,
+/turf/template_noop,
+/area/template_noop)
+"d" = (
+/obj/structure/ms13/barrel/double/yellow/one,
+/obj/structure/ms13/torch,
+/turf/template_noop,
+/area/template_noop)
+"e" = (
+/obj/effect/ms13_encounter/spawn_point/remains,
+/turf/template_noop,
+/area/template_noop)
+"f" = (
+/obj/effect/ms13_encounter/spawn_point/ghoul,
+/turf/template_noop,
+/area/template_noop)
+
+(1,1,1) = {"
+b
+b
+b
+b
+a
+"}
+
+(2,1,1) = {"
+b
+c
+b
+b
+b
+"}
+
+(3,1,1) = {"
+b
+b
+d
+b
+b
+"}
+
+(4,1,1) = {"
+b
+f
+b
+e
+b
+"}
+
+(5,1,1) = {"
+b
+b
+b
+b
+b
+"}

@@ -1,0 +1,84 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/structure/ms13/vehicle_ruin/van,
+/turf/template_noop,
+/area/template_noop)
+"c" = (
+/obj/effect/ms13_encounter/spawn_point/loot_junk,
+/turf/template_noop,
+/area/template_noop)
+"d" = (
+/obj/effect/ms13_encounter/spawn_point/remains,
+/turf/template_noop,
+/area/template_noop)
+"e" = (
+/obj/structure/ms13/vehicle_ruin/coupe,
+/turf/template_noop,
+/area/template_noop)
+"f" = (
+/obj/structure/ms13/trash/glass/basic,
+/turf/template_noop,
+/area/template_noop)
+"g" = (
+/obj/effect/ms13_encounter/spawn_point/secret_cache,
+/turf/template_noop,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+b
+a
+a
+"}
+
+(2,1,1) = {"
+a
+a
+a
+a
+c
+"}
+
+(3,1,1) = {"
+a
+a
+a
+a
+a
+"}
+
+(4,1,1) = {"
+a
+d
+a
+a
+a
+"}
+
+(5,1,1) = {"
+a
+a
+a
+a
+e
+"}
+
+(6,1,1) = {"
+a
+a
+a
+a
+a
+"}
+
+(7,1,1) = {"
+g
+a
+f
+a
+a
+"}
