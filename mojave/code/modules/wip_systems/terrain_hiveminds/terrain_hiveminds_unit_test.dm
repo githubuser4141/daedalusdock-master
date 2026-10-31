@@ -1225,3 +1225,28 @@
 	sleep(1 SECONDS)
 	TEST_ASSERT(isopenturf(get_step(origin, EAST)), "The live bomber explosion did not breach a Mojave dungeon wall.")
 	TEST_ASSERT(QDELETED(victim) || victim.stat == DEAD, "A point-blank bomber cannot kill an unprotected human.")
+
+/datum/unit_test/ms13_hive_long_route
+	name = "MOJAVE SUN: Hive Units Walk A Long Way Round To A Goal Just Behind A Wall"
+
+/datum/unit_test/ms13_hive_long_route/Run()
+	var/datum/space_level/level = SSmapping.add_new_zlevel("Hive long route", list())
+	var/z_level = level.z_value
+	for(var/turf/ground in block(locate(15, 25, z_level), locate(65, 38, z_level)))
+		ground.ChangeTurf(/turf/closed/indestructible/rock/ms13/drought)
+	// Two corridors side by side, joined only at the far end: 3 tiles apart in a line, 83 steps by foot.
+	for(var/turf/ground in block(locate(20, 30, z_level), locate(60, 30, z_level)) + block(locate(20, 33, z_level), locate(60, 33, z_level)) + block(locate(60, 30, z_level), locate(60, 33, z_level)))
+		ground.ChangeTurf(/turf/open/floor/plating)
+	var/datum/ms13_terrain_hivemind/necromorph/network = new
+	allocated += network
+	network.active = TRUE
+	var/mob/living/simple_animal/hostile/ms13/terrain_hivemind/footsoldier/unit = allocate(/mob/living/simple_animal/hostile/ms13/terrain_hivemind/footsoldier, locate(20, 30, z_level), network)
+	unit.toggle_ai(AI_OFF)
+	unit.terrain_dependent = FALSE
+	var/turf/goal = locate(20, 33, z_level)
+	for(var/second in 1 to 45)
+		unit.Goto(goal, unit.move_to_delay, 0, FALSE)
+		sleep(1 SECONDS)
+		if(get_turf(unit) == goal)
+			return
+	Fail("A unit didn't walk an 83 step route: it got to [unit.x],[unit.y].")

@@ -125,7 +125,9 @@
 	if(track_goal && !hive_route_ready(destination))
 		return FALSE
 	approaching_target = FALSE // Random combat dodges would step off the calculated route.
-	var/datum/move_loop/loop = SSmove_manager.jps_move(src, destination, delay = delay, repath_delay = 3 SECONDS, max_path_length = 60, minimum_distance = minimum_distance, simulated_only = FALSE, skip_first = TRUE, flags = MOVEMENT_LOOP_IGNORE_GLIDE)
+	// ponytail: a route longer than this reads as no route at all, and the unit stands still or bashes the nearest wall.
+	// Raising it costs search time on every route that fails. A real fix keeps failed searches from costing the full budget.
+	var/datum/move_loop/loop = SSmove_manager.jps_move(src, destination, delay = delay, repath_delay = 3 SECONDS, max_path_length = 120, minimum_distance = minimum_distance, simulated_only = FALSE, skip_first = TRUE, flags = MOVEMENT_LOOP_IGNORE_GLIDE)
 	if(loop)
 		RegisterSignal(loop, COMSIG_MOVELOOP_POSTPROCESS, PROC_REF(hive_path_step))
 	// add_to_loop returns null when this exact route is already running.

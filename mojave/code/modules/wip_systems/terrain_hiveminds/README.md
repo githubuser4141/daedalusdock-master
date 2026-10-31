@@ -21,7 +21,7 @@ population space (24 units maximum). Tile income is one quarter of the theme's o
 structures are attempted every 12 seconds. Separate generators still supplement core production.
 Finite territory, population and structure caps still intentionally limit spending.
 
-Movement uses the existing throttled JPS pathfinder (60-step search, three-second repath delay).
+Movement uses the existing throttled JPS pathfinder (120-step search, three-second repath delay).
 Units try usable doors and shutters before breaching a blocked route. Established hives also clear
 blocked patrol routes; territory size does not prove that an exit exists. Idle excavation prefers
 walls with open space beyond them. Opened walls refresh an exhausted frontier. Small units reject
