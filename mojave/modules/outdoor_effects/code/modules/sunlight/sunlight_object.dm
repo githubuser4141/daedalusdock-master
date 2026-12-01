@@ -432,7 +432,23 @@ Sunlight System
 				next.ms13_let_in_daylight()
 		if(on_seam)
 			tile.ms13_let_in_daylight()
+			// Open floor straight onto daylit ground: shine the daylight in from there, so it carries into the room.
+			if(!isclosedturf(tile) && room.area_lighting == AREA_LIGHTING_DYNAMIC)
+				for(var/dir in GLOB.cardinals)
+					var/turf/outside = get_step(tile, dir)
+					var/daylight = istype(outside?.loc, /area/ms13) && ms13_daylight_at(outside)
+					if(daylight && !(locate(/obj/effect/abstract/ms13_daylight) in outside))
+						new /obj/effect/abstract/ms13_daylight(outside, daylight)
 		CHECK_TICK
+
+/// Daylight through a doorway or gap. A real light, so walls shade it and doors shut it out as they close.
+/obj/effect/abstract/ms13_daylight
+	light_color = "#fff6e6"
+
+/obj/effect/abstract/ms13_daylight/Initialize(mapload, daylight = 1)
+	. = ..()
+	// Half strength, as a wide opening has one on every tile and they add up. Lighting squares the power.
+	set_light(l_outer_range = 5, l_inner_range = 2, l_power = sqrt(daylight * 0.5))
 
 /// Lights this dynamically lit turf's corners that touch open flat-lit ground, as brightly as that ground is lit.
 /turf/proc/ms13_let_in_daylight()
