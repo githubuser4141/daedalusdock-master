@@ -102,7 +102,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/soft/ms13)
 // Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/assaultron)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 0, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/assaultron
 	name = "assaultron helmet"
@@ -126,7 +126,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/assaultron)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/flight)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/flight
 	name = "brown flight helmet"
@@ -163,7 +163,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/flight)
 	icon_state = "flightred"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bladed)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/bladed
 	name = "bladed helmet"
@@ -186,7 +186,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bladed)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/junk)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/junk
 	name = "junk helmet"
@@ -210,7 +210,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/junk)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/skull)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 10, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/skull
 	name = "radstag skull helmet"
@@ -239,7 +239,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/skull)
 	icon_state = "muffalo"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eyebot)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/eyebot
 	name = "eyebot helmet"
@@ -266,7 +266,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eyebot)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/medical)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/medical
 	name = "medical helmet"
@@ -292,7 +292,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/medical)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/batter)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 5, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/batter
 	name = "batters helmet"
@@ -325,7 +325,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/batter)
 	icon_state = "batterblue"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/hardhat)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 5, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/hardhat
 	name = "hardhat"
@@ -346,7 +346,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/hardhat)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/hardhat/ms13/mining)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 5, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/hardhat/ms13/mining
 	name = "mining hardhat"
@@ -374,7 +374,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/hardhat/ms13/mining)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/welding/ms13)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 75, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 75, ACID = 35)
 
 /obj/item/clothing/head/welding/ms13
 	name = "welding helmet"
@@ -403,7 +403,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/welding/ms13)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/army)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 45, SLASH = 30, LASER = 30, ENERGY = 10, BOMB = 25, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/army
 	name = "army helmet"
@@ -426,7 +426,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/army)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/army/civildefence)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 35, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 20, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/army/civildefence
 	name = "civil defense helmet"
@@ -456,7 +456,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/hooded/ms13/hubologist)
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/banded)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/ms13/hood/banded
 	name = "banded helmet"
@@ -481,7 +481,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/banded)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/plated)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/ms13/hood/plated
 	name = "plated cowl"
@@ -505,7 +505,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/plated)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/cowl)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/ms13/hood/cowl
 	name = "cowl"
@@ -524,7 +524,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/cowl)
 	flags_inv = HIDEEARS|HIDEHAIR
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/inquisitor)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 0, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/ms13/hood/inquisitor
 	name = "inquisitors helm"
@@ -549,7 +549,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/inquisitor)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/ms13/hood/sack
 	name = "sack hood"
@@ -568,7 +568,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack)
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack/padded)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/ms13/hood/sack/padded
 	name = "padded sack hood"
@@ -590,7 +590,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack/padded)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack/metal)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 10, PUNCTURE = 5, SLASH = 30, LASER = 0, ENERGY = 10, BOMB = 0, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/ms13/hood/sack/metal
 	name = "reinforced sack hood"
@@ -612,7 +612,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/sack/metal)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/green)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/ms13/hood/green
 	name = "green hood"
@@ -631,7 +631,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/green)
 	flags_inv = HIDEEARS|HIDEHAIR
 
 TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/hunter)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/ms13/hood/hunter
 	name = "hunter hood"
@@ -657,7 +657,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/hunter)
 // Brimmed Hats //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/sheriff)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/sheriff
 	name = "sheriff's hat"
@@ -675,7 +675,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/sheriff)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/fedora)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/fedora
 	name = "gray fedora"
@@ -713,7 +713,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/fedora)
 	inhand_icon_state = "sheriffhat"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bowler)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/bowler
 	name = "bowler hat"
@@ -731,7 +731,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bowler)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/cowboy)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/cowboy
 	name = "cowboy hat"
@@ -754,7 +754,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/cowboy)
 	icon_state = "cowboyblack"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/prospector)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/prospector
 	name = "prospector's hat"
@@ -776,7 +776,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/prospector)
 	inhand_icon_state = "sheriffhat"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/militia)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/militia
 	name = "militia hat"
@@ -794,7 +794,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/militia)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tricorn)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/tricorn
 	name = "tricorn"
@@ -819,7 +819,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tricorn)
 // Tall Helmet //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tall/regal)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/tall/regal
 	name = "fancy bicorn"
@@ -843,7 +843,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tall/regal)
 	inhand_icon_state = "duster"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tall/tophat)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/tall/tophat
 	name = "top hat"
@@ -898,7 +898,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tall/cone)
 // Caps //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/baseball)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/baseball
 	name = "baseball cap"
@@ -916,7 +916,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/baseball)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/deputy)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 10, PUNCTURE = 10, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/deputy
 	name = "deputy's cap"
@@ -934,7 +934,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/deputy)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/military)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 10, PUNCTURE = 10, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/military
 	name = "military hat"
@@ -967,7 +967,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/military)
 	icon_state = "captaincommie"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/sailor)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/sailor
 	name = "sailor cap"
@@ -985,7 +985,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/sailor)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/postman)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/postman
 	name = "postman hat"
@@ -1003,7 +1003,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/postman)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/police)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 10, PUNCTURE = 10, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/police
 	name = "police hat"
@@ -1021,7 +1021,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/police)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/fisher)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/fisher
 	name = "angler hat"
@@ -1042,7 +1042,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/fisher)
 	desc = "A waterproof angler's hat. About a quarter of what you need to get fishing! The name 'T. bugg' is crudely written on the inside."
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bandanacap)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/bandanacap
 	name = "bandana cap"
@@ -1063,7 +1063,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bandanacap)
 	desc = "A piece of cloth tied around a cap. A sense of gang activity radiates from this hat. The letters and numbers 'MS13' are inscribed on the inside."
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/beret)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/beret
 	name = "gray beret"
@@ -1081,7 +1081,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/beret)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/newsboy)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/newsboy
 	name = "newsboy cap"
@@ -1099,7 +1099,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/newsboy)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/trilby)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/trilby
 	name = "trilby hat"
@@ -1117,7 +1117,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/trilby)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/beanie)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/beanie
 	name = "beanie"
@@ -1152,7 +1152,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/beanie)
 // Misc Hats //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/chef)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/chef
 	name = "chef hat"
@@ -1170,7 +1170,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/chef)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ushanka)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/ushanka
 	name = "ushanka hat"
@@ -1199,7 +1199,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ushanka)
 // Wasteland helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 75, ACID = 0)
+	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 15, ENERGY = 35, BOMB = 20, BIO = 0, FIRE = 75, ACID = 35)
 
 /obj/item/clothing/head/helmet/ms13/metal
 	name = "heavy metal helmet"
@@ -1226,22 +1226,14 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal)
 // Combat Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = MS13_ARMOR_COMBAT
 
 /obj/item/clothing/head/helmet/ms13/combat
 	name = "combat helmet"
 	desc = "A standard pre-war combat helmet. Good overall protection."
 	icon_state = "combathelm"
 	inhand_icon_state = "combathelmet"
-	subarmor = list(SUBARMOR_FLAGS = NONE, \
-                EDGE_PROTECTION = CLASS2_EDGE, \
-                CRUSHING = CLASS2_CRUSH, \
-                CUTTING = CLASS3_CUT, \
-                PIERCING = CLASS3_PIERCE, \
-                IMPALING = CLASS3_STAB, \
-                LASER = CLASS2_LASER, \
-                ENERGY = CLASS2_PLASMA, \
-                FIRE = CLASS3_FIRE)
+	subarmor = MS13_SUBARMOR_COMBAT
 	max_integrity = 325
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR
 	flags_cover = HEADCOVERSEYES // Built in protection from the dust. yippie.
@@ -1269,7 +1261,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat)
 // Special Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tesla)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 55, ENERGY = 20, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/tesla
 	name = "tesla helmet"
@@ -1294,7 +1286,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tesla)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eliteriot)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 65, PUNCTURE = 35, SLASH = 60, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/eliteriot
 	name = "elite riot helmet"
@@ -1321,7 +1313,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eliteriot)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/vaulthelmet)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/vaulthelmet
 	name = "vault security helmet"
@@ -1358,7 +1350,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eliteriot/bountyhunter)
 	//dynamic_fhair_suffix = ""
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/enforcer)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13/enforcer
 	name = "padded black hat and mask"
@@ -1377,7 +1369,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/enforcer)
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal/baron)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/metal/baron
 	name = "\improper Baron's Visage"
@@ -1401,7 +1393,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal/baron)
 	//dynamic_fhair_suffix = ""
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/snowguard)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 10, BOMB = 20, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/snowguard
 	name = "visored helmet"
@@ -1428,7 +1420,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/snowguard)
 // Enviro Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/firehood)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 100, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 100, ACID = 40) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/firehood
 	name = "fireproof hood"
@@ -1468,7 +1460,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/firehood)
 		REMOVE_TRAIT(user, TRAIT_NON_FLAMMABLE, "fire_suit")
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/radiationhood)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 10, PUNCTURE = 5, SLASH = 30, LASER = 30, ENERGY = 10, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/radiationhood
 	name = "radiation suit hood"
@@ -1497,7 +1489,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/radiationhood)
 	AddElement(/datum/element/radiation_protected_clothing)
 
 TYPEINFO_DEF(/obj/item/clothing/head/hooded/ms13/hazmat)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/hooded/ms13/hazmat
 	name = "hazmat hood"
@@ -1534,7 +1526,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/space/ms13)
 // NCR Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ncr)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/ncr
 	name = "\improper NCR infantry helmet"
@@ -1616,7 +1608,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ncr)
                 FIRE = CLASS2_FIRE)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ncr/beret)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/ncr/beret
 	name = "\improper NCR beret"
@@ -1649,7 +1641,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ncr/beret)
 // Legion Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/vexillarius)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 35, PUNCTURE = 5, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/legion/vexillarius
 	name = "vexillarius headdress"
@@ -1670,7 +1662,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/vexillarius)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/recruit)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/legion/recruit
 	name = "\improper Legion recruit helmet"
@@ -1694,7 +1686,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/recruit)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/prime)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/legion/prime
 	name = "\improper Legion prime helmet"
@@ -1718,7 +1710,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/prime)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/veteran)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/helmet/ms13/legion/veteran
 	name = "\improper Legion veteran helmet"
@@ -1742,7 +1734,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/veteran)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/decanus)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/helmet/ms13/legion/decanus
 	name = "\improper Legion recruit decanus helmet"
@@ -1777,7 +1769,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/decanus)
 	icon_state = "leg_decv"
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/centurion)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 35, SLASH = 60, LASER = 15, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/legion/centurion
 	name = "\improper Legion centurion helmet"
@@ -1822,7 +1814,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/scout)
 	flags_inv = HIDEEARS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/explorer)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/legion/explorer
 	name = "\improper Legion explorer hood"
@@ -1845,7 +1837,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/explorer)
 // Brotherhood Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/initiate)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 20, SLASH = 15, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/initiate
 	name = "\improper Brotherhood kevlar helmet"
@@ -1868,7 +1860,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/initiate)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat/bos)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 60, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 20, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/combat/bos
 	name = "\improper Brotherhood combat helmet"
@@ -1910,7 +1902,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat/bos)
 	equip_delay_other = 4 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/cowboy/ranger)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 0, ACID = 0) //No wound armor
 
 /obj/item/clothing/head/helmet/ms13/cowboy/ranger
 	name = "\improper Desert Ranger hat"
@@ -1931,7 +1923,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/cowboy/ranger)
 // Drylander Hoods //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13/drylander
 	name = "base type drylander hood"
@@ -1951,7 +1943,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/hunter)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13/drylander/hunter
 	name = "\improper Drylander hunter hood"
@@ -1972,7 +1964,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/hunter)
 	fov_angle = 60
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/headtaker)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 25, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 25, ACID = 10)
 
 /obj/item/clothing/head/helmet/ms13/drylander/headtaker
 	name = "\improper Drylander Headtaker hood"
@@ -1993,7 +1985,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/headtaker)
 	fov_angle = 60
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/shaman)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13/drylander/shaman
 	name = "\improper Drylander shaman hood"
@@ -2014,7 +2006,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/shaman)
 	fov_angle = 60
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/chief)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 30, PUNCTURE = 10, SLASH = 45, LASER = 30, ENERGY = 10, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/drylander/chief
 	name = "cracked Deathclaw skull helmet"
@@ -2057,7 +2049,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/chief)
 // Mon City Helmets //
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ushanka/mon_city)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13/ushanka/mon_city
 	name = "padded ushanka hat"
@@ -2077,7 +2069,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ushanka/mon_city)
 	fov_angle = 60
 
 TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ushanka/mon_city/basic)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0) //no wound armor
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0) //no wound armor
 
 /obj/item/clothing/head/helmet/ms13/ushanka/mon_city/basic
 	name = "lightly padded ushanka hat"

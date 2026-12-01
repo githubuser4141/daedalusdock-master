@@ -1,3 +1,6 @@
+TYPEINFO_DEF(/obj/item/clothing/under/ms13/ncr)
+	default_armor = MS13_ARMOR_CLOTH
+
 /obj/item/clothing/under/ms13/ncr
 	can_adjust = FALSE
 

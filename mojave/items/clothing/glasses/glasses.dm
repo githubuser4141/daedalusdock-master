@@ -49,6 +49,9 @@
 	tint = 1
 	glass_colour_type = /datum/client_colour/glass_colour/gray
 
+TYPEINFO_DEF(/obj/item/clothing/glasses/ms13/leather)
+	default_armor = MS13_ARMOR_GOGGLES
+
 /obj/item/clothing/glasses/ms13/leather
 	name = "leather goggles"
 	desc = "Thick goggles made from leather. A makeshift solution to keeping things out of your eyes."
@@ -59,6 +62,9 @@
 	name = "sand goggles"
 	desc = "Thick goggles made specifically for keeping sand and dust out of the eyes. A staple of the post-apocalyptic desert."
 	icon_state = "sand_goggles"
+
+TYPEINFO_DEF(/obj/item/clothing/glasses/ms13/metal)
+	default_armor = MS13_ARMOR_GOGGLES_METAL
 
 /obj/item/clothing/glasses/ms13/metal
 	name = "metal goggles"
@@ -76,6 +82,9 @@
 	tint = 1
 	glass_colour_type = /datum/client_colour/glass_colour/gray
 
+TYPEINFO_DEF(/obj/item/clothing/glasses/ms13/goggles)
+	default_armor = MS13_ARMOR_GOGGLES
+
 /obj/item/clothing/glasses/ms13/goggles
 	name = "goggles"
 	desc = "A plain pair of goggles for keeping things out of your eyes."
@@ -88,6 +97,9 @@
 	icon_state = "sunglasses"
 	tint = 1
 	glass_colour_type = /datum/client_colour/glass_colour/gray
+
+TYPEINFO_DEF(/obj/item/clothing/glasses/ms13/welding)
+	default_armor = MS13_ARMOR_GOGGLES_METAL
 
 /obj/item/clothing/glasses/ms13/welding
 	name = "welding goggles"

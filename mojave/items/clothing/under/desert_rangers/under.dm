@@ -1,3 +1,6 @@
+TYPEINFO_DEF(/obj/item/clothing/under/ms13/ranger)
+	default_armor = MS13_ARMOR_UNIFORM
+
 /obj/item/clothing/under/ms13/ranger
 	name = "\improper Ranger fatigues"
 	desc = "A set of fatigues often worn by Desert Rangers."

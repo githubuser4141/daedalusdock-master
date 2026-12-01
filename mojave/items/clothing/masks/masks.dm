@@ -77,6 +77,9 @@
 	name = "gangsters bandana"
 	icon_state = "bandanagrove"
 
+TYPEINFO_DEF(/obj/item/clothing/mask/ms13/bandana/surgical)
+	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 25, FIRE = 0, ACID = 0)
+
 /obj/item/clothing/mask/ms13/bandana/surgical
 	name = "surgical mask"
 	desc = "A mask used by doctors to keep blood out of their mouth and nose."
@@ -162,6 +165,9 @@
 	icon_state = "bos_hood"
 	inhand_icon_state = "bos_hood"
 	flags_inv = HIDEHAIR
+
+TYPEINFO_DEF(/obj/item/clothing/mask/gas/ms13)
+	default_armor = MS13_ARMOR_GASMASK
 
 /obj/item/clothing/mask/gas/ms13
 	name = "gas mask"

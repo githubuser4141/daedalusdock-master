@@ -13,6 +13,9 @@
 	. = ..()
 	AddElement(/datum/element/world_icon, null, icon, 'mojave/icons/objects/clothing/clothing_inventory/gloves_inventory.dmi')
 
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/winter)
+	default_armor = MS13_ARMOR_GLOVES_LIGHT
+
 /obj/item/clothing/gloves/ms13/winter
 	name = "brown winter gloves"
 	desc = "A plain pair of brown winter gloves. Nice and warm."
@@ -24,6 +27,9 @@
 	desc = "A pair of dark winter gloves. Nice and warm."
 	icon_state = "winterglovesblack"
 	inhand_icon_state = "winterglovesblack"
+
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/baseball)
+	default_armor = MS13_ARMOR_GLOVES_LIGHT
 
 /obj/item/clothing/gloves/ms13/baseball
 	name = "baseball glove"
@@ -37,11 +43,17 @@
 	icon_state = "fingerless"
 	inhand_icon_state = "bgloves"
 
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/leather)
+	default_armor = MS13_ARMOR_GLOVES_LIGHT
+
 /obj/item/clothing/gloves/ms13/leather
 	name = "leather gloves"
 	desc = "A pair of brown leather gloves. They don't look pretty, but they'll keep your hands protected."
 	icon_state = "leather"
 	inhand_icon_state = "bgloves"
+
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/military)
+	default_armor = MS13_ARMOR_GLOVES_MIL
 
 /obj/item/clothing/gloves/ms13/military
 	name = "military gloves"
@@ -49,11 +61,17 @@
 	icon_state = "military"
 	inhand_icon_state = "bgloves"
 
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/vault)
+	default_armor = MS13_ARMOR_GLOVES_MIL
+
 /obj/item/clothing/gloves/ms13/vault
 	name = "padded vault gloves"
 	desc = "Rugged gloves used for an assortment of reasons, often found in old pre-war vaults. Usually being worn."
 	icon_state = "vaultgloves"
 	inhand_icon_state = "vaultgloves"
+
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/nitrile)
+	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 25, FIRE = 0, ACID = 10)
 
 /obj/item/clothing/gloves/ms13/nitrile
 	name = "nitrile gloves"
@@ -61,17 +79,26 @@
 	icon_state = "nitrile"
 	inhand_icon_state = "winterglovesbrown" //placeholder LOL!
 
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/bos)
+	default_armor = MS13_ARMOR_GLOVES_HEAVY
+
 /obj/item/clothing/gloves/ms13/bos
 	name = "\improper BoS combat gloves"
 	desc = "A pair of hardwearing combat gloves, issued to Brotherhood soldiers."
 	icon_state = "bos_gloves"
 	inhand_icon_state = "bos_gloves"
 
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/ncr)
+	default_armor = MS13_ARMOR_GLOVES_MIL
+
 /obj/item/clothing/gloves/ms13/ncr
 	name = "\improper NCR gloves"
 	desc = "A pair of standard issue NCR gloves, the palm of it offers great grip."
 	icon_state = "ncr_standard_gloves"
 	inhand_icon_state = "ncr_standard_gloves"
+
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/ranger)
+	default_armor = MS13_ARMOR_GLOVES_MIL
 
 /obj/item/clothing/gloves/ms13/ranger
 	name = "\improper Desert Ranger patrol gloves"
@@ -83,6 +110,9 @@
     name = "generic Legion gloves"
     desc = "Generic gloves worn by Legionaries."
     icon_state = "leg_tanwraps"
+
+TYPEINFO_DEF(/obj/item/clothing/gloves/ms13/legion/bracers)
+	default_armor = MS13_ARMOR_GLOVES_MIL
 
 /obj/item/clothing/gloves/ms13/legion/bracers
     name = "wrist bracers"

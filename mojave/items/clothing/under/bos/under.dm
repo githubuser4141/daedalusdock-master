@@ -1,3 +1,6 @@
+TYPEINFO_DEF(/obj/item/clothing/under/ms13/bos)
+	default_armor = MS13_ARMOR_UNIFORM
+
 /obj/item/clothing/under/ms13/bos
 	name = "\improper BoS uniform"
 	desc = "A padded jumpsuit originally intended for use under power armor, but now worn by the Brotherhood as a general-purpose uniform."

@@ -33,11 +33,17 @@
 	icon_state = "crudetreads"
 	inhand_icon_state = "rag"
 
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/tan)
+	default_armor = MS13_ARMOR_UNIFORM
+
 /obj/item/clothing/shoes/ms13/tan
 	name = "tan leather shoes"
 	desc = "A pair of tanned leather shoes."
 	icon_state = "tan"
 	inhand_icon_state = "tan"
+
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/brownie)
+	default_armor = MS13_ARMOR_UNIFORM
 
 /obj/item/clothing/shoes/ms13/brownie
 	name = "brown leather shoes"
@@ -50,6 +56,9 @@
 	desc = "A pair of fancy black shoes."
 	icon_state = "fancy"
 	inhand_icon_state = "fancy"
+
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/winter)
+	default_armor = MS13_ARMOR_BOOTS_LIGHT
 
 /obj/item/clothing/shoes/ms13/winter
 	name = "brown winter boots"
@@ -65,6 +74,9 @@
 	icon_state = "winterbootsblack"
 	inhand_icon_state = "winterbootsblack"
 
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/cowboy)
+	default_armor = MS13_ARMOR_BOOTS_LIGHT
+
 /obj/item/clothing/shoes/ms13/cowboy
 	name = "cowboy boots"
 	desc = "A pair of cowhide boots with spurs that jingle, jangle, jingle."
@@ -73,12 +85,18 @@
 	strip_delay = 40
 	storage_type = /datum/storage/ms13/shoes
 
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/explorer)
+	default_armor = MS13_ARMOR_BOOTS_MIL
+
 /obj/item/clothing/shoes/ms13/explorer
 	name = "explorer boots"
 	desc = "A rugged pair of boots great for explorers of the wastes. They can take you almost anywhere."
 	icon_state = "explorer"
 	strip_delay = 40
 	storage_type = /datum/storage/ms13/shoes
+
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/military)
+	default_armor = MS13_ARMOR_BOOTS_MIL
 
 /obj/item/clothing/shoes/ms13/military
 	name = "military boots"
@@ -94,6 +112,9 @@
 	desc = "Tight-fit vault-tec branded boots. Built for style and conditioned for the worst."
 	icon_state = "vaultboots"
 	inhand_icon_state = "vaultboots"
+
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/military/diesel)
+	default_armor = MS13_ARMOR_BOOTS_HEAVY
 
 /obj/item/clothing/shoes/ms13/military/diesel
 	name = "black diesel boots"
@@ -149,6 +170,9 @@
 	desc = "A pair of cleats, often sported by mobility focused Legionaries."
 	icon_state = "leg_cleats"
 	inhand_icon_state = "legionmetal"
+
+TYPEINFO_DEF(/obj/item/clothing/shoes/ms13/military/bos)
+	default_armor = MS13_ARMOR_BOOTS_HEAVY
 
 /obj/item/clothing/shoes/ms13/military/bos
 	name = "\improper BoS combat boots"

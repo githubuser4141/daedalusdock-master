@@ -23,7 +23,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13)
 	AddElement(/datum/element/world_icon, null, icon, 'mojave/icons/objects/clothing/clothing_inventory/suits_inventory.dmi')
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0,  FIRE = 0, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/toggle/ms13
 	name = "generic ms13 toggleable"
@@ -136,7 +136,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13)
 	icon_state = "veteran_coat_b"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/veteran_coat/reinf)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/ms13/veteran_coat/reinf
 	name = "reinforced veteran coat"
@@ -159,7 +159,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/veteran_coat/reinf)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/ljacket/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/ms13/ljacket/reinforced
 	name = "reinforced leather jacket"
@@ -206,7 +206,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/ljacket/reinforced)
 	icon_state = "winterjacketorange"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/orange/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/orange/reinforced
 	name = "reinforced orange winter jacket"
@@ -228,7 +228,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/orange/reinforced)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/orange/armored)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/orange/armored
 	name = "armored orange winter jacket"
@@ -255,7 +255,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/orange/armored)
 	icon_state = "winterjacketbrown"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/brown/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/brown/reinforced
 	name = "reinforced brown jacket"
@@ -277,7 +277,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/brown/reinforced)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/brown/armored)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/brown/armored
 	name = "armored brown jacket"
@@ -304,7 +304,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/brown/armored)
 	icon_state = "winterjacketblue"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/blue/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/blue/reinforced
 	name = "reinforced blue winter jacket"
@@ -326,7 +326,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/blue/reinforced)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/blue/armored)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/blue/armored
 	name = "armored blue winter jacket"
@@ -353,7 +353,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/blue/armored)
 	icon_state = "winterjacketblack"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/black/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/black/reinforced
 	name = "reinforced black winter jacket"
@@ -375,7 +375,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/black/reinforced)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/black/armored)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/black/armored
 	name = "armored black winter jacket"
@@ -605,7 +605,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/black/armored)
                 FIRE = 0)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/trench/black/reinf)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 30, LASER = 15, ENERGY = 10, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/ms13/trench/black/reinf
 	name = "reinforced black trenchcoat"
@@ -628,7 +628,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/trench/black/reinf)
 	////storage_type = null
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/trench/black/armored)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/ms13/trench/black/armored
 	name = "armored black trenchcoat"
@@ -670,7 +670,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/trench/black/armored)
 	////storage_type = /datum/storage/ms13/suit/large
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/duster/reinforced)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 10, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/ms13/duster/reinforced
 	name = "reinforced duster"
@@ -717,7 +717,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/duster/reinforced)
 // labcoats //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/toggle/labcoat/ms13)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/toggle/labcoat/ms13
 	name = "doctor's coat"
@@ -741,7 +741,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/labcoat/ms13)
 	equip_delay_other = 3 SECONDS
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/vaultlab)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/ms13/vaultlab
 	name = "vault lab coat"
@@ -807,7 +807,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/hooded/ms13/hubologist)
 	////storage_type = /datum/storage/ms13/suit/large
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/hunter)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/suit/ms13/drylander/hunter
 	name = "\improper Drylander hunter padded robes"
@@ -827,7 +827,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/hunter)
 	////storage_type = /datum/storage/ms13/suit/med
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/headtaker)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/ms13/drylander/headtaker
 	name = "\improper Drylander Headtaker padded robes"
@@ -869,7 +869,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/headtaker)
 	icon_state = "dry_bando"
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/chief)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/suit/ms13/drylander/chief
 	name = "\improper Drylander chieftain robes"
@@ -1011,7 +1011,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/chief)
 // goldman //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/ms13/goldman)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 10, ACID = 0)
+	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 5, BIO = 0, FIRE = 10, ACID = 0)
 
 /obj/item/clothing/suit/ms13/goldman
 	name = "base type goldman suit"

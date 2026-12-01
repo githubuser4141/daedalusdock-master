@@ -1,3 +1,6 @@
+TYPEINFO_DEF(/obj/item/clothing/neck/cloak/ms13)
+	default_armor = MS13_ARMOR_CLOTH
+
 /obj/item/clothing/neck/cloak/ms13
 	name = "brown cloak"
 	desc = "This shouldn't really exist"
@@ -7,6 +10,9 @@
 	inhand_icon_state = "qmcloak"
 	equip_delay_self = 1 SECONDS
 	equip_delay_other = 2 SECONDS
+
+TYPEINFO_DEF(/obj/item/clothing/neck/cloak/ms13/shawl)
+	default_armor = MS13_ARMOR_UNIFORM
 
 /obj/item/clothing/neck/cloak/ms13/shawl
 	name = "leather shawl"
