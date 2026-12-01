@@ -1517,7 +1517,6 @@
 /obj/structure/bed/ms13/bedframe/cot,
 /obj/structure/bed/ms13/mattress/stale,
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
-/obj/effect/landmark/start/ms13/goldman_roadrun,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "eW" = (
@@ -1713,6 +1712,12 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/desert)
+"fD" = (
+/obj/structure/ms13/rug/red,
+/obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
+/obj/effect/landmark/start/ms13/mp_medic,
+/turf/open/floor/wood/ms13/wide,
+/area/ms13/town)
 "fE" = (
 /obj/structure/ms13/skeleton,
 /obj/effect/spawner/random/ms13/drugs/prewar,
@@ -1945,7 +1950,6 @@
 	dir = 1
 	},
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
-/obj/effect/landmark/start/ms13/goldman_ringleader,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "gq" = (
@@ -3340,6 +3344,14 @@
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
+"kO" = (
+/obj/structure/ms13/rug{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
+/obj/effect/landmark/start/ms13/milpolice,
+/turf/open/floor/wood/ms13/wide,
+/area/ms13/town)
 "kP" = (
 /obj/machinery/light/ms13{
 	dir = 1
@@ -3960,6 +3972,11 @@
 	},
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
 /turf/open/floor/ms13/concrete,
+/area/ms13/town)
+"mY" = (
+/obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
+/obj/effect/landmark/start/ms13/milpolice,
+/turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "mZ" = (
 /obj/machinery/ms13/terminal/wall{
@@ -5061,7 +5078,6 @@
 /obj/structure/bed/ms13/mattress/stale,
 /obj/structure/ms13/wall_decor/cross,
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
-/obj/effect/landmark/start/ms13/goldman_roadrun,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "qs" = (
@@ -5716,7 +5732,6 @@
 	dir = 1
 	},
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
-/obj/effect/landmark/start/ms13/goldman_ringleader,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "sx" = (
@@ -6083,10 +6098,8 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "tI" = (
-/obj/structure/bed/ms13/bedframe/cot,
-/obj/structure/bed/ms13/mattress/stale,
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
-/obj/effect/landmark/start/ms13/goldman_ringleader,
+/obj/effect/landmark/start/ms13/lieutenant,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "tJ" = (
@@ -6894,7 +6907,7 @@
 /obj/structure/chair/ms13/overlaypickup/plastic{
 	dir = 4
 	},
-/obj/effect/landmark/start/ms13/goldman_ringleader,
+/obj/effect/landmark/start/ms13/lieutenant,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "wf" = (
@@ -7244,6 +7257,11 @@
 	pixel_y = 4
 	},
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
+/turf/open/floor/wood/ms13/wide,
+/area/ms13/town)
+"xh" = (
+/obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
+/obj/effect/landmark/start/ms13/mp_sergeant,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "xj" = (
@@ -11004,7 +11022,6 @@
 /obj/effect/mapping_helpers/sunlight/pseudo_roof_setter/wood,
 /obj/structure/bed/ms13/bedframe/cot,
 /obj/structure/bed/ms13/mattress/old,
-/obj/effect/landmark/start/ms13/goldman_roadrun,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "JG" = (
@@ -17394,7 +17411,7 @@ qi
 bf
 eh
 gi
-tI
+eV
 no
 bf
 bf
@@ -17798,10 +17815,10 @@ qi
 cS
 KL
 SC
-SC
+tI
 SC
 Fi
-SC
+tI
 sw
 bf
 wd
@@ -18591,13 +18608,13 @@ qi
 qi
 JH
 aJ
-vD
+kO
 en
 SC
 SC
 nL
 SC
-SC
+mY
 SC
 SC
 rx
@@ -19399,13 +19416,13 @@ qi
 qi
 WS
 qr
-FH
+fD
 SC
 Fi
 YV
 SC
 pO
-SC
+xh
 SC
 vX
 rx
@@ -20210,7 +20227,7 @@ qi
 qi
 WS
 JF
-SC
+mY
 SC
 rx
 ip
@@ -33718,11 +33735,11 @@ MG
 MG
 MG
 MG
+MG
 qi
 qi
-qi
-qi
-qi
+MG
+MG
 qi
 qi
 qi
@@ -33920,14 +33937,14 @@ MG
 MG
 MG
 MG
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 qi
 qi
 qi
@@ -34122,14 +34139,14 @@ MG
 MG
 MG
 MG
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 qi
 qi
 qi
@@ -34324,14 +34341,14 @@ MG
 MG
 MG
 MG
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 qi
 qi
 qi
@@ -34526,14 +34543,14 @@ MG
 MG
 MG
 MG
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 qi
 qi
 qi
@@ -34728,14 +34745,14 @@ MG
 MG
 MG
 MG
-qi
 MG
 MG
 MG
 MG
 MG
 MG
-qi
+MG
+MG
 qi
 qi
 qi
@@ -34937,7 +34954,7 @@ MG
 MG
 MG
 MG
-qi
+MG
 qi
 qi
 qi
@@ -35139,7 +35156,7 @@ MG
 MG
 MG
 MG
-qi
+MG
 qi
 qi
 qi
@@ -35341,7 +35358,7 @@ MG
 MG
 MG
 MG
-qi
+MG
 qi
 qi
 qi
@@ -35543,7 +35560,7 @@ MG
 MG
 MG
 MG
-ip
+MG
 qi
 qi
 qi
@@ -37764,10 +37781,10 @@ MG
 MG
 MG
 MG
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
 qi
 qi
 qi
@@ -37958,22 +37975,22 @@ qi
 qi
 qi
 qi
-qi
-qi
-qi
-qi
-qi
 MG
 MG
 MG
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 SP
 SP
 qi
@@ -38160,20 +38177,20 @@ qi
 qi
 qi
 qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 Xk
 Xk
 TN
@@ -38362,20 +38379,20 @@ qi
 qi
 qi
 qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-zv
-qi
-qi
-qi
-qi
-qi
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 rV
 Vu
 TN
@@ -38564,16 +38581,16 @@ qi
 qi
 qi
 qi
-qi
-qi
-qi
-qi
-qi
-qi
-qi
-zv
-zv
-zv
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
+MG
 NR
 NR
 NR

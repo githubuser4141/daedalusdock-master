@@ -5,18 +5,15 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "ab" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 6
 	},
-/obj/item/stack/sheet/ms13/wood/plank,
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
+/obj/structure/ms13/barricade,
+/obj/structure/ms13/barricade{
 	dir = 8
 	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "ac" = (
 /obj/structure/ms13/barrel/quadruple/red/two,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -36,9 +33,18 @@
 /turf/open/floor/ms13/metal/plate,
 /area/ms13/underground/mountain_bunker)
 "ag" = (
-/obj/effect/spawner/random/ms13/food/trash,
+/obj/structure/cable/smart_cable/color/yellow,
+/obj/machinery/power/ms13_rail_feeder{
+	dir = 2
+	},
+/obj/structure/ms13_rail/blast_door,
+/obj/structure/ms13_vehicle_frame/tram/blast_door{
+	id_tag = "bos_blast_mines";
+	id = "bos_blast_mines"
+	},
+/obj/structure/ms13/cable/red/splice,
 /turf/open/floor/ms13/tile/full/white,
-/area/ms13/desert)
+/area/ms13/underground/mountain_bunker)
 "ah" = (
 /obj/structure/table/ms13/no_smooth/counter/wood,
 /obj/structure/ms13/wall_decor/calendar,
@@ -105,20 +111,48 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "ay" = (
-/obj/structure/table/ms13/metal/grate,
-/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
-/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
-/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/structure/railing/ms13/solo,
+/turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
+"az" = (
+/obj/effect/mob_spawn/corpse/human/ms13/nomad,
+/obj/machinery/power/apc/ms13/directional{
+	pixel_y = 22;
+	dir = 1
+	},
+/obj/machinery/light/ms13{
+	dir = 1
+	},
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
+/turf/open/floor/ms13/concrete/cable/node{
+	dir = 4
+	},
+/area/ms13/underground/mountain)
 "aF" = (
 /obj/effect/turf_decal/ms13/covering/tiles/white,
 /turf/closed/wall/ms13/concrete,
 /area/ms13/town)
 "aH" = (
-/obj/structure/sign/warning/electricshock,
-/turf/closed/wall/ms13/vault,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = -9;
+	density = 0
+	},
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = 7;
+	density = 0
+	},
+/obj/effect/spawner/random/ms13/crafting/lowrandom,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/lowrandom,
+/obj/machinery/light/ms13/bulb{
+	dir = 8
+	},
+/turf/open/floor/ms13/concrete/small,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "aI" = (
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = 5;
@@ -257,14 +291,26 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"bm" = (
+/obj/structure/ms13/toilet,
+/obj/machinery/light/ms13/bulb{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "bn" = (
 /obj/structure/ms13/barrel/quadruple/yellow/one,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "bs" = (
-/obj/structure/ms13/cave_decor/boards/drought/westeast,
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/obj/machinery/door/airlock/ms13/brotherhood{
+	dir = 4
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "bt" = (
 /obj/structure/ms13/cable/red/splice,
 /obj/structure/ms13_hivemind/core/marker,
@@ -298,16 +344,23 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/underground/mountain)
 "bD" = (
-/obj/structure/ms13/barricade{
-	dir = 4
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = 7;
+	density = 0
 	},
-/obj/structure/ms13/bars/rusty{
-	dir = 4
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = -9;
+	density = 0
 	},
-/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/effect/spawner/random/ms13/crafting/refined,
+/obj/effect/spawner/random/ms13/crafting/refined,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/lowrandom,
+/turf/open/floor/ms13/concrete/small,
 /area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+	name = "Brotherhood Tram";
+	requires_power = 1
 	})
 "bG" = (
 /mob/living/basic/ms13/ghoul/brown,
@@ -329,19 +382,10 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "bL" = (
-/obj/machinery/light/ms13/bulb{
-	dir = 1
-	},
-/obj/machinery/ms13/substation,
-/obj/structure/ms13/bars/rusty{
-	dir = 4
-	},
-/obj/structure/ms13/barricade,
-/obj/structure/ms13/cable/red/curve,
+/obj/structure/ms13/trash/books/pile_alt,
+/obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "bO" = (
 /obj/structure/ms13/cable/red/curve{
 	pixel_y = 0;
@@ -374,19 +418,17 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "ca" = (
-/obj/structure/railing/ms13/solo/industrial,
-/turf/open/floor/ms13/tile/full/navy,
+/turf/open/floor/ms13/tile/long,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
 	})
-"cb" = (
-/obj/structure/closet/ms13/wall/firstaid,
-/obj/effect/spawner/random/ms13/medical/lowrandom,
-/obj/effect/spawner/random/ms13/guaranteed/medical/lowrandom,
-/obj/effect/landmark/start/ms13/initiate,
-/turf/open/floor/ms13/tile,
-/area/ms13/underground/mountain_bunker)
+"cd" = (
+/obj/machinery/light/ms13{
+	dir = 4
+	},
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "ce" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact/army,
 /obj/effect/spawner/random/ms13/power_armor/parts,
@@ -440,12 +482,10 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "ct" = (
-/mob/living/simple_animal/hostile/ms13/radscorpion/desert,
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 8
-	},
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/machinery/light/ms13,
+/obj/structure/chair/stool/blue/directional/north,
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker)
 "cu" = (
 /obj/structure/closet/crate/ms13/woodcrate,
 /obj/effect/spawner/random/ms13/guaranteed/crafting/electrical,
@@ -469,15 +509,10 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "cx" = (
-/obj/machinery/light/ms13/bulb/industrial{
-	dir = 8
-	},
-/obj/machinery/power/apc/unlocked/ms13/west,
-/obj/structure/ms13/cable/red/splice{
-	dir = 8
-	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/ms13_rail/blast_door,
+/obj/structure/ms13_rail/blast_door/stop,
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain_bunker)
 "cz" = (
 /obj/structure/railing/ms13/solo{
 	dir = 4
@@ -574,7 +609,10 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "cY" = (
-/turf/open/floor/ms13/tile/full/white,
+/obj/structure/ms13/toilet{
+	pixel_y = 7
+	},
+/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -696,6 +734,23 @@
 	},
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
+"dB" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/old{
+	pixel_x = -2;
+	pixel_y = -12
+	},
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
+/obj/structure/ms13/cable/red{
+	dir = 1
+	},
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "dC" = (
 /obj/machinery/door/unpowered/ms13/metal{
 	dir = 4
@@ -708,13 +763,6 @@
 /obj/effect/spawner/random/ms13/melee/lowrandom,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
-"dF" = (
-/obj/effect/spawner/random/ms13/food/trash,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
 "dG" = (
 /obj/structure/ms13/cave_decor/boards/mammoth/northsouth,
 /mob/living/basic/ms13/hostile_animal/molerat,
@@ -755,7 +803,7 @@
 /turf/closed/wall/ms13/concrete,
 /area/ms13/town)
 "dS" = (
-/obj/structure/stairs/south,
+/obj/structure/stairs/north,
 /obj/structure/ms13/cable/red{
 	dir = 1;
 	pixel_y = 0
@@ -789,9 +837,11 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "ea" = (
-/obj/machinery/power/apc/unlocked/ms13/north,
-/turf/open/floor/ms13/concrete/cable/node,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/ms13/cable/red,
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "eb" = (
 /obj/structure/table/ms13/wood/constructed/cobbled,
 /obj/effect/spawner/random/ms13/gun/lowrandom,
@@ -807,6 +857,17 @@
 /obj/effect/spawner/random/ms13/medical/highrandom,
 /turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker)
+"ef" = (
+/obj/structure/janitorialcart,
+/obj/item/mop/ms13,
+/obj/item/mop/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "eh" = (
 /obj/structure/table/ms13/no_smooth/counter/wood/crafted,
 /obj/effect/spawner/random/ms13/crafting/highrandom,
@@ -823,14 +884,11 @@
 /turf/open/floor/ms13/metal/pipe,
 /area/ms13/underground/mountain_bunker)
 "em" = (
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 6
-	},
-/obj/structure/ms13/barricade,
-/obj/structure/ms13/barricade{
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
 	dir = 8
 	},
-/turf/open/floor/ms13/metal/grate,
+/turf/closed/mineral/random/ms13/drought,
 /area/ms13/goldman{
 	name = "marker_storage"
 	})
@@ -842,6 +900,10 @@
 	dir = 8
 	},
 /turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker)
+"eq" = (
+/obj/structure/ms13/cable/red/curve,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain_bunker)
 "er" = (
 /mob/living/simple_animal/hostile/ms13/robot/handy/gun,
@@ -883,11 +945,13 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "eC" = (
-/obj/effect/turf_decal/ms13/graffiti/clueless/green,
-/turf/closed/wall/ms13/vault,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/machinery/door/unpowered/ms13/metal/red{
+	dir = 1
+	},
+/obj/effect/spawner/random/ms13/locked/random/lowchance,
+/obj/structure/cable/smart_cable/color/yellow,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "eD" = (
 /obj/structure/ms13/cave_decor/support/wall,
 /obj/structure/ms13/turfdecor/drought,
@@ -908,10 +972,8 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "eG" = (
-/obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/industrial/walkway{
-	dir = 1
-	},
+/obj/structure/ms13/storage/vent,
+/turf/open/floor/ms13/tile/long,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -927,17 +989,20 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "eM" = (
-/obj/machinery/light/ms13,
-/obj/structure/closet/crate/ms13/woodcrate,
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier3,
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier2,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/machinery/light/ms13/bulb,
+/turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker)
 "eN" = (
 /obj/structure/table/ms13/wood/constructed/cobbled,
 /obj/effect/spawner/random/ms13/tools/tool,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
+"eO" = (
+/obj/structure/ms13_rail,
+/turf/open/floor/ms13/concrete/cable/merge{
+	dir = 4
+	},
+/area/ms13/underground/mountain_bunker)
 "eP" = (
 /obj/structure/ms13/storage/large/shelf{
 	dir = 8
@@ -946,12 +1011,11 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "eQ" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8
+/obj/machinery/button/ms13{
+	dir = 4
 	},
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "eR" = (
 /obj/structure/table/ms13/metal/alt,
 /obj/effect/spawner/random/ms13/medical/highrandom,
@@ -994,13 +1058,12 @@
 /turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
 "fd" = (
-/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
-/obj/machinery/light/ms13/bulb{
-	dir = 1
+/turf/open/floor/ms13/concrete/cable/curved{
+	dir = 4
 	},
-/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+	name = "Brotherhood Tram";
+	requires_power = 1
 	})
 "fh" = (
 /obj/machinery/door/unpowered/ms13/wood{
@@ -1014,16 +1077,6 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
-"fj" = (
-/obj/structure/closet/crate/ms13/vault_tec/pristine,
-/obj/structure/railing/ms13/solo{
-	dir = 8
-	},
-/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
-/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
-/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
 "fk" = (
 /obj/structure/ms13/rug/mat/vulgar/getfucked{
 	dir = 4
@@ -1117,12 +1170,10 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "fB" = (
-/obj/structure/table/ms13/no_smooth/large/metal/desk,
-/obj/item/radio/ms13/ham/receiver,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
+/obj/machinery/ms13/substation/rusty,
+/turf/open/floor/ms13/concrete/cable/box,
+/area/ms13/goldman{
+	name = "marker_storage"
 	})
 "fC" = (
 /obj/effect/turf_decal/ms13/graffiti/clueless/green,
@@ -1181,6 +1232,16 @@
 /obj/effect/spawner/random/ms13/tools/hardware,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/underground/mountain)
+"fS" = (
+/obj/structure/ms13/cable/red{
+	dir = 1;
+	pixel_y = 0;
+	pixel_x = -3
+	},
+/turf/closed/wall/ms13/bunker,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "fU" = (
 /obj/item/stack/sheet/ms13/wood/scrap_wood/two,
 /turf/open/floor/plating/ms13/ground/desert,
@@ -1266,11 +1327,9 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "gq" = (
-/obj/structure/chair/ms13/metal{
-	dir = 4
-	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain_bunker)
 "gr" = (
 /obj/machinery/light/ms13{
 	dir = 8
@@ -1304,7 +1363,7 @@
 "gx" = (
 /obj/effect/spawner/random/ms13/melee/lowrandom,
 /obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/industrial/walkway,
+/turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
 "gy" = (
 /obj/structure/railing/ms13/solo/industrial{
@@ -1314,16 +1373,9 @@
 /turf/open/floor/ms13/metal/grate,
 /area/ms13/town)
 "gz" = (
-/obj/structure/closet/crate/ms13/vault_tec/pristine,
-/obj/structure/railing/ms13/solo{
-	dir = 8
-	},
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier3,
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier3,
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/bed/ms13/mattress/old,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "gA" = (
 /obj/structure/ms13/storage/shelf{
 	dir = 1
@@ -1375,12 +1427,12 @@
 /turf/closed/wall/ms13/craftable/scrap,
 /area/ms13/underground/mountain)
 "gO" = (
-/obj/machinery/door/airlock/ms13/brotherhood,
+/obj/structure/ms13_vehicle_frame/tram/train/electric{
+	dir = 4;
+	id_tag = "bos_tram"
+	},
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "gP" = (
 /obj/structure/ms13/rug/yellow{
 	dir = 8
@@ -1402,13 +1454,10 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "gU" = (
-/obj/structure/ms13/cable/red,
-/obj/structure/stairs/west,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13_rail/blast_door,
+/obj/structure/ms13/cable/red/intersection,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "gW" = (
 /obj/structure/ms13/barrel/double/red/one,
 /obj/structure/ms13/pipes/horizontal/box,
@@ -1425,18 +1474,14 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "ha" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/obj/effect/turf_decal/ms13/graffiti/reaper,
-/obj/structure/ms13/cable/red{
-	dir = 1;
-	pixel_x = -2
-	},
+/obj/structure/table/ms13/metal/grate,
+/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
+/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
+/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
+/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
+/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "hb" = (
 /obj/structure/ms13/barrel/single/redalt/two,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -1551,9 +1596,21 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "hA" = (
-/obj/structure/ms13/wall_decor/flag/bos,
-/obj/structure/railing/ms13/solo/industrial,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/structure/sink/ms13{
+	dir = 4
+	},
+/obj/structure/mirror/ms13{
+	dir = 4
+	},
+/obj/machinery/light/ms13{
+	dir = 8
+	},
+/obj/structure/table/ms13/no_smooth/counter/metal{
+	dir = 4;
+	pixel_x = -10;
+	density = 0
+	},
+/turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -1642,11 +1699,10 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "hV" = (
-/obj/structure/closet/crate/ms13/woodcrate,
-/obj/effect/spawner/random/ms13/tools/tool,
-/obj/effect/spawner/random/ms13/tools/tool,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/ms13/wall_decor/calendar,
+/obj/structure/cable/smart_cable/color/yellow,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "hW" = (
 /obj/structure/table/ms13/metal/grate,
 /obj/structure/ms13/storage/vent,
@@ -1664,10 +1720,14 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/town)
 "hZ" = (
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/mirror/ms13{
+	pixel_y = 35
+	},
+/obj/structure/sink/ms13{
+	pixel_y = 14
+	},
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker)
 "ib" = (
 /obj/structure/closet/ms13/metal,
 /obj/effect/spawner/random/ms13/clothing/hat,
@@ -1675,6 +1735,10 @@
 /obj/effect/spawner/random/ms13/clothing/hat,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
+"ic" = (
+/obj/structure/ms13/cable/red/intersection,
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "id" = (
 /obj/structure/stairs/north,
 /turf/open/floor/ms13/concrete/industrial,
@@ -1696,6 +1760,11 @@
 /area/ms13/goldman{
 	name = "marker_storage"
 	})
+"ih" = (
+/obj/machinery/light/ms13,
+/obj/structure/reagent_dispensers/fueltank,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "ij" = (
 /obj/structure/ms13/rug/rubber,
 /obj/structure/ms13/trash/papers/one,
@@ -1712,17 +1781,41 @@
 /turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker)
 "in" = (
-/obj/structure/ms13/cable/red,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/ms13/cave_decor/support/wall/broken,
+/obj/machinery/ms13/substation/discharge/rusty,
+/turf/open/floor/ms13/concrete/cable/curved,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "io" = (
-/obj/structure/railing/ms13/solo,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker)
+/obj/effect/decal/cleanable/blood/tracks,
+/obj/machinery/power/ms13_marker_suppressor{
+	enabled = 1
+	},
+/obj/machinery/light/ms13{
+	dir = 8
+	},
+/obj/structure/ms13/cable/red/splice{
+	dir = 8
+	},
+/turf/open/floor/ms13/concrete/industrial/walkway{
+	dir = 1
+	},
+/area/ms13/underground/mountain)
 "iq" = (
 /obj/structure/ms13/pipes/horizontal/single/down,
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
+"ir" = (
+/obj/structure/chair/office/ms13/blue{
+	pixel_y = -4;
+	pixel_x = 8
+	},
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "it" = (
 /obj/effect/spawner/random/ms13/food/trash,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -1768,14 +1861,10 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "iD" = (
-/obj/item/trash/ms13/trash_pile/medtrash4,
-/turf/open/floor/ms13/concrete/cable/curved{
-	dir = 4
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/effect/turf_decal/ms13/graffiti/do_not,
+/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "iE" = (
 /obj/structure/ms13/cave_decor/support/beams,
 /obj/structure/ms13/barrel/double/red/one,
@@ -2009,11 +2098,10 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "jR" = (
-/turf/open/floor/ms13/concrete/cable/curved,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/item/stack/sheet/ms13/wood/plank,
+/mob/living/basic/ms13/ghoul/brown,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "jU" = (
 /obj/structure/ms13/pallet/stack{
 	dir = 1
@@ -2034,13 +2122,11 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "jY" = (
-/obj/structure/ms13/trash/books/pile_alt,
-/obj/structure/reagent_dispensers/fueltank,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/machinery/door/unpowered/ms13/metal/red{
+	dir = 1
+	},
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "ka" = (
 /obj/machinery/door/poddoor/shutters/ms13/vertical/red/mid{
 	id = "robco_factory_wh3"
@@ -2099,6 +2185,13 @@
 /obj/structure/ms13/lamp/makeshift,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"kp" = (
+/obj/structure/ms13/cdda/f_water_heater,
+/obj/structure/ms13/pipes/horizontal/down/single{
+	dir = 1
+	},
+/turf/open/floor/ms13/concrete/small,
+/area/ms13/underground/mountain)
 "kq" = (
 /obj/machinery/light/ms13{
 	dir = 4
@@ -2121,10 +2214,11 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "kw" = (
-/obj/structure/ms13/cave_decor/support/beams,
-/obj/structure/ms13/cave_decor/sign_left/sign_right,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
+/obj/machinery/light/ms13{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "kx" = (
 /obj/structure/table/ms13/metal/heavy,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -2203,11 +2297,6 @@
 /mob/living/simple_animal/hostile/ms13/robot/protectron/builder,
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
-"kM" = (
-/turf/open/floor/ms13/concrete/cable/merge{
-	dir = 8
-	},
-/area/ms13/underground/mountain_bunker)
 "kO" = (
 /obj/structure/table/ms13/metal/heavy,
 /turf/open/floor/ms13/concrete/industrial,
@@ -2222,7 +2311,7 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "kR" = (
-/obj/structure/railing/ms13/solo/industrial,
+/obj/structure/sign/warning/electricshock,
 /turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
 "kS" = (
@@ -2252,6 +2341,11 @@
 /obj/structure/ms13/rug/rubber,
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
+"la" = (
+/obj/effect/spawner/random/ms13/food/trash,
+/obj/structure/table/ms13/metal/grate,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "lb" = (
 /obj/effect/decal/cleanable/blood/footprints,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -2271,13 +2365,10 @@
 /turf/closed/wall/ms13/bunker,
 /area/ms13/town)
 "li" = (
-/obj/structure/ms13/barricade{
-	dir = 4
-	},
-/obj/structure/ms13/bars/rusty,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+/obj/structure/ms13/ore_deposit/random/low/drought,
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
 	})
 "lk" = (
 /obj/structure/table/ms13/no_smooth/counter/metal{
@@ -2326,11 +2417,9 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "lx" = (
-/obj/effect/turf_decal/ms13/graffiti/do_not,
-/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+/turf/open/floor/ms13/concrete/cable/box,
+/area/ms13/goldman{
+	name = "marker_storage"
 	})
 "ly" = (
 /obj/structure/ms13/skeleton,
@@ -2341,25 +2430,27 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "lA" = (
-/obj/structure/ms13/wall_decor/clock{
-	dir = 4
-	},
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker)
-"lB" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_y = 0;
-	pixel_x = -5
-	},
-/turf/closed/wall/ms13/craftable/scrap,
-/area/ms13/underground/mountain)
-"lC" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
+/obj/effect/turf_decal/ms13/graffiti/mark,
+/obj/structure/ms13/barricade{
 	dir = 1
 	},
+/obj/structure/ms13/bars/rusty{
+	dir = 1
+	},
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
+"lB" = (
+/obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain)
+"lC" = (
+/obj/structure/ms13/bars/rusty,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "lE" = (
 /mob/living/simple_animal/hostile/ms13/robot/handy/gun,
 /turf/open/floor/ms13/concrete,
@@ -2371,13 +2462,15 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "lI" = (
+/obj/structure/ms13/cave_decor/support/beams,
 /obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8;
-	pixel_y = 0
+	pixel_y = 0;
+	pixel_x = -3
 	},
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/turf/closed/wall/ms13/craftable/scrap,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "lJ" = (
 /mob/living/basic/ms13/ghoul/brown,
 /obj/structure/ms13/cable/red/curve{
@@ -2396,11 +2489,10 @@
 /turf/closed/mineral/random/ms13/drought,
 /area/ms13/underground/mountain)
 "lM" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/underground/mountain{
+	name = "marker_storage"
+	})
 "lN" = (
 /obj/effect/spawner/random/ms13/tools/lights,
 /turf/open/floor/ms13/concrete,
@@ -2412,17 +2504,21 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "lQ" = (
-/obj/structure/closet/crate/ms13/footlocker{
-	dir = 8;
-	pixel_x = 8
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 9
 	},
-/obj/effect/spawner/random/ms13/gun/lowrandom,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/turf/open/floor/ms13/metal/grate,
 /area/ms13/underground/mountain)
 "lR" = (
-/obj/structure/ms13/cable/red,
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/obj/structure/ms13_rail,
+/turf/open/floor/ms13/concrete/industrial/walkway{
+	dir = 1
+	},
+/area/ms13/underground/mountain_bunker)
 "lS" = (
 /obj/structure/ms13/cave_decor/sign_left,
 /obj/structure/ms13/cable/red,
@@ -2447,14 +2543,11 @@
 /turf/closed/wall/ms13/adobe,
 /area/ms13/underground/mountain)
 "mb" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8
+/obj/structure/ms13/wall_decor/clock{
+	dir = 4
 	},
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "mc" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact/army,
 /obj/effect/spawner/random/ms13/gun/lowrandom,
@@ -2473,12 +2566,15 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "mh" = (
-/obj/structure/ms13_rail/blast_door,
-/obj/structure/ms13_rail,
-/obj/structure/ms13_rail/blast_door/stop,
-/turf/open/floor/ms13/concrete/industrial/walkway{
-	dir = 1
+/obj/machinery/light/ms13{
+	dir = 4
 	},
+/obj/structure/ms13/toilet{
+	dir = 8;
+	pixel_y = 0;
+	pixel_x = 7
+	},
+/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -2550,9 +2646,12 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "mD" = (
-/obj/structure/closet/crate/ms13/woodcrate,
-/obj/effect/spawner/random/ms13/crafting/precious,
-/turf/open/floor/ms13/concrete,
+/obj/item/mop/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/mop/ms13,
+/obj/structure/ms13/pipes/horizontal/box,
+/turf/open/floor/ms13/concrete/small,
 /area/ms13/underground/mountain)
 "mE" = (
 /obj/structure/ms13/storage/large/shelf{
@@ -2561,11 +2660,9 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "mF" = (
-/obj/machinery/button/ms13{
-	dir = 4
-	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/effect/turf_decal/ms13/graffiti/no_way,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "mG" = (
 /obj/machinery/button/ms13{
 	dir = 4;
@@ -2587,24 +2684,18 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "mM" = (
-/obj/item/radio/ms13/broadcast{
-	pixel_y = 1
-	},
-/obj/item/radio/ms13/broadcast{
-	pixel_y = 11
-	},
-/turf/open/floor/ms13/tile/full/navy,
+/obj/structure/stairs/west,
+/turf/open/floor/ms13/tile/long,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
 	})
 "mN" = (
-/obj/machinery/door/unpowered/ms13/metal/red{
-	dir = 1
-	},
-/obj/effect/spawner/random/ms13/locked/random/lowchance,
-/obj/structure/cable/smart_cable/color/yellow,
-/turf/open/floor/ms13/tile/full/white,
+/obj/structure/closet/ms13/wall/firstaid,
+/obj/effect/spawner/random/ms13/medical/lowrandom,
+/obj/effect/spawner/random/ms13/guaranteed/medical/lowrandom,
+/obj/effect/landmark/start/ms13/initiate,
+/turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker)
 "mO" = (
 /obj/effect/decal/cleanable/blood/old{
@@ -2614,11 +2705,18 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "mP" = (
-/obj/structure/ms13_vehicle_frame/tram/train/electric{
-	dir = 4;
-	id_tag = "bos_tram"
+/obj/structure/sink/ms13{
+	dir = 4
 	},
-/turf/open/floor/ms13/tile/full/navy,
+/obj/structure/mirror/ms13{
+	dir = 4
+	},
+/obj/structure/table/ms13/no_smooth/counter/metal{
+	dir = 4;
+	pixel_x = -10;
+	density = 0
+	},
+/turf/open/floor/ms13/tile,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -2647,24 +2745,10 @@
 	name = "marker_storage"
 	})
 "mV" = (
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/blood/old{
-	pixel_x = -2;
-	pixel_y = -12
-	},
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
-/obj/structure/ms13/cable/red{
-	dir = 1
-	},
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/structure/closet/crate/ms13/woodcrate,
+/obj/effect/spawner/random/ms13/crafting/precious,
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "mW" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 5
@@ -2747,23 +2831,10 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
-"nu" = (
-/obj/machinery/door/airlock/ms13/brotherhood{
-	dir = 4
-	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
 "nv" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 8
-	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13/bonepile,
+/turf/open/floor/plating/ms13/ground/desert,
+/area/ms13/underground/mountain)
 "nw" = (
 /obj/structure/ms13/skeleton,
 /obj/effect/decal/cleanable/blood/old,
@@ -2771,10 +2842,15 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "nz" = (
-/obj/effect/turf_decal/ms13/graffiti/deadman,
+/obj/structure/ms13/toilet{
+	dir = 8;
+	pixel_y = 0;
+	pixel_x = 7
+	},
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+	name = "Brotherhood Tram";
+	requires_power = 1
 	})
 "nB" = (
 /obj/structure/bed/ms13/mattress/dirty,
@@ -2800,9 +2876,12 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "nF" = (
-/obj/structure/ms13/cable/red/intersection,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/table/ms13/metal/grate,
+/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
+/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
+/obj/effect/spawner/random/ms13/guaranteed/tools/radio,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "nG" = (
 /mob/living/simple_animal/hostile/ms13/robot/handy/gutsy,
 /turf/open/floor/ms13/concrete/industrial,
@@ -2840,12 +2919,11 @@
 /area/ms13/underground/mountain)
 "nN" = (
 /obj/structure/ms13/barricade{
-	dir = 4
+	dir = 1
 	},
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/effect/turf_decal/ms13/graffiti/do_not,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "nO" = (
 /obj/structure/ms13/cave_decor/support/wall/broken,
 /obj/effect/spawner/random/ms13/crafting/precious,
@@ -2973,21 +3051,24 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/town)
 "ot" = (
-/obj/structure/closet/crate/ms13/vault_tec/pristine,
-/obj/structure/railing/ms13/solo{
-	dir = 8
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8;
+	pixel_y = 0
 	},
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
+"ov" = (
+/obj/structure/ms13/cable/red/curve{
+	pixel_y = 0;
+	pixel_x = -3
+	},
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "ow" = (
 /obj/structure/stairs/west,
 /obj/structure/railing/ms13/solo{
@@ -3103,17 +3184,20 @@
 /obj/structure/ms13/skeleton,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
-"pb" = (
-/obj/structure/ms13/cave_decor/support/wall/broken,
-/obj/machinery/ms13/substation/discharge/rusty,
-/turf/open/floor/ms13/concrete/cable/curved,
-/area/ms13/underground/mountain)
 "pc" = (
-/obj/structure/ms13/toilet{
-	dir = 1
+/obj/effect/decal/cleanable/blood/old{
+	pixel_x = -2;
+	pixel_y = -12
 	},
-/turf/open/floor/ms13/tile,
-/area/ms13/underground/mountain_bunker)
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 10
+	},
+/obj/machinery/light/ms13,
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "pd" = (
 /obj/structure/ms13/trash/bricks{
 	dir = 8
@@ -3141,14 +3225,12 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "pi" = (
-/obj/structure/ms13/barricade{
-	dir = 1
+/obj/structure/chair/ms13/metal/broken{
+	dir = 4
 	},
-/obj/effect/turf_decal/ms13/graffiti/do_not,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/mob/living/basic/ms13/hostile_animal/radroach,
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "pj" = (
 /obj/structure/bed/ms13/mattress/yellowed,
 /obj/structure/ms13/cave_decor/support/wall,
@@ -3228,13 +3310,10 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "pD" = (
-/obj/effect/spawner/random/ms13/food/trash,
-/obj/structure/table/ms13/metal/grate,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13_rail/blast_door,
+/obj/structure/ms13_rail/blast_door/stop,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "pF" = (
 /obj/structure/ms13/barrel/double/red/one,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -3292,19 +3371,13 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/town)
 "pY" = (
-/obj/structure/ms13/barricade{
-	dir = 4
-	},
-/obj/structure/ms13/barricade{
-	dir = 1
-	},
-/obj/effect/turf_decal/ms13/graffiti/stop,
-/obj/machinery/light/ms13/bulb{
+/obj/machinery/door/unpowered/ms13/metal/red{
 	dir = 4
 	},
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+	name = "Brotherhood Tram";
+	requires_power = 1
 	})
 "qa" = (
 /obj/machinery/light/ms13{
@@ -3315,10 +3388,15 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "qc" = (
-/obj/effect/turf_decal/ms13/graffiti/no_way,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+/obj/structure/ms13/ore_deposit/random/low/drought,
+/obj/structure/ms13/cable/red/curve{
+	pixel_y = 0;
+	pixel_x = -3
+	},
+/obj/structure/ms13/cave_decor/support/wall,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
 	})
 "qd" = (
 /obj/structure/table/ms13/crafting/ammobench,
@@ -3384,9 +3462,9 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/town)
 "qx" = (
-/obj/machinery/door/poddoor/shutters/ms13/horizontal/red/left/pre_open,
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/effect/spawner/random/ms13/food/trash,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "qy" = (
 /turf/closed/wall/ms13/concrete,
 /area/ms13/underground/mountain)
@@ -3400,17 +3478,26 @@
 /obj/effect/spawner/random/ms13/currency/drought/lowrandom,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"qA" = (
+/obj/effect/decal/cleanable/blood/old{
+	pixel_x = -2;
+	pixel_y = -12
+	},
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier1,
+/obj/structure/ms13/cable/red,
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "qB" = (
 /obj/effect/turf_decal/ms13/showerdrains/square,
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "qC" = (
-/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
+/obj/structure/ms13/barricade{
+	dir = 4
+	},
+/obj/structure/ms13/bars/rusty,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "qD" = (
 /obj/machinery/door/unpowered/ms13/wood,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -3436,12 +3523,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "qK" = (
-/obj/structure/chair/ms13/metal/broken{
-	dir = 4
-	},
-/mob/living/basic/ms13/hostile_animal/radroach,
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/structure/ms13/cable/red,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain_bunker)
 "qL" = (
 /mob/living/simple_animal/hostile/ms13/radscorpion,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -3499,11 +3583,16 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "qY" = (
-/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 4
+	},
+/obj/effect/turf_decal/ms13/graffiti/reaper,
+/obj/structure/ms13/cable/red{
+	dir = 1;
+	pixel_x = -2
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "rb" = (
 /turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
@@ -3512,9 +3601,14 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "re" = (
-/obj/structure/reagent_dispensers/fueltank,
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/structure/ms13_rail,
+/obj/machinery/power/ms13_rail_feeder{
+	dir = 4
+	},
+/turf/open/floor/ms13/concrete/cable/node{
+	dir = 8
+	},
+/area/ms13/underground/mountain_bunker)
 "rh" = (
 /obj/structure/ms13/tank/chemical/container,
 /turf/open/floor/ms13/metal/grate,
@@ -3532,20 +3626,17 @@
 /obj/effect/spawner/random/ms13/tools/tool,
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
-"rl" = (
-/obj/structure/table/ms13/metal/grate,
-/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
-/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
-/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
-/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
-/obj/effect/spawner/random/ms13/guaranteed/seeds/random,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
 "ro" = (
-/obj/structure/ms13/storage/vent,
-/obj/structure/cable/smart_cable/color/yellow,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker)
+/obj/effect/decal/cleanable/blood/old{
+	pixel_x = -2;
+	pixel_y = -12
+	},
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
+/obj/structure/ms13/cable/red/intersection,
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "rp" = (
 /obj/machinery/door/unpowered/ms13/wood{
 	dir = 8
@@ -3633,21 +3724,9 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/town)
 "rG" = (
-/obj/effect/decal/cleanable/blood/old{
-	pixel_x = -2;
-	pixel_y = -12
-	},
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 10
-	},
-/obj/machinery/light/ms13,
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/machinery/door/poddoor/shutters/ms13/horizontal/red/left/pre_open,
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "rH" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 9
@@ -3684,6 +3763,13 @@
 /obj/effect/spawner/random/ms13/tools/tool,
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
+"rO" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "rQ" = (
 /obj/structure/ms13/rug/rubber{
 	dir = 4
@@ -3703,16 +3789,25 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "rV" = (
-/obj/machinery/door/unpowered/ms13/metal/red{
-	dir = 1
+/obj/structure/ms13/toilet{
+	dir = 1;
+	pixel_y = -7
 	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "rY" = (
 /obj/structure/ms13/storage/shelf,
 /obj/effect/spawner/random/ms13/tools/lights,
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
+"sa" = (
+/turf/open/floor/ms13/concrete/cable{
+	dir = 1
+	},
+/area/ms13/underground/mountain_bunker)
 "sd" = (
 /obj/structure/ms13/storage/shelf/wood/alt,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -3749,10 +3844,13 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "sn" = (
-/obj/structure/closet/crate/ms13/woodcrate,
-/obj/effect/spawner/random/ms13/crafting/refined,
+/obj/structure/ms13/cable/red{
+	dir = 1;
+	pixel_y = 0
+	},
+/obj/structure/stairs/north,
 /turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/area/ms13/town)
 "sp" = (
 /obj/structure/ms13/fence/wire,
 /obj/structure/ms13/trash/food/dinner,
@@ -3766,13 +3864,10 @@
 /turf/closed/wall/ms13/craftable/scrap,
 /area/ms13/underground/mountain)
 "sr" = (
-/obj/item/reagent_containers/glass/bucket/ms13,
-/obj/item/reagent_containers/glass/bucket/ms13,
-/obj/item/reagent_containers/glass/bucket/ms13,
-/obj/item/reagent_containers/glass/bucket/ms13,
-/obj/item/reagent_containers/glass/bucket/ms13,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/closet/crate/ms13/woodcrate,
+/obj/effect/spawner/random/ms13/crafting/refined,
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "st" = (
 /obj/item/card/id/ms13/bos,
 /obj/item/card/id/ms13/bos,
@@ -3838,23 +3933,29 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/town)
-"sJ" = (
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/desert)
 "sL" = (
-/obj/structure/closet/crate/ms13/footlocker{
-	dir = 1
+/obj/structure/ms13/cable/red{
+	dir = 1;
+	pixel_y = 0
 	},
-/obj/effect/spawner/random/ms13/medical/herbal,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "sQ" = (
-/obj/structure/ms13/storage/large/shelf,
+/obj/structure/closet/crate/ms13/vault_tec/pristine,
+/obj/structure/railing/ms13/solo{
+	dir = 8
+	},
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/ammo/tier2,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "sR" = (
 /obj/structure/table/ms13/wood/constructed/cobbled,
 /obj/effect/spawner/random/ms13/crafting/precious,
@@ -3938,8 +4039,12 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "ti" = (
-/turf/open/floor/ms13/concrete/cable/box,
-/area/ms13/underground/mountain)
+/obj/effect/turf_decal/ms13/covering/tiles/white,
+/obj/structure/ms13_crawl_gap/through_wall{
+	dir = 4
+	},
+/turf/closed/wall/ms13/vault/vent,
+/area/ms13/crawlspace)
 "tj" = (
 /obj/structure/ms13/cave_decor/support/wall,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -4028,21 +4133,9 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "tD" = (
-/obj/effect/turf_decal/ms13/graffiti/mark,
-/obj/structure/ms13/barricade{
-	dir = 1
-	},
-/obj/structure/ms13/bars/rusty{
-	dir = 1
-	},
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8
-	},
+/obj/structure/ms13/wall_decor/flag/bos,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "tE" = (
 /obj/structure/ms13/cave_decor/support,
 /obj/structure/closet/crate/ms13/woodcrate/compact/sarsaparilla,
@@ -4060,11 +4153,12 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "tG" = (
-/obj/structure/ms13_rail/blast_door,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 1
+	},
+/obj/structure/chair/stool/blue/directional/north,
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker)
 "tH" = (
 /obj/effect/decal/cleanable/blood/old{
 	pixel_x = -2;
@@ -4081,10 +4175,10 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/drylanders)
 "tN" = (
+/obj/structure/table/ms13/no_smooth/large/metal/desk,
+/obj/item/radio/ms13/ham/receiver,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "tO" = (
 /turf/closed/wall/ms13/concrete,
 /area/ms13/desert)
@@ -4094,6 +4188,16 @@
 	},
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
+"tQ" = (
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8;
+	pixel_y = 0
+	},
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "tR" = (
 /obj/structure/table/ms13/metal/alt,
 /obj/machinery/ms13/terminal{
@@ -4109,10 +4213,10 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "tW" = (
-/turf/open/floor/ms13/concrete/industrial/walkway,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/structure/ms13/cable/red,
+/obj/structure/stairs/east,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "tX" = (
 /obj/structure/table/ms13/no_smooth/counter/wood{
 	dir = 1
@@ -4120,15 +4224,6 @@
 /obj/effect/spawner/random/ms13/tools/tool,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
-"tY" = (
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 4
-	},
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
 "ua" = (
 /obj/structure/ms13/ore_deposit/random/high/drought,
 /obj/structure/ms13/ore_deposit/random/high/drought,
@@ -4202,11 +4297,12 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "uv" = (
-/obj/structure/ms13/ore_deposit/random/high/drought,
-/turf/closed/wall/ms13/vault,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8
+	},
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain_bunker)
 "ux" = (
 /obj/structure/ms13/barrel/double/grey/two,
 /turf/open/floor/ms13/concrete,
@@ -4257,11 +4353,14 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "uN" = (
-/obj/structure/ms13/storage/large/shelf{
-	dir = 4
+/obj/structure/closet/crate/ms13/vault_tec/pristine,
+/obj/structure/railing/ms13/solo{
+	dir = 8
 	},
-/obj/effect/spawner/random/ms13/medical/surgical,
-/obj/effect/spawner/random/ms13/medical/surgical,
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier3,
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier3,
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "uO" = (
@@ -4346,18 +4445,9 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "ve" = (
-/obj/effect/decal/cleanable/blood/old{
-	pixel_x = -2;
-	pixel_y = -12
-	},
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
-/obj/structure/ms13/cable/red/intersection,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/structure/ms13/cave_decor/boards/drought/westeast,
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/underground/mountain)
 "vf" = (
 /obj/structure/ms13/storage/shelf/wood/alt{
 	dir = 1
@@ -4385,6 +4475,13 @@
 /obj/structure/ms13/cave_decor/minecart,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"vo" = (
+/obj/effect/turf_decal/ms13/covering/tiles/white,
+/obj/structure/ms13_crawl_gap/through_wall{
+	dir = 9
+	},
+/turf/closed/wall/ms13/vault/vent,
+/area/ms13/crawlspace)
 "vq" = (
 /obj/structure/ms13/storage/shelf/wood/alt{
 	dir = 1
@@ -4424,32 +4521,36 @@
 /turf/open/floor/ms13/tile/long,
 /area/ms13/town)
 "vx" = (
-/obj/structure/closet/crate/ms13/footlocker{
+/obj/structure/table/ms13/metal/alt,
+/obj/effect/spawner/random/ms13/medical/lowrandom,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
+"vy" = (
+/obj/machinery/door/airlock/ms13/brotherhood{
 	dir = 4
 	},
-/obj/effect/spawner/random/ms13/currency/drought/lowrandom,
-/obj/effect/spawner/random/ms13/currency/drought/highrandom,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
-"vy" = (
-/obj/structure/ms13/cable/red/curve,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "vz" = (
-/obj/structure/stairs/east,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13_rail,
+/obj/structure/ms13_rail/station,
+/turf/open/floor/ms13/concrete/industrial/walkway{
+	dir = 1
+	},
+/area/ms13/underground/mountain_bunker)
 "vA" = (
-/obj/structure/table/ms13/low_wall/vault,
-/obj/structure/window/reinforced/fulltile/ms13/glass,
+/obj/structure/closet/crate/ms13/vault_tec/pristine,
+/obj/structure/railing/ms13/solo{
+	dir = 8
+	},
+/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
+/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
+/obj/item/gun/ballistic/automatic/ms13/full/assaultrifle/proto_service,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "vB" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -4458,15 +4559,11 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "vC" = (
-/obj/machinery/light/ms13{
+/obj/machinery/door/airlock/ms13/brotherhood{
 	dir = 1
 	},
-/obj/structure/railing/ms13/solo/industrial,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "vD" = (
 /obj/effect/spawner/random/ms13/tools/lights,
 /turf/open/floor/ms13/concrete/industrial,
@@ -4495,10 +4592,9 @@
 "vJ" = (
 /obj/structure/ms13_rail/blast_door,
 /obj/structure/ms13_rail/blast_door/stop,
+/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
 /turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "vK" = (
 /obj/structure/chair/ms13/overlaypickup/plastic{
 	dir = 8
@@ -4552,9 +4648,10 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "vW" = (
-/obj/machinery/power/apc/unlocked/ms13/south,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/ms13/storage/vent,
+/obj/structure/cable/smart_cable/color/yellow,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "vX" = (
 /obj/structure/chair/ms13/metal/unfinished,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -4584,10 +4681,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "we" = (
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/machinery/door/airlock/ms13/brotherhood,
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker)
 "wh" = (
 /obj/structure/table/ms13/metal/grate,
 /obj/machinery/light/ms13/bulb{
@@ -4680,15 +4776,27 @@
 /turf/open/floor/ms13/tile/long,
 /area/ms13/town)
 "wy" = (
-/obj/machinery/light/ms13/bulb,
-/turf/open/floor/ms13/tile,
+/obj/structure/table/ms13/metal/grate,
+/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "wD" = (
-/obj/structure/ms13/bars/rusty,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = 7;
+	density = 0
+	},
+/obj/structure/closet/ms13/metal{
+	pixel_y = 20;
+	pixel_x = -9;
+	density = 0
+	},
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain_bunker)
 "wF" = (
 /obj/structure/ms13/cave_decor/support/beams,
 /obj/structure/ms13/bonepile,
@@ -4745,19 +4853,16 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/underground/mountain)
 "wU" = (
-/obj/structure/ms13_rail/blast_door,
-/obj/structure/ms13/cable/red/intersection,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/ms13/cave_decor/stalagmite,
+/turf/open/floor/ms13/metal/grate,
+/area/ms13/underground/mountain)
 "wV" = (
-/obj/machinery/button/ms13{
-	dir = 4
+/obj/structure/closet/crate/ms13/footlocker{
+	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/ms13/metal/plate,
-/area/ms13/town)
+/obj/effect/spawner/random/ms13/medical/herbal,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "wW" = (
 /obj/machinery/door/unpowered/ms13/metal/red{
 	dir = 8
@@ -4835,15 +4940,11 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "xs" = (
-/obj/structure/railing/ms13/solo/industrial,
-/obj/item/radio/intercom/ms13{
-	pixel_y = 32
+/obj/structure/ms13_crawl_gap/through_wall{
+	dir = null
 	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/turf/closed/wall/ms13/vault/vent,
+/area/ms13/crawlspace)
 "xt" = (
 /obj/item/pickaxe/ms13,
 /obj/structure/ms13/lamp/mining_lamp{
@@ -4852,13 +4953,14 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "xu" = (
-/obj/structure/ms13/cable/red{
-	dir = 1;
-	pixel_y = 0;
-	pixel_x = -3
+/obj/machinery/door/airlock/ms13/small{
+	pixel_y = -15
 	},
-/turf/closed/wall/ms13/bunker,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/concrete/small,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "xw" = (
 /obj/structure/chair/ms13/overlaypickup/plastic,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -4955,11 +5057,9 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "xT" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 1
-	},
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/structure/ms13/storage/large/shelf,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "xU" = (
 /obj/structure/ms13/storage/shelf/wood/alt{
 	dir = 1
@@ -4981,17 +5081,6 @@
 /obj/structure/ms13/departure,
 /turf/closed/indestructible/rock/ms13/drought,
 /area/ms13/desert)
-"yb" = (
-/obj/effect/decal/cleanable/blood/old{
-	pixel_x = -2;
-	pixel_y = -12
-	},
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier1,
-/obj/structure/ms13/cable/red,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
 "yc" = (
 /obj/machinery/door/unpowered/ms13/metal{
 	dir = 4
@@ -5018,18 +5107,6 @@
 /obj/structure/railing/ms13/sewer,
 /turf/open/floor/ms13/metal/pipe,
 /area/ms13/underground/mountain_bunker)
-"yq" = (
-/obj/structure/ms13_rail,
-/obj/machinery/power/ms13_rail_feeder{
-	dir = 4
-	},
-/turf/open/floor/ms13/concrete/cable/node{
-	dir = 8
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
 "yr" = (
 /obj/structure/closet/crate/ms13/footlocker{
 	dir = 8
@@ -5089,24 +5166,16 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "yI" = (
-/obj/structure/closet/crate/ms13/vault_tec/pristine,
-/obj/structure/railing/ms13/solo{
-	dir = 8
-	},
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
-/obj/item/ammo_box/magazine/ms13/r20,
+/obj/structure/window/reinforced/fulltile/ms13/glass,
+/obj/structure/table/ms13/low_wall/metal,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "yK" = (
 /turf/closed/mineral/random/ms13/drought,
 /area/ms13/underground/mountain)
+"yL" = (
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/town)
 "yN" = (
 /obj/structure/table/ms13/metal/alt,
 /obj/effect/spawner/random/ms13/medical/lowrandom,
@@ -5123,17 +5192,9 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "yR" = (
-/obj/structure/ms13/barricade{
-	dir = 1
-	},
-/obj/structure/ms13/bars/rusty{
-	dir = 1
-	},
 /obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/area/ms13/underground/mountain_bunker)
 "yS" = (
 /obj/structure/bed/ms13/bedframe/metal,
 /obj/structure/bed/ms13/mattress/old,
@@ -5157,17 +5218,16 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "yY" = (
-/obj/structure/table/ms13/metal/grate,
-/obj/item/stack/sheet/ms13/scrap_copper/five,
-/obj/item/stack/sheet/ms13/scrap_copper/five,
-/obj/item/stack/sheet/ms13/scrap_copper/five,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
-/obj/item/storage/ms13/toolbox/filled,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/item/radio/intercom/ms13{
+	pixel_y = 32
+	},
+/obj/machinery/light/ms13{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile/long,
 /area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
+	name = "Brotherhood Tram";
+	requires_power = 1
 	})
 "yZ" = (
 /obj/effect/turf_decal/ms13/covering/tiles/blue,
@@ -5191,6 +5251,12 @@
 /obj/effect/spawner/random/ms13/locked/guaranteed/random,
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
+"ze" = (
+/obj/structure/ms13/storage/large/shelf{
+	dir = 4
+	},
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "zf" = (
 /obj/structure/ms13/barricade{
 	dir = 8
@@ -5214,31 +5280,18 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
-"zo" = (
-/obj/structure/ms13/barricade{
-	dir = 1
-	},
-/obj/structure/ms13/barricade{
-	dir = 8
-	},
-/obj/structure/ms13/barricade{
-	dir = 4
-	},
-/obj/machinery/power/apc/unlocked/ms13/south,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
 "zp" = (
 /obj/structure/ms13_rail/blast_door,
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "zr" = (
-/obj/machinery/door/unpowered/ms13/metal/red{
-	dir = 1
+/obj/structure/ms13/cave_decor/support/wall,
+/obj/structure/ms13/lamp/mining_lamp{
+	pixel_y = 30
 	},
-/turf/open/floor/ms13/tile,
-/area/ms13/underground/mountain_bunker)
+/obj/effect/spawner/random/ms13/tools/lights,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "zs" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -5256,19 +5309,16 @@
 /turf/open/floor/ms13/metal,
 /area/ms13/town)
 "zw" = (
-/obj/structure/ms13/barricade{
-	dir = 4
-	},
-/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
-"zx" = (
 /obj/structure/railing/ms13/solo/industrial{
 	dir = 1
 	},
-/turf/open/floor/ms13/tile/full/navy,
+/obj/machinery/light/ms13,
+/obj/structure/chair/stool/blue/directional/north,
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker)
+"zx" = (
+/obj/effect/turf_decal/ms13/covering/tiles/white,
+/turf/closed/wall/ms13/vault,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -5290,9 +5340,12 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "zE" = (
-/obj/structure/bed/ms13/mattress/old,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
+/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
+/obj/machinery/light/ms13/bulb{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "zF" = (
 /obj/structure/ms13/storage/shelf{
 	dir = 8
@@ -5333,10 +5386,12 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "zP" = (
-/obj/machinery/light/ms13,
-/obj/structure/reagent_dispensers/fueltank,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/ms13/barricade{
+	dir = 8
+	},
+/obj/structure/ms13/barricade,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "zR" = (
 /obj/structure/chair/office/ms13/green/broken{
 	dir = 4
@@ -5392,7 +5447,15 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "Al" = (
-/turf/closed/wall/ms13/dungeon,
+/obj/structure/ms13/storage/store/metal{
+	dir = 4;
+	pixel_x = -4;
+	pixel_y = -3
+	},
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/lowrandom,
+/obj/effect/spawner/random/ms13/guaranteed/crafting/lowrandom,
+/obj/effect/spawner/random/ms13/guaranteed/crafting/lowrandom,
+/turf/open/floor/ms13/concrete/small,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -5444,8 +5507,8 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "Az" = (
-/obj/structure/ms13_rail/blast_door,
-/obj/structure/ms13_rail/blast_door/stop,
+/obj/structure/ms13_rail,
+/obj/structure/stairs/east,
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "AB" = (
@@ -5458,10 +5521,9 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "AD" = (
-/obj/structure/closet/crate/ms13/woodcrate,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
+/obj/machinery/light/ms13/bulb{
+	dir = 1
+	},
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "AH" = (
@@ -5488,7 +5550,7 @@
 "AK" = (
 /obj/structure/ms13_rail,
 /obj/item/stack/sheet/ms13/scrap,
-/turf/open/floor/ms13/concrete/industrial/walkway,
+/turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
 "AM" = (
 /obj/effect/turf_decal/trimline/yellow/line{
@@ -5533,17 +5595,9 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
 "AY" = (
-/obj/effect/mob_spawn/corpse/human/ms13/nomad,
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8
-	},
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/effect/turf_decal/ms13/covering/tiles/white,
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain)
 "Bc" = (
 /obj/structure/ms13/trash/papers/two{
 	dir = 8
@@ -5556,20 +5610,21 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Bg" = (
-/obj/structure/cable/smart_cable/color/yellow,
-/obj/machinery/power/ms13_rail_feeder{
-	dir = 2
+/obj/structure/closet/crate/ms13/vault_tec/pristine,
+/obj/structure/railing/ms13/solo{
+	dir = 8
 	},
-/obj/structure/ms13_rail/blast_door,
-/obj/structure/ms13_vehicle_frame/tram/blast_door{
-	id_tag = "bos_blast_mines";
-	id = "bos_blast_mines"
-	},
-/obj/structure/ms13/cable/red/splice,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/obj/item/ammo_box/magazine/ms13/r20,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Bi" = (
 /obj/structure/ms13/rug/red{
 	dir = 4
@@ -5677,12 +5732,8 @@
 /turf/closed/wall/ms13/craftable/scrap,
 /area/ms13/underground/mountain)
 "BT" = (
-/obj/effect/spawner/random/ms13/tools/farming,
-/obj/effect/spawner/random/ms13/tools/farming,
-/obj/effect/spawner/random/ms13/tools/farming,
-/obj/effect/spawner/random/ms13/tools/farming,
-/obj/structure/table/ms13/metal/grate,
-/turf/open/floor/ms13/tile/full/navy,
+/obj/structure/ms13_rail,
+/turf/closed/wall/ms13/vault,
 /area/ms13/underground/mountain_bunker)
 "BU" = (
 /obj/effect/turf_decal/trimline/yellow/line{
@@ -5704,10 +5755,14 @@
 /turf/open/floor/ms13/metal/plate,
 /area/ms13/town)
 "BZ" = (
-/obj/machinery/light/ms13/bulb/industrial{
-	dir = 4
+/obj/effect/mob_spawn/corpse/human/ms13/nomad,
+/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8
 	},
-/turf/open/floor/ms13/concrete,
+/turf/open/floor/ms13/metal/grate,
 /area/ms13/underground/mountain)
 "Cb" = (
 /obj/effect/landmark/start/ms13/scribe,
@@ -5723,22 +5778,11 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Cg" = (
-/obj/effect/decal/cleanable/blood/tracks,
-/obj/machinery/power/ms13_marker_suppressor{
-	enabled = 1
+/obj/item/trash/ms13/trash_pile/medtrash4,
+/turf/open/floor/ms13/concrete/cable/curved{
+	dir = 4
 	},
-/obj/machinery/light/ms13{
-	dir = 8
-	},
-/obj/structure/ms13/cable/red/splice{
-	dir = 8
-	},
-/turf/open/floor/ms13/concrete/industrial/walkway{
-	dir = 1
-	},
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/area/ms13/underground/mountain_bunker)
 "Ch" = (
 /obj/machinery/light/ms13,
 /turf/open/floor/ms13/tile/full/navy,
@@ -5758,6 +5802,15 @@
 /obj/effect/spawner/random/ms13/medical/lowrandom,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
+"Ck" = (
+/obj/item/radio/ms13/broadcast{
+	pixel_y = 1
+	},
+/obj/item/radio/ms13/broadcast{
+	pixel_y = 11
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Cn" = (
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
@@ -5787,14 +5840,11 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "Cs" = (
-/obj/structure/ms13/ore_deposit/random/low/drought,
-/obj/structure/ms13/cable/red/curve{
-	pixel_y = 0;
-	pixel_x = -3
-	},
-/obj/structure/ms13/cave_decor/support/wall,
+/obj/structure/ms13/cable/red,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "Cu" = (
 /obj/structure/ms13/cave_decor/support/wall,
 /obj/structure/table/ms13/no_smooth/cable_reel,
@@ -5922,13 +5972,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Da" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/machinery/door/poddoor/shutters/ms13/horizontal/red/right/pre_open,
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "Db" = (
 /obj/machinery/light/ms13/bulb{
 	dir = 8
@@ -5947,11 +5993,11 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Di" = (
-/obj/structure/ms13/cable/red,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 4
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Dk" = (
 /obj/structure/bed/ms13/bedframe/wire,
 /obj/structure/bed/ms13/mattress/filthy,
@@ -5986,13 +6032,9 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Ds" = (
-/obj/effect/spawner/random/ms13/tools/lights,
-/obj/effect/spawner/random/ms13/tools/lights,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13/ore_deposit/random/high/drought,
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain_bunker)
 "Dt" = (
 /obj/effect/spawner/random/ms13/food/trash,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -6085,14 +6127,11 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "DX" = (
-/obj/structure/ms13/barricade{
+/obj/machinery/button/ms13{
 	dir = 8
 	},
-/obj/structure/ms13/barricade,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/turf/open/floor/ms13/metal/plate,
+/area/ms13/underground/mountain)
 "Ea" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact/army,
 /obj/effect/spawner/random/ms13/ammo/lowrandom,
@@ -6135,12 +6174,15 @@
 /turf/open/floor/ms13/metal/grate,
 /area/ms13/underground/mountain_bunker)
 "Ek" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 8
+/obj/structure/ms13/barricade{
+	dir = 4
 	},
-/obj/item/stack/sheet/ms13/scrap,
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/structure/ms13/bars/rusty{
+	dir = 4
+	},
+/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Em" = (
 /obj/structure/ms13/cave_decor/support/beams,
 /obj/structure/ms13/cave_decor/sign_left,
@@ -6213,11 +6255,12 @@
 /turf/open/floor/ms13/concrete/industrial/walkway,
 /area/ms13/underground/mountain)
 "EA" = (
-/obj/structure/ms13/cave_decor/support/wall,
-/turf/open/floor/ms13/concrete/cable/curved{
-	dir = 8
-	},
-/area/ms13/underground/mountain)
+/obj/effect/turf_decal/ms13/graffiti/clueless/green,
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "EB" = (
 /obj/structure/ms13/lamp/medical_lamp{
 	dir = 1
@@ -6270,8 +6313,8 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "EO" = (
-/obj/structure/ms13_rail/blast_door,
-/turf/open/floor/ms13/tile/full/white,
+/obj/effect/turf_decal/ms13/covering/tiles/white,
+/turf/closed/wall/ms13/concrete,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -6292,18 +6335,6 @@
 /obj/structure/stairs/north,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
-"EW" = (
-/obj/structure/ms13_rail/blast_door,
-/obj/machinery/power/ms13_rail_feeder{
-	dir = 2
-	},
-/turf/open/floor/ms13/concrete/cable/node{
-	dir = 1
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
 "EX" = (
 /obj/structure/railing/ms13/solo{
 	dir = 4
@@ -6334,12 +6365,8 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "Fi" = (
-/obj/structure/ms13/storage/large/shelf,
-/obj/structure/ms13_rail_call_button{
-	id_tag = "bos_blast_mines";
-	pixel_y = 32
-	},
-/turf/open/floor/ms13/tile/full/navy,
+/obj/effect/turf_decal/ms13/graffiti/death,
+/turf/closed/wall/ms13/vault,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -6350,8 +6377,9 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Fm" = (
-/obj/machinery/ms13/substation/rusty,
-/turf/open/floor/ms13/concrete/cable/box,
+/obj/structure/bed/ms13/mattress/yellowed,
+/obj/structure/ms13/skeleton,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Fo" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact/sarsaparilla,
@@ -6456,13 +6484,8 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "FQ" = (
-/turf/open/floor/ms13/concrete/cable{
-	dir = 1
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/turf/open/floor/ms13/metal/plate,
+/area/ms13/underground/mountain)
 "FS" = (
 /obj/structure/ms13/cave_decor/boards/drought/northsouth,
 /obj/structure/chair/ms13/overlaypickup/plastic{
@@ -6615,9 +6638,13 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "GB" = (
-/obj/item/stack/sheet/ms13/scrap,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/desert)
+/obj/structure/stairs/west,
+/obj/structure/ms13/cable/red/smart,
+/turf/open/floor/ms13/tile/long,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "GC" = (
 /obj/structure/ms13/cave_decor/boards/drought/northsouth,
 /obj/structure/ms13/cable/red{
@@ -6628,6 +6655,10 @@
 /obj/structure/girder/ms13/bars,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"GG" = (
+/obj/structure/railing/ms13/solo/industrial,
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker)
 "GH" = (
 /obj/structure/ms13/rug/yellow,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -6698,12 +6729,13 @@
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/town)
 "Hh" = (
-/obj/structure/bed/ms13/mattress/stale,
-/obj/structure/ms13/lamp/mining_lamp{
-	pixel_y = 30
+/obj/structure/ms13/storage/large/shelf,
+/obj/structure/ms13_rail_call_button{
+	id_tag = "bos_blast_mines";
+	pixel_y = 32
 	},
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Hi" = (
 /obj/structure/cable/smart_cable/color/yellow,
 /obj/structure/cable/smart_cable/color/yellow,
@@ -6844,13 +6876,12 @@
 	name = "marker_storage"
 	})
 "HT" = (
-/obj/structure/ms13_rail/blast_door,
-/obj/structure/ms13_rail/blast_door/stop,
-/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/closet/crate/ms13/woodcrate,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
+/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier3,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "HU" = (
 /obj/structure/mirror/ms13{
 	pixel_y = 35
@@ -6887,10 +6918,8 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "Ig" = (
-/obj/structure/ms13/trash/wood{
-	dir = 8
-	},
-/turf/closed/mineral/random/ms13/drought,
+/obj/structure/ms13/cave_decor/support/wall/broken,
+/turf/closed/indestructible/rock/ms13/drought,
 /area/ms13/underground/mountain)
 "Ih" = (
 /obj/structure/ms13/rug/fancy,
@@ -6965,14 +6994,20 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Iv" = (
-/obj/structure/mirror/ms13{
-	pixel_y = 35
+/obj/structure/ms13/wall_decor/wallscreen{
+	pixel_y = 30;
+	pixel_x = 11
 	},
-/obj/structure/sink/ms13{
-	pixel_y = 14
+/obj/machinery/door/airlock/ms13/small{
+	pixel_y = 3;
+	pixel_x = 15;
+	dir = 4
 	},
-/turf/open/floor/ms13/tile,
-/area/ms13/underground/mountain_bunker)
+/turf/open/floor/ms13/tile/long,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "Ix" = (
 /obj/structure/table/ms13/wood,
 /obj/effect/spawner/random/ms13/ammo/highrandom,
@@ -6998,15 +7033,6 @@
 	},
 /turf/open/floor/ms13/tile/long,
 /area/ms13/town)
-"IE" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
 "IF" = (
 /obj/structure/ms13/storage/large/shelf{
 	dir = 4
@@ -7040,10 +7066,6 @@
 /obj/item/reagent_containers/glass/bucket/ms13,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
-"IQ" = (
-/obj/structure/stairs/south,
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/desert)
 "IR" = (
 /obj/item/ms13/brick{
 	pixel_x = 6;
@@ -7083,9 +7105,6 @@
 /obj/structure/cable/smart_cable/color/yellow,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
-"IY" = (
-/turf/closed/indestructible/rock/ms13/drought,
-/area/ms13/desert)
 "Ja" = (
 /obj/structure/table/ms13/wood/constructed,
 /obj/item/pickaxe/ms13,
@@ -7267,14 +7286,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Kd" = (
-/obj/machinery/light/ms13/bulb{
-	dir = 1
-	},
+/obj/item/stack/sheet/ms13/wood/plank,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "Ke" = (
 /obj/structure/ms13/rug/red,
 /obj/structure/bed/ms13/bedframe/wood,
@@ -7336,10 +7350,16 @@
 	},
 /area/ms13/town)
 "Kv" = (
-/obj/machinery/button/ms13{
-	dir = 8
-	},
-/turf/open/floor/ms13/concrete,
+/obj/structure/ms13/ore_deposit/random/low/drought,
+/obj/structure/ms13/cable/red,
+/turf/closed/mineral/random/ms13/drought,
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
+"Ky" = (
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
+/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
+/turf/open/floor/ms13/metal/grate,
 /area/ms13/underground/mountain)
 "Kz" = (
 /obj/machinery/light/ms13{
@@ -7389,12 +7409,19 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "KK" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/obj/effect/spawner/random/ms13/food/trash,
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/structure/table/ms13/metal/grate,
+/obj/item/stack/sheet/ms13/scrap_copper/five,
+/obj/item/stack/sheet/ms13/scrap_copper/five,
+/obj/item/stack/sheet/ms13/scrap_copper/five,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/obj/item/storage/ms13/toolbox/filled,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "KM" = (
 /obj/structure/ms13/cave_decor/support/wall/broken,
 /obj/structure/ms13/cable/red,
@@ -7493,13 +7520,9 @@
 	name = "marker_storage"
 	})
 "Lg" = (
-/obj/machinery/light/ms13{
-	dir = 4
-	},
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/machinery/power/apc/unlocked/ms13/south,
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "Lh" = (
 /mob/living/basic/ms13/hostile_animal/giantant,
 /obj/structure/ms13/bonepile,
@@ -7566,14 +7589,10 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Ly" = (
-/obj/machinery/light/ms13{
-	dir = 1
-	},
+/obj/effect/spawner/random/ms13/tools/lights,
+/obj/effect/spawner/random/ms13/tools/lights,
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "LB" = (
 /obj/structure/closet/crate/ms13/woodcrate,
 /obj/effect/spawner/random/ms13/crafting/precious,
@@ -7605,12 +7624,15 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "LH" = (
-/obj/structure/cable/smart_cable/color/yellow,
-/obj/structure/table/ms13/metal/grate,
-/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
-/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
-/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
-/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/obj/machinery/light/ms13/bulb{
+	dir = 1
+	},
+/obj/machinery/ms13/substation,
+/obj/structure/ms13/bars/rusty{
+	dir = 4
+	},
+/obj/structure/ms13/barricade,
+/obj/structure/ms13/cable/red/curve,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "LI" = (
@@ -7725,14 +7747,18 @@
 /turf/open/floor/ms13/tile/long/blue,
 /area/ms13/town)
 "Mf" = (
-/obj/machinery/door/airlock/ms13/brotherhood{
+/obj/structure/ms13/barricade{
+	dir = 4
+	},
+/obj/structure/ms13/barricade{
 	dir = 1
 	},
+/obj/effect/turf_decal/ms13/graffiti/stop,
+/obj/machinery/light/ms13/bulb{
+	dir = 4
+	},
 /turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "Mg" = (
 /obj/structure/chair/ms13/wood{
 	dir = 1
@@ -7744,15 +7770,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Ml" = (
-/obj/structure/ms13/trash/books/pile_alt,
-/obj/machinery/light/ms13/bulb{
-	dir = 1
-	},
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/stairs/east,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "Mm" = (
 /obj/structure/ms13/barrel/double/red/two,
 /turf/open/floor/plating/ms13/ground/desertalt,
@@ -7790,11 +7810,13 @@
 /turf/open/floor/ms13/metal/grate,
 /area/ms13/town)
 "Mx" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 8
+/obj/structure/closet/crate/ms13/footlocker{
+	dir = 8;
+	pixel_x = 8
 	},
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/effect/spawner/random/ms13/gun/lowrandom,
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "MA" = (
 /obj/structure/table/ms13/metal/alt,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -7826,13 +7848,8 @@
 /area/ms13/underground/mountain_bunker)
 "MG" = (
 /obj/structure/ms13_rail/blast_door,
-/turf/open/floor/ms13/concrete/cable/curved{
-	dir = 1
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/turf/closed/wall/ms13/vault,
+/area/ms13/underground/mountain_bunker)
 "MH" = (
 /obj/structure/table/ms13/metal/grate,
 /obj/effect/spawner/random/ms13/crafting/lowrandom,
@@ -7841,11 +7858,10 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "MI" = (
-/obj/structure/table/ms13/metal/grate,
-/obj/machinery/light/ms13/bulb{
-	dir = 1
+/obj/structure/chair/stool/blue/directional/north,
+/turf/open/floor/ms13/concrete/cable/curved{
+	dir = 8
 	},
-/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "MJ" = (
 /obj/machinery/door/unpowered/ms13/metal/mirrored/alt,
@@ -7856,6 +7872,13 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ms13/ground/desertalt,
+/area/ms13/town)
+"MR" = (
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8
+	},
+/turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "MS" = (
 /obj/effect/turf_decal/trimline/yellow/line{
@@ -7958,13 +7981,12 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/underground/mountain)
 "Np" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8;
-	pixel_y = 0
+/obj/structure/ms13/barricade{
+	dir = 4
 	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Nq" = (
 /turf/open/floor/ms13/metal/grate/border{
 	dir = 1
@@ -7974,6 +7996,12 @@
 /obj/structure/table/ms13/metal/alt,
 /obj/effect/spawner/random/ms13/medical/medkit,
 /turf/open/floor/ms13/tile/long/blue,
+/area/ms13/town)
+"Nt" = (
+/obj/structure/closet/crate/ms13/woodcrate,
+/obj/effect/spawner/random/ms13/tools/tool,
+/obj/effect/spawner/random/ms13/tools/tool,
+/turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "Nu" = (
 /obj/item/stack/sheet/ms13/wood/scrap_wood/two,
@@ -8028,15 +8056,12 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "NJ" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 4
-	},
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 1
-	},
-/obj/item/stack/sheet/ms13/wood/scrap_wood/two,
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/structure/closet/crate/trashcart/laundry,
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "NM" = (
 /obj/structure/table/ms13/wood/constructed,
 /obj/effect/spawner/random/ms13/crafting/precious,
@@ -8171,21 +8196,11 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "On" = (
-/obj/effect/mob_spawn/corpse/human/ms13/nomad,
-/obj/machinery/power/apc/ms13/directional{
-	pixel_y = 22;
+/obj/machinery/door/unpowered/ms13/metal/mirrored/red{
 	dir = 1
 	},
-/obj/machinery/light/ms13{
-	dir = 1
-	},
-/obj/effect/spawner/random/ms13/guaranteed/gun/tier1,
-/turf/open/floor/ms13/concrete/cable/node{
-	dir = 4
-	},
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "Oo" = (
 /obj/structure/ms13/cave_decor/support/wall,
 /obj/effect/spawner/random/ms13/food/junkfood_boxed,
@@ -8214,7 +8229,13 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "Ov" = (
-/obj/machinery/door/poddoor/shutters/ms13/horizontal/red/right/pre_open,
+/obj/machinery/light/ms13/bulb/industrial{
+	dir = 8
+	},
+/obj/machinery/power/apc/unlocked/ms13/west,
+/obj/structure/ms13/cable/red/splice{
+	dir = 8
+	},
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "Ow" = (
@@ -8441,10 +8462,8 @@
 	name = "marker_storage"
 	})
 "PU" = (
-/obj/machinery/button/ms13{
-	dir = 8
-	},
-/turf/open/floor/ms13/metal/plate,
+/obj/structure/ms13/cable/red,
+/turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "PY" = (
 /obj/effect/decal/cleanable/blood/tracks{
@@ -8524,13 +8543,14 @@
 /turf/open/floor/ms13/concrete/bricks,
 /area/ms13/town)
 "Qv" = (
-/obj/structure/ms13/cave_decor/support/beams,
 /obj/structure/ms13/cable/red/curve{
 	pixel_y = 0;
-	pixel_x = -3
+	pixel_x = -5
 	},
 /turf/closed/wall/ms13/craftable/scrap,
-/area/ms13/underground/mountain)
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "Qx" = (
 /obj/machinery/door/unpowered/ms13/seethrough/mirrored/grate{
 	dir = 8
@@ -8544,18 +8564,6 @@
 /obj/effect/spawner/random/ms13/locked/random/lowchance,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
-"Qz" = (
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 9
-	},
-/obj/effect/decal/cleanable/blood/tracks{
-	dir = 4
-	},
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
 "QA" = (
 /obj/machinery/door/airlock/ms13/barony{
 	dir = 4
@@ -8627,11 +8635,26 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/drylanders)
 "QP" = (
-/obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/industrial/walkway{
-	dir = 1
+/obj/structure/sink/ms13{
+	dir = 4
 	},
-/area/ms13/desert)
+/obj/structure/mirror/ms13{
+	dir = 4
+	},
+/obj/item/ms13/component/fusion{
+	pixel_y = -18;
+	pixel_x = -6
+	},
+/obj/structure/table/ms13/no_smooth/counter/metal{
+	dir = 4;
+	pixel_x = -10;
+	density = 0
+	},
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "QQ" = (
 /obj/structure/noticeboard/ms13/cork,
 /obj/structure/table/ms13/crafting/armorbench,
@@ -8667,13 +8690,18 @@
 /obj/structure/railing/ms13/solo/industrial,
 /turf/open/floor/ms13/metal/grate,
 /area/ms13/town)
+"Rb" = (
+/obj/structure/reagent_dispensers/fueltank,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Rc" = (
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/melee/tier2,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/structure/ms13/storage/large/shelf{
+	dir = 4
+	},
+/obj/effect/spawner/random/ms13/medical/surgical,
+/obj/effect/spawner/random/ms13/medical/surgical,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Rd" = (
 /obj/structure/table/ms13/metal/grate,
 /obj/structure/ms13/lamp/makeshift{
@@ -8749,9 +8777,11 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Ru" = (
-/obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/industrial/walkway,
-/area/ms13/desert)
+/obj/machinery/door/unpowered/ms13/metal/red{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker)
 "Rv" = (
 /obj/structure/closet/ms13/fridge,
 /obj/effect/spawner/random/ms13/food/random,
@@ -8866,11 +8896,9 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "Sn" = (
-/obj/item/radio/intercom/ms13{
-	pixel_x = -23
-	},
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/desert)
+/obj/structure/ms13_rail/blast_door,
+/turf/closed/wall/ms13/dungeon,
+/area/ms13/underground/mountain_bunker)
 "Ss" = (
 /obj/structure/ms13/wall_decor/poster/you,
 /turf/open/floor/ms13/metal/grate,
@@ -8888,9 +8916,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "Sw" = (
-/mob/living/basic/ms13/ghoul/brown,
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/effect/turf_decal/ms13/graffiti/deadman,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Sx" = (
 /obj/structure/chair/ms13/metal{
 	dir = 8
@@ -8929,15 +8957,8 @@
 /area/ms13/town)
 "SG" = (
 /obj/structure/ms13_rail,
-/obj/structure/stairs/south,
-/turf/open/floor/ms13/concrete/industrial/walkway,
+/turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
-"SI" = (
-/obj/effect/spawner/random/ms13/food/trash,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
 "SK" = (
 /obj/structure/table/ms13/no_smooth/counter/metal{
 	dir = 8
@@ -9012,9 +9033,10 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "Ta" = (
-/obj/structure/bed/ms13/mattress/yellowed,
-/obj/structure/ms13/skeleton,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
+/obj/structure/chair/ms13/metal{
+	dir = 4
+	},
+/turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain)
 "Tc" = (
 /turf/open/floor/ms13/concrete/industrial/walkway{
@@ -9078,11 +9100,8 @@
 	name = "marker_storage"
 	})
 "To" = (
-/obj/machinery/door/unpowered/ms13/metal/mirrored/red{
-	dir = 1
-	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain_bunker)
 "Tq" = (
 /obj/structure/ms13/rug/rubber{
 	dir = 4
@@ -9097,11 +9116,11 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Tt" = (
-/obj/structure/ms13/cave_decor/support/wall,
-/obj/structure/ms13/lamp/mining_lamp{
-	pixel_y = 30
+/obj/structure/closet/crate/ms13/footlocker{
+	dir = 4
 	},
-/obj/effect/spawner/random/ms13/tools/lights,
+/obj/effect/spawner/random/ms13/currency/drought/lowrandom,
+/obj/effect/spawner/random/ms13/currency/drought/highrandom,
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Tw" = (
@@ -9134,10 +9153,11 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "TF" = (
-/obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/cable/merge{
-	dir = 4
+/obj/structure/chair/office/ms13/blue{
+	pixel_y = -7;
+	pixel_x = -9
 	},
+/turf/open/floor/ms13/concrete/cable,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
@@ -9168,15 +9188,9 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "TK" = (
-/obj/structure/ms13_rail,
-/obj/structure/ms13_rail/station,
-/turf/open/floor/ms13/concrete/industrial/walkway{
-	dir = 1
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/railing/ms13/solo/industrial,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "TN" = (
 /obj/structure/chair/office/ms13/green/broken{
 	dir = 8
@@ -9207,15 +9221,22 @@
 	requires_power = 1
 	})
 "TR" = (
-/obj/structure/ms13/cave_decor/stalagmite,
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 1
+	},
+/turf/open/floor/ms13/concrete/cable,
+/area/ms13/underground/mountain_bunker)
 "TT" = (
-/obj/structure/ms13/cave_decor/support/wall/broken,
-/turf/closed/indestructible/rock/ms13/drought,
-/area/ms13/underground/mountain)
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 4
+	},
+/obj/item/stack/sheet/ms13/wood/plank,
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "TU" = (
 /obj/machinery/door/unpowered/ms13/seethrough/grate{
 	dir = 8
@@ -9231,14 +9252,12 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "TX" = (
-/obj/structure/table/ms13/metal/grate,
-/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
-/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
-/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
-/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
-/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/obj/machinery/light/ms13,
+/turf/open/floor/ms13/tile/long,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "TY" = (
 /obj/effect/turf_decal/trimline/yellow/line{
 	dir = 6
@@ -9283,6 +9302,13 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"Uk" = (
+/obj/machinery/button/ms13{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/ms13/metal/plate,
+/area/ms13/underground/mountain)
 "Ul" = (
 /obj/structure/closet/crate/ms13/woodcrate,
 /obj/effect/spawner/random/ms13/food/junkfood_canned,
@@ -9316,27 +9342,20 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Us" = (
-/obj/machinery/light/ms13{
-	dir = 8
-	},
+/obj/effect/spawner/random/ms13/tools/farming,
+/obj/effect/spawner/random/ms13/tools/farming,
+/obj/effect/spawner/random/ms13/tools/farming,
+/obj/effect/spawner/random/ms13/tools/farming,
+/obj/structure/table/ms13/metal/grate,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
+"Ut" = (
+/obj/structure/window/reinforced/fulltile/ms13/glass,
+/obj/structure/table/ms13/low_wall/metal,
 /turf/open/floor/ms13/concrete/cable{
 	dir = 1
 	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
-"Ut" = (
-/obj/structure/railing/ms13/solo/industrial{
-	dir = 1
-	},
-/turf/open/floor/ms13/concrete/cable/curved{
-	dir = 8
-	},
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/area/ms13/underground/mountain_bunker)
 "Uu" = (
 /obj/structure/ms13/turfdecor/drought,
 /mob/living/basic/ms13/ghoul/radioactive,
@@ -9448,7 +9467,7 @@
 	pixel_y = -7
 	},
 /obj/structure/ms13_rail,
-/turf/open/floor/ms13/concrete/industrial/walkway,
+/turf/open/floor/plating/ms13/ground/desert,
 /area/ms13/desert)
 "Vc" = (
 /turf/open/floor/plating/ms13/ground/mountain/drought,
@@ -9545,22 +9564,26 @@
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "VF" = (
-/obj/structure/cable/smart_cable/color/yellow,
-/obj/structure/table/ms13/metal/grate,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
-/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
-/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
-/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
-/obj/effect/spawner/random/ms13/tools/tool,
-/obj/effect/spawner/random/ms13/tools/tool,
-/obj/item/storage/ms13/toolbox/filled,
-/obj/item/storage/ms13/toolbox/filled,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker)
+/obj/structure/ms13/wall_decor/wallscreen{
+	pixel_y = 30;
+	pixel_x = 11
+	},
+/obj/machinery/light/ms13/bulb{
+	dir = 1
+	},
+/obj/structure/ms13/storage/store/metal{
+	dir = 4;
+	pixel_x = -4;
+	pixel_y = -1;
+	density = 0
+	},
+/obj/effect/spawner/random/ms13/guaranteed/crafting/lowrandom,
+/obj/effect/spawner/random/ms13/guaranteed/crafting/lowrandom,
+/turf/open/floor/ms13/tile/long,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "VG" = (
 /obj/structure/ms13/large_pipe/ground{
 	dir = 8
@@ -9729,6 +9752,12 @@
 	},
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
+"WI" = (
+/obj/structure/ms13/cdda/f_trashcan{
+	density = 0
+	},
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "WJ" = (
 /obj/structure/ms13/skeleton,
 /obj/effect/decal/cleanable/blood/old,
@@ -9763,11 +9792,11 @@
 	name = "marker_storage"
 	})
 "WN" = (
-/turf/closed/indestructible/ms13/metal,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/obj/structure/ms13/toilet{
+	dir = 1
+	},
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker)
 "WP" = (
 /obj/structure/closet/crate/ms13/woodcrate/compact,
 /obj/effect/spawner/random/ms13/drink/alcohol,
@@ -9795,11 +9824,14 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "Xe" = (
-/obj/effect/turf_decal/ms13/graffiti/death,
-/turf/closed/wall/ms13/vault,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/cable/smart_cable/color/yellow,
+/obj/structure/table/ms13/metal/grate,
+/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Xf" = (
 /obj/machinery/door/unpowered/ms13/metal/mirrored{
 	dir = 1
@@ -9807,11 +9839,9 @@
 /turf/open/floor/ms13/tile/long/blue,
 /area/ms13/town)
 "Xg" = (
-/turf/open/floor/plating/ms13/ground/desert,
-/area/ms13/underground/mountain_bunker{
-	name = "Brotherhood Tram";
-	requires_power = 1
-	})
+/mob/living/basic/ms13/hostile_animal/radroach,
+/turf/open/floor/ms13/concrete,
+/area/ms13/underground/mountain)
 "Xi" = (
 /obj/structure/ms13/rug/rubber,
 /mob/living/basic/ms13/hostile_animal/molerat,
@@ -9900,6 +9930,10 @@
 /obj/structure/ms13/wall_decor/flag/bos,
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/underground/mountain_bunker)
+"Xx" = (
+/obj/machinery/door/airlock/ms13/brotherhood,
+/turf/open/floor/ms13/tile/full/white,
+/area/ms13/underground/mountain_bunker)
 "XA" = (
 /obj/structure/ms13/barrel/triple/grey/three,
 /obj/structure/ms13/wall_decor/poster/bombs,
@@ -9915,17 +9949,11 @@
 /turf/open/floor/ms13/concrete/industrial,
 /area/ms13/town)
 "XD" = (
-/obj/effect/spawner/random/ms13/guaranteed/drugs/tier1,
-/obj/effect/spawner/random/ms13/guaranteed/currency/drought/tier1,
-/obj/structure/ms13/cable/red/curve{
-	pixel_x = -3;
-	dir = 8;
-	pixel_y = 0
+/obj/structure/railing/ms13/solo/industrial{
+	dir = 1
 	},
-/turf/open/floor/ms13/metal/grate,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "XF" = (
 /obj/structure/ms13/storage/shelf,
 /turf/open/floor/ms13/tile/long,
@@ -9935,6 +9963,13 @@
 /obj/effect/spawner/random/ms13/crafting/household,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
+"XH" = (
+/obj/structure/bed/ms13/mattress/stale,
+/obj/structure/ms13/lamp/mining_lamp{
+	pixel_y = 30
+	},
+/turf/open/floor/plating/ms13/ground/mountain/drought,
+/area/ms13/underground/mountain)
 "XI" = (
 /obj/structure/ms13/storage/large/shelf{
 	dir = 8
@@ -9981,7 +10016,13 @@
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
 "XS" = (
-/obj/structure/reagent_dispensers/fueltank,
+/obj/structure/ms13/barricade{
+	dir = 1
+	},
+/obj/structure/ms13/bars/rusty{
+	dir = 1
+	},
+/obj/structure/closet/crate/ms13/woodcrate/uncrowbarrable,
 /turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "XT" = (
@@ -9992,16 +10033,12 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "XU" = (
-/turf/open/floor/ms13/tile/full/white,
-/area/ms13/desert)
-"XV" = (
-/obj/structure/ms13/barricade{
-	dir = 8
+/obj/structure/ms13/trash/books/pile_alt,
+/obj/machinery/light/ms13/bulb{
+	dir = 1
 	},
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/goldman{
-	name = "marker_storage"
-	})
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "XY" = (
 /obj/machinery/door/unpowered/ms13/metal/red{
 	dir = 4
@@ -10043,10 +10080,11 @@
 	name = "marker_storage"
 	})
 "Yd" = (
-/obj/structure/ms13/ore_deposit/random/low/drought,
-/obj/structure/ms13/cable/red,
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/obj/machinery/button/ms13{
+	dir = 8
+	},
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "Yf" = (
 /obj/structure/ms13/storage/shelf,
 /obj/effect/spawner/random/ms13/crafting/electrical,
@@ -10058,12 +10096,18 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/underground/mountain_bunker)
 "Yh" = (
-/obj/structure/ms13/cable/red{
-	dir = 1;
-	pixel_y = 0
+/obj/structure/ms13/barricade{
+	dir = 1
 	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/obj/structure/ms13/barricade{
+	dir = 8
+	},
+/obj/structure/ms13/barricade{
+	dir = 4
+	},
+/obj/machinery/power/apc/unlocked/ms13/south,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Yi" = (
 /obj/item/clothing/suit/space/hardsuit/ms13/power_armor/t51,
 /turf/open/floor/ms13/metal/grate/border/warning,
@@ -10079,12 +10123,13 @@
 /turf/open/floor/ms13/metal/grate,
 /area/ms13/underground/mountain_bunker)
 "Yn" = (
-/obj/structure/ms13/cable/red/curve{
-	pixel_y = 0;
-	pixel_x = -3
+/obj/machinery/light/ms13{
+	dir = 8
 	},
-/turf/closed/mineral/random/ms13/drought,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/concrete/cable{
+	dir = 1
+	},
+/area/ms13/underground/mountain_bunker)
 "Yo" = (
 /obj/structure/ms13/pallet/stack{
 	dir = 1
@@ -10101,9 +10146,7 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/town)
 "Ys" = (
-/obj/structure/table/ms13/metal/alt,
-/obj/effect/spawner/random/ms13/medical/lowrandom,
-/turf/open/floor/ms13/tile/full/navy,
+/turf/open/floor/ms13/concrete/cable/curved,
 /area/ms13/underground/mountain_bunker)
 "Yt" = (
 /obj/structure/ms13/rug/mat/rubber,
@@ -10121,18 +10164,34 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Yw" = (
-/obj/structure/railing/ms13/solo/industrial{
+/obj/structure/chair/office/ms13/blue{
+	pixel_y = -3;
+	pixel_x = -9;
+	dir = 8
+	},
+/turf/open/floor/ms13/concrete/cable/curved{
 	dir = 1
 	},
-/turf/open/floor/ms13/concrete/cable,
 /area/ms13/underground/mountain_bunker{
 	name = "Brotherhood Tram";
 	requires_power = 1
 	})
 "Yx" = (
-/obj/structure/ms13/wall_decor/calendar,
 /obj/structure/cable/smart_cable/color/yellow,
-/turf/open/floor/ms13/tile/full/white,
+/obj/structure/table/ms13/metal/grate,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
+/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
+/obj/effect/spawner/random/ms13/guaranteed/tools/farming,
+/obj/effect/spawner/random/ms13/tools/tool,
+/obj/effect/spawner/random/ms13/tools/tool,
+/obj/item/storage/ms13/toolbox/filled,
+/obj/item/storage/ms13/toolbox/filled,
+/turf/open/floor/ms13/tile/full/navy,
 /area/ms13/underground/mountain_bunker)
 "Yy" = (
 /obj/structure/table/ms13/metal/small,
@@ -10175,8 +10234,13 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "YK" = (
-/turf/open/floor/ms13/concrete/industrial/walkway,
-/area/ms13/desert)
+/obj/structure/ms13/cable/red/curve{
+	pixel_x = -3;
+	dir = 8;
+	pixel_y = 0
+	},
+/turf/open/floor/ms13/concrete,
+/area/ms13/town)
 "YL" = (
 /obj/structure/ms13/turfdecor/drought,
 /obj/effect/spawner/random/ms13/tools/farming,
@@ -10190,11 +10254,11 @@
 /turf/open/floor/ms13/tile/full/white,
 /area/ms13/town)
 "YN" = (
-/obj/machinery/light/ms13/bulb/industrial{
-	dir = 1
-	},
-/turf/open/floor/ms13/concrete,
-/area/ms13/underground/mountain)
+/turf/open/floor/ms13/tile,
+/area/ms13/underground/mountain_bunker{
+	name = "Brotherhood Tram";
+	requires_power = 1
+	})
 "YP" = (
 /obj/structure/closet/crate/ms13/army,
 /obj/effect/spawner/random/ms13/armor/headgear,
@@ -10261,9 +10325,13 @@
 /turf/open/floor/ms13/concrete,
 /area/ms13/town)
 "Zg" = (
-/obj/structure/stairs/south,
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/obj/item/reagent_containers/glass/bucket/ms13,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "Zi" = (
 /obj/structure/ms13/skeleton,
 /obj/effect/spawner/random/ms13/clothing/backpack/high,
@@ -10282,9 +10350,13 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "Zr" = (
-/mob/living/basic/ms13/hostile_animal/radroach,
-/turf/open/floor/ms13/concrete,
-/area/ms13/town)
+/obj/structure/ms13/cave_decor/support/wall,
+/turf/open/floor/ms13/concrete/cable/curved{
+	dir = 8
+	},
+/area/ms13/goldman{
+	name = "marker_storage"
+	})
 "Zt" = (
 /obj/structure/ms13/turfdecor/drought,
 /obj/structure/ms13/trash/food/glass,
@@ -10335,11 +10407,11 @@
 /turf/open/floor/plating/ms13/ground/mountain/drought,
 /area/ms13/underground/mountain)
 "ZE" = (
-/obj/item/stack/sheet/ms13/wood/plank,
-/turf/open/floor/ms13/tile/full/navy,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/railing/ms13/solo/industrial,
+/turf/open/floor/ms13/concrete/cable/curved{
+	dir = 8
+	},
+/area/ms13/underground/mountain_bunker)
 "ZJ" = (
 /obj/structure/ms13/storage/large/shelf{
 	dir = 8
@@ -10393,23 +10465,24 @@
 /obj/effect/spawner/random/ms13/crafting/household,
 /turf/open/floor/plating/ms13/ground/desertalt,
 /area/ms13/town)
+"ZW" = (
+/obj/machinery/light/ms13,
+/obj/structure/closet/crate/ms13/woodcrate,
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier3,
+/obj/effect/spawner/random/ms13/guaranteed/drugs/tier2,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "ZX" = (
-/obj/structure/ms13/cable/red/curve,
-/turf/open/floor/plating/ms13/ground/mountain/drought,
-/area/ms13/underground/mountain_bunker{
-	name = "BoS Mines"
-	})
+/obj/structure/table/ms13/low_wall/vault,
+/obj/structure/window/reinforced/fulltile/ms13/glass,
+/turf/open/floor/ms13/tile/full/navy,
+/area/ms13/underground/mountain_bunker)
 "ZY" = (
 /obj/structure/ms13/pipes/horizontal/down/single,
 /turf/open/floor/wood/ms13/wide,
 /area/ms13/town)
 "ZZ" = (
-/obj/structure/ms13_vehicle_frame/tram/blast_door{
-	id_tag = "bos_blast_door";
-	id = "bos_blast_door"
-	},
-/obj/structure/ms13_rail/blast_door,
-/turf/open/floor/ms13/concrete/cable{
+/turf/open/floor/ms13/concrete/cable/curved{
 	dir = 1
 	},
 /area/ms13/underground/mountain_bunker{
@@ -10419,6 +10492,10 @@
 
 (1,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 uD
@@ -10459,10 +10536,6 @@ uD
 xq
 xq
 xq
-uD
-uD
-uD
-uD
 uD
 uD
 uD
@@ -10621,61 +10694,61 @@ uD
 "}
 (2,1,1) = {"
 uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
 yK
 yK
 yK
-yK
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
 yK
 yK
 yK
@@ -10823,6 +10896,10 @@ uD
 "}
 (3,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 uD
@@ -10898,10 +10975,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-Ig
 yK
 yK
 yK
@@ -11025,59 +11098,61 @@ uD
 "}
 (4,1,1) = {"
 uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
 yK
 yK
+yK
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
 yK
 yK
 yK
@@ -11117,8 +11192,6 @@ yK
 yK
 yK
 EC
-yK
-yK
 yK
 yK
 yK
@@ -11227,59 +11300,61 @@ uD
 "}
 (5,1,1) = {"
 uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
 yK
 yK
+yK
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
 yK
 yK
 yK
@@ -11321,8 +11396,6 @@ JF
 uz
 bl
 JF
-yK
-yK
 yK
 yK
 yK
@@ -11429,59 +11502,61 @@ uD
 "}
 (6,1,1) = {"
 uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-xq
-xq
-xq
-xq
-xq
-xq
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
-uD
 yK
 yK
+yK
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+xq
+xq
+xq
+xq
+xq
+xq
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
+uD
 yK
 yK
 yK
@@ -11524,8 +11599,6 @@ uz
 Pk
 uz
 uz
-yK
-yK
 yK
 yK
 yK
@@ -11631,6 +11704,10 @@ uD
 "}
 (7,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -11693,8 +11770,6 @@ yK
 yK
 qm
 qm
-yK
-yK
 yK
 yK
 yK
@@ -11726,8 +11801,6 @@ uz
 jO
 uz
 uz
-yK
-yK
 yK
 yK
 yK
@@ -11833,6 +11906,10 @@ uD
 "}
 (8,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -11913,8 +11990,6 @@ yK
 yK
 yK
 yK
-yK
-yK
 wo
 AS
 pq
@@ -11928,8 +12003,6 @@ uz
 uz
 uz
 uz
-yK
-yK
 yK
 yK
 yK
@@ -12035,6 +12108,10 @@ uD
 "}
 (9,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -12100,8 +12177,6 @@ dh
 dh
 qm
 qm
-yK
-yK
 yK
 yK
 yK
@@ -12130,8 +12205,6 @@ uz
 uz
 uz
 JF
-yK
-yK
 yK
 yK
 yK
@@ -12237,6 +12310,10 @@ uD
 "}
 (10,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -12302,8 +12379,6 @@ dh
 dh
 qm
 qm
-yK
-yK
 yK
 yK
 yK
@@ -12331,8 +12406,6 @@ zn
 uz
 uz
 uz
-yK
-yK
 yK
 yK
 yK
@@ -12439,6 +12512,10 @@ uD
 "}
 (11,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -12519,8 +12596,6 @@ yK
 yK
 yK
 yK
-yK
-yK
 HW
 HW
 wo
@@ -12532,8 +12607,6 @@ yK
 yK
 JF
 uz
-yK
-yK
 yK
 yK
 yK
@@ -12641,6 +12714,10 @@ uD
 "}
 (12,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -12708,10 +12785,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -12843,6 +12916,10 @@ uD
 "}
 (13,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -12910,10 +12987,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -13045,6 +13118,10 @@ uD
 "}
 (14,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -13113,10 +13190,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -13247,6 +13320,10 @@ uD
 "}
 (15,1,1) = {"
 uD
+yK
+yK
+yK
+uD
 uD
 uD
 xq
@@ -13321,10 +13398,6 @@ yK
 yK
 yK
 pt
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -13452,19 +13525,7 @@ uD
 yK
 yK
 yK
-qm
-qm
-qm
-qm
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
+uD
 yK
 yK
 yK
@@ -13480,6 +13541,22 @@ yK
 yK
 yK
 yK
+yK
+yK
+yK
+yK
+qm
+qm
+qm
+qm
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
 qm
 qm
 qm
@@ -13517,10 +13594,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -13654,6 +13727,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 qm
 qm
 qm
@@ -13719,10 +13796,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -13856,6 +13929,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -13922,10 +13999,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -14058,6 +14131,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -14124,10 +14201,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -14260,6 +14333,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -14331,10 +14408,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-pt
 yK
 yK
 yK
@@ -14462,6 +14535,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -14528,10 +14605,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -14664,6 +14737,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -14731,10 +14808,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -14866,6 +14939,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -14933,10 +15010,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -15068,17 +15141,7 @@ uD
 yK
 yK
 yK
-yK
-qm
-qm
-qm
-qm
-yK
-yK
-yK
-yK
-yK
-yK
+uD
 yK
 yK
 yK
@@ -15087,40 +15150,6 @@ qm
 qm
 qm
 qm
-qm
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-qm
-qm
-qm
-qm
-qm
-qm
-qm
-qm
-qm
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -15135,10 +15164,54 @@ qm
 qm
 qm
 qm
+qm
 yK
 yK
 yK
 yK
+yK
+yK
+yK
+qm
+qm
+qm
+qm
+qm
+qm
+qm
+qm
+qm
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+qm
+qm
+qm
+qm
 yK
 yK
 yK
@@ -15270,16 +15343,7 @@ uD
 yK
 yK
 yK
-yK
-qm
-qm
-qm
-qm
-yK
-yK
-yK
-yK
-yK
+uD
 yK
 yK
 yK
@@ -15288,7 +15352,6 @@ qm
 qm
 qm
 qm
-qm
 yK
 yK
 yK
@@ -15297,10 +15360,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 yK
 qm
 qm
@@ -15315,6 +15374,24 @@ yK
 yK
 yK
 yK
+qm
+qm
+qm
+qm
+yK
+qm
+qm
+qm
+qm
+qm
+yK
+yK
+yK
+yK
+yK
+yK
+yK
+yK
 yK
 yK
 yK
@@ -15337,10 +15414,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -15472,6 +15545,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -15539,10 +15616,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -15674,6 +15747,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 qm
 qm
@@ -15741,10 +15818,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -15876,6 +15949,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
@@ -15943,10 +16020,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -16078,6 +16151,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
@@ -16144,10 +16221,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -16280,6 +16353,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
@@ -16345,10 +16422,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -16482,6 +16555,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
@@ -16546,10 +16623,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -16684,6 +16757,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -16743,10 +16820,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -16886,6 +16959,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -16945,10 +17022,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -17088,6 +17161,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -17147,10 +17224,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -17290,6 +17363,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -17349,10 +17426,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -17492,6 +17565,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -17550,10 +17627,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -17694,6 +17767,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -17752,10 +17829,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -17896,6 +17969,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -17954,10 +18031,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -18098,6 +18171,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -18167,10 +18244,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -18300,6 +18373,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 yK
@@ -18370,10 +18447,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -18502,6 +18575,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
@@ -18573,10 +18650,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -18704,23 +18777,27 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
 qm
-yK
-yK
-WB
-WB
+KR
+KR
+HN
+HN
 HN
 KR
 HN
 Tx
 Tx
-TR
-Tx
-Tx
-KR
+wU
+hH
+hH
+yK
 yK
 WB
 yK
@@ -18777,10 +18854,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -18906,23 +18979,27 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
 qm
-WB
-yK
-WB
-yK
+HN
+KR
+HN
+KR
 HN
 HN
 HN
 cC
 ig
-Rc
-Tx
-TR
-KR
+Ky
+hH
+wU
+yK
 yK
 WB
 yK
@@ -18980,10 +19057,6 @@ qm
 qm
 qm
 qm
-qm
-qm
-qm
-yK
 yK
 yK
 yK
@@ -19108,23 +19181,27 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
 qm
-qm
-WB
-WB
-yK
+li
+HN
+HN
+KR
 KR
 Tn
 Tx
 hN
 KI
-tW
-Lg
-Tx
-HN
+CX
+cd
+hH
+WB
 yK
 WB
 yK
@@ -19177,10 +19254,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -19310,23 +19383,27 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 yK
 qm
 qm
-qm
-WB
-yK
-pb
+li
+HN
+KR
+in
 bX
 Mt
 te
 mA
 Yc
-rG
-HN
-On
-HN
+pc
+WB
+az
+WB
 yK
 yK
 yK
@@ -19380,10 +19457,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -19512,23 +19585,27 @@ uD
 yK
 yK
 yK
+uD
 yK
 yK
+yK
+yK
+yK
 qm
 qm
-qm
-WB
-WB
-ti
+li
+HN
+HN
+lx
 Ne
 rH
 Lf
 pv
 bt
-Qz
-Cg
-yb
-HN
+lQ
+io
+qA
+WB
 yK
 WB
 yK
@@ -19584,10 +19661,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -19714,23 +19787,27 @@ uD
 yK
 yK
 yK
+uD
 yK
 yK
+yK
+yK
+yK
 qm
 qm
-qm
-qm
+li
+li
+HN
+fB
+PT
+PT
+HN
+Tx
+Tx
+rO
+ro
+BZ
 WB
-Fm
-PT
-PT
-HN
-Tx
-Tx
-tY
-ve
-AY
-HN
 yK
 yK
 yK
@@ -19788,10 +19865,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-qm
-qm
 qm
 qm
 qm
@@ -19914,25 +19987,29 @@ uD
 (48,1,1) = {"
 uD
 yK
+yK
+yK
+uD
+yK
 JF
 yK
 yK
 qm
 qm
 qm
-qm
-WB
-Yn
-EA
+li
+HN
+ov
+Zr
 PT
 PT
 SO
 HN
 hn
-mV
-XD
-HN
-HN
+dB
+ot
+WB
+WB
 WB
 yK
 yK
@@ -19990,10 +20067,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-qm
 qm
 qm
 qm
@@ -20116,25 +20189,29 @@ uD
 (49,1,1) = {"
 uD
 yK
+yK
+yK
+uD
+yK
 hw
 uz
 yK
 qm
 qm
 qm
-Cs
-xu
-eQ
-yK
+qc
+fS
+em
+KR
 nI
 KR
 KR
 HN
 kK
-HN
-HN
-HN
-HN
+WB
+WB
+WB
+WB
 WB
 yK
 yK
@@ -20183,10 +20260,6 @@ lb
 lb
 lb
 uz
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -20318,25 +20391,29 @@ uD
 (50,1,1) = {"
 uD
 yK
+yK
+yK
+uD
+yK
 gl
 uz
 yK
 qm
 qm
 qm
-Yd
-WB
-yK
-yK
+Kv
+HN
+KR
+KR
 Oj
 jl
 nH
 cN
 WM
-em
-KR
-KR
-HN
+ab
+yK
+yK
+WB
 yK
 yK
 qm
@@ -20386,10 +20463,6 @@ yK
 uz
 uz
 uz
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -20520,25 +20593,29 @@ uD
 (51,1,1) = {"
 uD
 yK
+yK
+yK
+uD
+yK
 uz
 uz
 uz
 yK
 qm
 qm
-lR
-WB
-yK
-yK
+ea
+HN
+KR
+KR
 mU
 Ll
 xa
 PY
 KR
-KR
-KR
-KR
-nN
+yK
+yK
+yK
+tF
 yK
 yK
 qm
@@ -20589,10 +20666,6 @@ yK
 uz
 uz
 uz
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -20723,24 +20796,28 @@ uD
 uD
 yK
 yK
+yK
+uD
+yK
+yK
 tj
 uz
 uz
 yK
-yK
-pN
-yK
-lB
+KR
+Cs
+KR
+Qv
 HJ
 Gz
 Xs
 gs
 KR
 KR
-KR
-KR
-XV
-DX
+yK
+yK
+AV
+zP
 yK
 yK
 yK
@@ -20798,10 +20875,6 @@ yK
 yK
 Zy
 JF
-yK
-yK
-yK
-yK
 yK
 qm
 qm
@@ -20925,24 +20998,28 @@ uD
 uD
 yK
 yK
+yK
+uD
+yK
+yK
 uz
 uz
 uz
 uz
 yK
-lR
-Qv
+ea
 lI
+tQ
+KR
+KR
+KR
+KR
+KR
+KR
 yK
-KR
-KR
-KR
-KR
-KR
-KR
-KR
-KR
-KR
+yK
+yK
+yK
 yK
 yK
 yK
@@ -20999,10 +21076,6 @@ yK
 yK
 uz
 ys
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -21128,6 +21201,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 uz
 uz
 FJ
@@ -21200,10 +21277,6 @@ hL
 Ls
 uz
 aI
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -21330,6 +21403,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 uz
 pN
@@ -21400,10 +21477,6 @@ yK
 yK
 Wf
 uz
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -21532,6 +21605,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 xi
 gM
@@ -21597,10 +21674,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -21734,6 +21807,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 BQ
 TV
@@ -21800,10 +21877,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -21936,6 +22009,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 nK
 pN
@@ -22003,10 +22080,6 @@ qm
 dh
 dh
 dh
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -22138,6 +22211,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 uE
 lJ
@@ -22206,10 +22283,6 @@ dh
 dh
 dh
 dh
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -22340,6 +22413,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 NZ
 uz
@@ -22368,7 +22445,7 @@ yK
 yK
 Pl
 uz
-uz
+bG
 uz
 uz
 uz
@@ -22411,10 +22488,6 @@ dh
 dh
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -22542,6 +22615,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 Qi
 uz
@@ -22614,10 +22691,6 @@ dh
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 qm
@@ -22744,6 +22817,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 YJ
 uz
@@ -22818,10 +22895,6 @@ qm
 qm
 qm
 qm
-qm
-qm
-qm
-dh
 dh
 qm
 qm
@@ -22946,6 +23019,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 pN
 uz
@@ -23020,10 +23097,6 @@ qm
 qm
 qm
 qm
-qm
-qm
-dh
-dh
 dh
 dh
 qm
@@ -23148,6 +23221,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 lS
 uz
@@ -23222,10 +23299,6 @@ dh
 qm
 qm
 qm
-qm
-qm
-dh
-dh
 dh
 dh
 yK
@@ -23350,6 +23423,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 pN
 vn
@@ -23424,10 +23501,6 @@ qm
 qm
 qm
 qm
-qm
-qm
-dh
-dh
 dh
 qm
 qm
@@ -23552,14 +23625,18 @@ uD
 yK
 yK
 yK
+uD
 yK
-in
-Sw
-UH
-lh
-lh
-lh
-lh
+yK
+yK
+yL
+PU
+xV
+GN
+WB
+WB
+WB
+WB
 yK
 qm
 qm
@@ -23626,10 +23703,6 @@ qm
 qm
 yK
 yK
-yK
-yK
-yK
-qm
 qm
 qm
 qm
@@ -23751,17 +23824,21 @@ uD
 "}
 (67,1,1) = {"
 uD
-WB
-BQ
-BQ
-WB
-in
-UH
-UH
-qx
-nQ
-nQ
+yK
+yK
+yK
+uD
 lh
+tJ
+tJ
+lh
+PU
+GN
+GN
+rG
+FQ
+FQ
+WB
 yK
 qm
 qm
@@ -23826,10 +23903,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 qm
@@ -23953,17 +24026,21 @@ uD
 "}
 (68,1,1) = {"
 uD
-WB
-sn
-UH
-cx
-in
-UH
-Kv
+yK
+yK
+yK
+uD
+lh
+sr
+GN
 Ov
 PU
-nQ
-lh
+GN
+Yd
+Da
+DX
+FQ
+WB
 yK
 yK
 yK
@@ -24028,10 +24105,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 qm
@@ -24155,18 +24228,22 @@ uD
 "}
 (69,1,1) = {"
 uD
+yK
+yK
+yK
+uD
+tJ
+GN
+GN
+ic
+YK
+Nt
+lh
+lh
 BQ
-UH
-vy
-nF
-Np
-hV
-lh
-lh
-lh
-lh
-lh
-lh
+WB
+WB
+WB
 yK
 yK
 yK
@@ -24230,10 +24307,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -24357,18 +24430,22 @@ uD
 "}
 (70,1,1) = {"
 uD
+yK
+yK
+yK
 BQ
-YN
-in
-UH
+tJ
 lh
 lh
+PU
+GN
+Qa
 lh
 cI
-GN
-qK
-gq
-lh
+UH
+pi
+Ta
+WB
 rq
 uz
 uz
@@ -24432,10 +24509,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -24559,18 +24632,22 @@ uD
 "}
 (71,1,1) = {"
 uD
+yK
+yK
+yK
 BQ
-UH
-in
-UH
-Zg
-Zg
-lh
+sm
+sm
+GN
+PU
+GN
+GN
+tJ
 wp
-GN
-GN
-GN
-To
+UH
+UH
+UH
+On
 uz
 uz
 uz
@@ -24593,11 +24670,11 @@ uz
 uz
 uz
 uz
-yK
+lM
 yK
 uz
 uz
-Ip
+uz
 yK
 Pl
 uz
@@ -24634,10 +24711,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -24761,18 +24834,22 @@ uD
 "}
 (72,1,1) = {"
 uD
-WB
-UH
-lC
-Yh
+yK
+yK
+yK
+BQ
 dS
-dS
-lh
+sn
+sL
+MR
+GN
+GN
+tJ
 al
-Zr
-GN
-GN
-rV
+Xg
+UH
+UH
+jY
 uz
 uz
 uz
@@ -24795,11 +24872,11 @@ uz
 uz
 uz
 uz
-uz
-uz
-uz
-uz
 Ip
+uz
+uz
+bG
+uz
 yK
 uz
 QG
@@ -24836,10 +24913,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -24963,18 +25036,22 @@ uD
 "}
 (73,1,1) = {"
 uD
-WB
-YN
-UH
-UH
+yK
+yK
+yK
+BQ
 lh
 lh
+lh
+GN
+GN
+Qa
 lh
 LC
-re
-GN
-ET
-lh
+lB
+UH
+ze
+WB
 nb
 JF
 uz
@@ -24997,11 +25074,11 @@ uz
 uz
 uz
 uz
-uz
-uz
-uz
-uz
 Ip
+uz
+uz
+uz
+uz
 yK
 tj
 QG
@@ -25038,10 +25115,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -25165,18 +25238,22 @@ uD
 "}
 (74,1,1) = {"
 uD
-BQ
-UH
-UH
-UH
-UH
-UH
+yK
+yK
+yK
+uD
+tJ
+GN
+GN
+GN
+GN
+GN
 lh
 lh
-lh
-lh
-lh
-lh
+WB
+WB
+WB
+WB
 yK
 yK
 yK
@@ -25196,7 +25273,7 @@ uz
 mW
 rx
 uz
-uz
+bG
 uz
 uz
 uz
@@ -25240,10 +25317,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -25367,17 +25440,21 @@ uD
 "}
 (75,1,1) = {"
 uD
-BQ
-mD
-UH
-BZ
-UH
-UH
-mF
-qx
-wV
-nQ
-lh
+yK
+yK
+yK
+uD
+tJ
+mV
+GN
+Qa
+GN
+GN
+eQ
+rG
+Uk
+FQ
+WB
 yK
 yK
 yK
@@ -25441,10 +25518,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -25569,17 +25642,21 @@ uD
 "}
 (76,1,1) = {"
 uD
-WB
-BQ
-BQ
-WB
-UH
-UH
-UH
-Ov
-nQ
-nQ
+yK
+yK
+yK
+uD
 lh
+tJ
+tJ
+lh
+GN
+GN
+GN
+Da
+FQ
+FQ
+WB
 yK
 yK
 yK
@@ -25642,10 +25719,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -25774,14 +25847,18 @@ uD
 yK
 yK
 yK
+uD
 yK
-UH
-UH
-vW
-lh
-lh
-lh
-lh
+yK
+yK
+yL
+GN
+GN
+Lg
+WB
+WB
+WB
+WB
 yK
 qm
 qm
@@ -25842,10 +25919,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -25976,6 +26049,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 pt
 uz
 uz
@@ -26043,10 +26120,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -26178,6 +26251,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 pt
 jy
 uz
@@ -26244,10 +26321,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -26380,6 +26453,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 pt
 uz
 uz
@@ -26446,10 +26523,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -26582,6 +26655,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 uz
 uz
 uz
@@ -26603,7 +26680,7 @@ qm
 yK
 yK
 YJ
-uz
+bG
 uz
 pt
 yK
@@ -26655,10 +26732,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-pt
 yK
 yK
 yK
@@ -26784,6 +26857,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 uz
 it
 uz
@@ -26823,7 +26900,7 @@ uz
 uz
 uz
 uz
-Be
+jR
 uz
 uz
 uz
@@ -26858,10 +26935,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-LX
 yK
 yK
 yK
@@ -26986,6 +27059,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 uz
 uz
@@ -27050,10 +27127,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -27188,6 +27261,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 JF
 uz
@@ -27252,10 +27329,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -27390,6 +27463,10 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 yK
 uz
 uz
@@ -27421,7 +27498,7 @@ uz
 uz
 uz
 uz
-uz
+bG
 uz
 uz
 uz
@@ -27453,10 +27530,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -27592,10 +27665,14 @@ uD
 yK
 yK
 yK
+uD
+yK
+yK
+yK
 it
+uz
+uz
 FJ
-FC
-FC
 cw
 yK
 yK
@@ -27657,10 +27734,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -27791,17 +27864,23 @@ uD
 "}
 (87,1,1) = {"
 uD
+uD
+uD
+yK
+yK
+yK
+uD
 Tl
-Tl
-qY
-we
-Di
-Tl
-Tl
-Tl
-Tl
-Tl
-Tl
+ln
+gq
+To
+qK
+ln
+ln
+ln
+ln
+ln
+ln
 yK
 cV
 yK
@@ -27825,9 +27904,7 @@ cV
 uD
 uD
 uD
-uD
 uz
-bG
 uz
 yK
 yK
@@ -27861,10 +27938,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -27993,17 +28066,23 @@ uD
 "}
 (88,1,1) = {"
 uD
+uD
+uD
+yK
+yK
+yK
+uD
 Tl
-tG
-tG
-HT
-wU
-Bg
-tG
+zp
+zp
 vJ
-tG
-hZ
-Tl
+gU
+ag
+zp
+pD
+zp
+NN
+ln
 yK
 uD
 uD
@@ -28027,8 +28106,6 @@ uD
 uD
 uD
 uD
-uD
-GK
 uz
 cq
 pt
@@ -28064,10 +28141,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -28195,21 +28268,27 @@ uD
 "}
 (89,1,1) = {"
 uD
-Tl
-Tl
-we
-ZX
-mb
-Tl
-Tl
-Tl
-uv
-Tl
-Tl
-bs
 uD
-Tt
-Ta
+uD
+yK
+yK
+yK
+uD
+Tl
+ln
+To
+eq
+uv
+ln
+ln
+ln
+Ds
+ln
+ln
+ve
+uD
+zr
+Fm
 Gs
 uz
 ln
@@ -28229,9 +28308,7 @@ uD
 uD
 uD
 uD
-uD
-uz
-uz
+Pl
 cq
 pt
 yK
@@ -28266,10 +28343,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -28396,15 +28469,21 @@ yK
 uD
 "}
 (90,1,1) = {"
+uD
+uD
+uD
+yK
+yK
+yK
 Tl
 mK
-bL
-ha
-ab
-Da
-wD
-pi
-Tl
+LH
+qY
+TT
+Di
+lC
+nN
+ln
 yK
 Pv
 uz
@@ -28422,17 +28501,15 @@ aS
 rD
 Ii
 Iq
-Iv
+hZ
 Nn
-zr
-pc
+Ru
+WN
 ln
 uD
 uD
 uD
 uD
-uD
-uz
 uz
 cq
 pt
@@ -28468,10 +28545,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -28598,22 +28671,28 @@ yK
 uD
 "}
 (91,1,1) = {"
+uD
+uD
+uD
+yK
+yK
+yK
 Tl
 YY
-tD
-SI
-nz
-lx
-wD
-zo
-Tl
+lA
+qx
+Sw
+iD
+lC
+Yh
+ln
 yK
 uz
 uz
 cq
 uD
 Wf
-lQ
+Mx
 Gs
 uD
 Kr
@@ -28624,8 +28703,8 @@ NN
 Fu
 lY
 Iq
-cb
-wy
+mN
+eM
 pn
 pn
 ln
@@ -28633,8 +28712,6 @@ uD
 uD
 uD
 uD
-uD
-kw
 uz
 cq
 pt
@@ -28670,10 +28747,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -28800,15 +28873,21 @@ yK
 uD
 "}
 (92,1,1) = {"
+uD
+uD
+uD
+yK
+yK
+yK
 Tl
 Wi
-yR
-ZE
-qc
-zw
-li
-pY
-Tl
+XS
+Kd
+mF
+Np
+qC
+Mf
+ln
 yK
 uz
 uz
@@ -28826,17 +28905,15 @@ Cb
 NN
 lc
 Iq
-Iv
+hZ
 Nn
-zr
-pc
+Ru
+WN
 ln
 uD
 uD
 uD
 uD
-uD
-uz
 uz
 uz
 yK
@@ -28872,10 +28949,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -29002,15 +29075,21 @@ yK
 uD
 "}
 (93,1,1) = {"
-eC
-yY
-bD
-bD
-Tl
-GM
-vA
-GM
-GM
+uD
+uD
+uD
+yK
+yK
+yK
+EA
+KK
+Ek
+Ek
+ln
+ln
+ZX
+ln
+ln
 yK
 tj
 uz
@@ -29037,9 +29116,7 @@ ln
 ln
 uD
 uD
-uD
-uz
-uz
+Pl
 Ui
 yK
 yK
@@ -29079,10 +29156,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -29204,15 +29277,21 @@ yK
 uD
 "}
 (94,1,1) = {"
-Tl
-Xe
-fd
-tN
-Tl
-Fi
-dF
-qC
+uD
+uD
+uD
+yK
+yK
+yK
 GM
+Fi
+zE
+lc
+ln
+Hh
+qx
+yR
+ln
 Gs
 Gs
 rp
@@ -29233,14 +29312,12 @@ Iq
 Xv
 lc
 Iq
-sr
-uN
-Ys
+Zg
+Rc
+vx
 ln
 uD
 uD
-uD
-Pl
 uz
 Ui
 yK
@@ -29279,10 +29356,6 @@ qm
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -29407,14 +29480,20 @@ uD
 "}
 (95,1,1) = {"
 uD
-Tl
-Tl
-nu
-Tl
-Kd
-TQ
-qC
+uD
+uD
+yK
+yK
 GM
+GM
+GM
+ln
+bs
+ln
+AD
+lc
+yR
+ln
 uz
 uz
 uz
@@ -29435,14 +29514,12 @@ dk
 NN
 lc
 Iq
-lA
+mb
 NN
-Ys
+vx
 ln
 JF
-uz
 uD
-ZM
 uz
 Ui
 yK
@@ -29474,10 +29551,6 @@ yK
 yK
 yK
 yK
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -29609,14 +29682,20 @@ uD
 "}
 (96,1,1) = {"
 uD
+uD
+uD
+yK
+yK
 GM
-Ly
-TQ
 GM
-fB
-TQ
-jY
 GM
+ln
+lc
+ln
+tN
+lc
+bL
+ln
 yK
 Cv
 uD
@@ -29624,7 +29703,7 @@ uz
 uz
 Gs
 uz
-vx
+Tt
 uD
 uD
 UI
@@ -29639,12 +29718,10 @@ CW
 Iq
 NN
 NN
-XS
+Rb
 ln
 Zy
 Ls
-uz
-tB
 uz
 mW
 ZO
@@ -29681,10 +29758,6 @@ qm
 qm
 qm
 dh
-qm
-qm
-qm
-qm
 qm
 qm
 qm
@@ -29811,14 +29884,20 @@ uD
 "}
 (97,1,1) = {"
 uD
-GM
-vz
-TQ
-GM
+uD
+uD
+yK
+yK
+zx
+GB
 mM
-TQ
-sQ
-GM
+ln
+lc
+ln
+Ck
+lc
+xT
+ln
 Gs
 tj
 uD
@@ -29838,14 +29917,12 @@ pn
 Iq
 Gm
 CW
-mN
+eC
 Hb
 NN
-zP
+ih
 ln
 yK
-uz
-uz
 uz
 uz
 uz
@@ -29888,10 +29965,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 qm
 qm
@@ -30013,21 +30086,27 @@ uD
 "}
 (98,1,1) = {"
 uD
-AP
-nv
+uD
+uD
+yK
+yK
 zx
-Mf
-TQ
-TQ
-Ds
-GM
+ZZ
+fd
+ln
+lc
+vC
+lc
+lc
+Ly
+ln
 yK
 tp
 eU
 uz
 uz
 Gs
-Hh
+XH
 uD
 uD
 uD
@@ -30041,14 +30120,12 @@ sW
 Hi
 CW
 Iq
-Yx
+hV
 NN
-TX
+wy
 ln
 yK
 yK
-uz
-uz
 uz
 uz
 uz
@@ -30088,10 +30165,6 @@ qm
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -30215,14 +30288,20 @@ uD
 "}
 (99,1,1) = {"
 uD
-AP
-IE
+uD
+uD
+yK
 zx
-GM
-Ml
-TQ
-pD
-GM
+zx
+yY
+cg
+wD
+lc
+ln
+XU
+lc
+la
+ln
 yK
 jC
 uD
@@ -30243,15 +30322,13 @@ wm
 NN
 CW
 Iq
-ro
+vW
 NN
-ay
+nF
 ln
 yK
 yK
 yK
-uz
-uz
 uz
 yK
 yK
@@ -30289,10 +30366,6 @@ dh
 qm
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -30416,15 +30489,21 @@ yK
 uD
 "}
 (100,1,1) = {"
-WN
-GM
-gU
-TQ
-GM
-GM
-vA
-GM
-GM
+uD
+uD
+uD
+uD
+zx
+VF
+ca
+ir
+yI
+lc
+ln
+ln
+ZX
+ln
+ln
 Gs
 iY
 gG
@@ -30445,15 +30524,13 @@ pn
 Iq
 pg
 Iq
-VF
-LH
+Yx
+Xe
 ln
 ln
 yK
 yK
 yK
-GK
-uz
 uz
 yK
 yK
@@ -30490,10 +30567,6 @@ dh
 dh
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -30618,19 +30691,25 @@ yK
 uD
 "}
 (101,1,1) = {"
-WN
-ea
-kM
-FQ
-Us
+uD
+uD
+uD
+uD
+zx
+Iv
+ca
 TF
-FQ
-iD
-GM
+yI
+Ys
+Yn
+eO
+sa
+Cg
+ln
 uD
-zE
+gz
 uD
-sL
+wV
 ln
 ln
 ln
@@ -30654,8 +30733,6 @@ ln
 yK
 yK
 yK
-uz
-uz
 uz
 yK
 yK
@@ -30696,10 +30773,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-pt
 yK
 yK
 yK
@@ -30820,19 +30893,25 @@ yK
 uD
 "}
 (102,1,1) = {"
-WN
-MI
-lc
-ca
-TQ
-yq
-TQ
-Yw
+uD
 GM
+GM
+GM
+zx
+ti
+eG
+Yw
+Ut
+ZE
+lc
+re
+lc
+TR
+ln
 uD
-TT
+Ig
 uD
-hc
+uD
 ln
 Re
 NN
@@ -30848,16 +30927,14 @@ Yi
 NN
 NN
 Hb
-io
-AD
+ay
+HT
 ln
 yK
 yK
 yK
 yK
 yK
-JF
-uz
 yK
 yK
 yK
@@ -30897,10 +30974,6 @@ qm
 yK
 pt
 yK
-yK
-yK
-yK
-pt
 yK
 yK
 yK
@@ -31022,18 +31095,24 @@ yK
 uD
 "}
 (103,1,1) = {"
-WN
-ln
+uD
+zx
 aH
-TQ
-TQ
-eG
-TQ
-cg
+Al
 GM
+ti
+eG
+TX
 ln
-hc
-hc
+kw
+lc
+lR
+lc
+ct
+ln
+ln
+ln
+uD
 ln
 KG
 NN
@@ -31050,8 +31129,8 @@ Vj
 NN
 NN
 NN
-io
-eM
+ay
+ZW
 ln
 yK
 yK
@@ -31069,8 +31148,6 @@ yK
 yK
 yK
 yK
-yK
-yK
 pt
 yK
 yK
@@ -31095,10 +31172,6 @@ dh
 dh
 dh
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -31225,14 +31298,20 @@ uD
 "}
 (104,1,1) = {"
 uD
-yK
-GM
+zx
+bD
+xu
 xs
-TQ
+vo
+eG
+ca
+Xx
 TK
-TQ
-Yw
-GM
+lc
+vz
+lc
+tG
+ln
 fo
 Re
 NN
@@ -31249,10 +31328,10 @@ vd
 ib
 Iq
 ta
-fj
-yI
-gz
-ot
+vA
+Bg
+uN
+sQ
 ln
 ln
 yK
@@ -31275,8 +31354,6 @@ yK
 yK
 yK
 yK
-yK
-yK
 pt
 pt
 yK
@@ -31297,10 +31374,6 @@ dh
 dh
 dh
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -31427,14 +31500,20 @@ uD
 "}
 (105,1,1) = {"
 uD
-yK
+zx
+vy
 GM
-vC
-TQ
-eG
-TQ
-Yw
-gO
+GM
+GM
+GM
+GM
+ln
+TK
+lc
+lR
+lc
+TR
+xk
 NN
 NN
 DG
@@ -31478,8 +31557,6 @@ yK
 yK
 yK
 yK
-yK
-yK
 pt
 yK
 yK
@@ -31498,10 +31575,6 @@ dh
 dh
 dh
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -31629,22 +31702,28 @@ uD
 "}
 (106,1,1) = {"
 uD
-yK
-GM
+zx
+YN
+QP
+mP
 hA
 mP
-eG
-TQ
-Yw
+mP
+ln
+TK
 gO
+lR
+lc
+TR
+xk
 SS
 NN
 NN
 Qn
 NN
 NN
-rl
-ln
+ha
+AP
 yK
 yK
 yK
@@ -31677,11 +31756,9 @@ yK
 yK
 yK
 yK
-yK
-yK
-rb
-rb
-yt
+Up
+Up
+nv
 pt
 yK
 yK
@@ -31703,10 +31780,6 @@ qm
 yK
 pt
 pt
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -31831,26 +31904,30 @@ uD
 "}
 (107,1,1) = {"
 uD
-yK
-GM
-ca
-TQ
-eG
-TQ
-Yw
-GM
+zx
+NJ
+YN
+YN
+YN
+YN
+YN
+we
+TK
+lc
+lR
+lc
+zw
+ln
 yQ
 lz
 NN
 QY
 yQ
 NN
-BT
-ln
+Us
+AP
 yK
 rb
-sJ
-yK
 yK
 yK
 yK
@@ -31871,19 +31948,19 @@ yK
 yK
 pt
 yK
-yt
-rb
-rb
+nv
+Up
+Up
 yK
 yK
 yK
 pt
 yK
 rb
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 yK
 yK
 yK
@@ -31901,10 +31978,6 @@ dh
 dh
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -32033,14 +32106,20 @@ uD
 "}
 (108,1,1) = {"
 uD
-yK
-GM
-ca
+zx
+ef
 TQ
-eG
-jR
-Ut
-GM
+TQ
+TQ
+TQ
+TQ
+ln
+tD
+lc
+lR
+Ys
+MI
+ln
 ln
 Ow
 Ow
@@ -32048,8 +32127,8 @@ Ow
 Ow
 Ow
 hc
-ln
-sJ
+AP
+yK
 rb
 rb
 yK
@@ -32081,12 +32160,10 @@ rb
 rb
 rb
 rb
-rb
-rb
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 yK
 yK
 yK
@@ -32103,10 +32180,6 @@ dh
 dh
 qm
 qm
-yK
-yK
-yK
-yK
 yK
 yK
 yK
@@ -32235,14 +32308,20 @@ uD
 "}
 (109,1,1) = {"
 uD
-GM
-GM
-GM
+zx
+EO
+pY
+pY
+EO
 cY
-eG
-cg
-GM
-GM
+rV
+ln
+lc
+XD
+lR
+GG
+WI
+Af
 Af
 Af
 Af
@@ -32250,8 +32329,8 @@ Af
 dW
 Ow
 hc
-sJ
-sJ
+yK
+yK
 rb
 rb
 rb
@@ -32282,13 +32361,11 @@ rb
 rb
 rb
 rb
-rb
-rb
 Ju
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 yK
 yK
 yK
@@ -32312,10 +32389,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-qm
 qm
 qm
 qm
@@ -32436,24 +32509,30 @@ yK
 uD
 "}
 (110,1,1) = {"
-xY
-GM
-GM
+uD
+zx
+bm
+TQ
+TQ
 EO
-EO
+nz
 mh
+GM
 MG
-ZZ
-EW
+Ml
 Az
-zp
-zp
+tW
+MG
+Sn
+cx
+MG
+MG
 Af
-hc
-hc
-hc
-sJ
-sJ
+ln
+uD
+uD
+yK
+yK
 Ju
 rb
 rb
@@ -32463,7 +32542,7 @@ rb
 rb
 rb
 rb
-qy
+tO
 rb
 rb
 rb
@@ -32484,12 +32563,10 @@ rb
 rb
 rb
 rb
-rb
-rb
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 yK
 yK
 yK
@@ -32514,10 +32591,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-yK
-qm
 qm
 qm
 qm
@@ -32638,27 +32711,31 @@ yK
 uD
 "}
 (111,1,1) = {"
-xY
-Al
-Al
-Al
-cY
-eG
-cY
-Al
-Al
-Al
-Af
-Af
-hc
-sJ
-sJ
-sJ
-sJ
-sJ
+uD
+GM
+GM
+GM
+GM
+GM
+GM
+GM
+GM
+GM
+ln
+BT
+ln
+ln
+PZ
+rb
+rb
+rb
+uD
+yK
+yK
+yK
+yK
+yK
 fU
-rb
-rb
 rb
 rb
 rb
@@ -32687,10 +32764,10 @@ rb
 Gy
 rb
 rb
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 yK
 pt
 yK
@@ -32716,10 +32793,6 @@ yK
 yK
 yK
 yK
-yK
-yK
-qm
-qm
 qm
 qm
 qm
@@ -32840,23 +32913,29 @@ yK
 uD
 "}
 (112,1,1) = {"
-xY
+uD
+uD
+uD
+yK
+yK
+yK
+uD
 rb
 PZ
-Sn
-GB
-QP
-XU
-xT
-PZ
+rb
+UW
+SG
 rb
 rb
-IY
-IY
-sJ
-sJ
-sJ
-sJ
+rb
+rb
+rb
+rb
+uD
+yK
+yK
+yK
+yK
 gY
 rb
 rb
@@ -32887,12 +32966,10 @@ rb
 rb
 rb
 rb
-rb
-rb
-rb
-rb
-rb
-rb
+Up
+Up
+Up
+Up
 pt
 yK
 yK
@@ -32918,10 +32995,6 @@ yK
 yK
 yK
 yK
-yK
-qm
-qm
-qm
 qm
 qm
 yK
@@ -33042,42 +33115,42 @@ yK
 uD
 "}
 (113,1,1) = {"
-xY
+uD
+uD
+uD
 rb
-Xg
+rb
 kR
-XU
-QP
-XU
-NJ
-lM
 rb
 rb
-lM
-KK
-lM
-lM
-lM
+rb
+fU
+rb
+rb
+rb
+rb
+gY
+rb
+rb
+rb
 UW
 rb
 rb
-lM
-lM
-lM
-lM
-lM
 rb
-lM
-lM
-lM
-lM
-lM
-lM
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
 rb
 rb
 Eg
-rb
-rb
 rb
 rb
 rb
@@ -33247,38 +33320,38 @@ uD
 xY
 rb
 rb
-kR
-XU
-QP
-XU
-XU
-XU
-GB
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-GB
-XU
-GB
-XU
-XU
-XU
-XU
-IQ
-XU
-GB
-XU
-tO
-tO
+rb
+rb
+rb
+rb
+rb
+rb
+UW
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+UW
+rb
+UW
+rb
+rb
+rb
+rb
+rb
+rb
+UW
+rb
+rb
+rb
 rb
 rb
 rb
@@ -33449,38 +33522,38 @@ uD
 xY
 rb
 gY
-kR
-ag
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-Ru
-AK
-Ru
-Ru
-Ru
-Ru
-Ru
-gx
-Ru
-Va
-Ru
-Ru
+rb
+gY
 SG
-YK
-YK
-tO
-tO
-tO
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+SG
+AK
+SG
+SG
+SG
+SG
+SG
+gx
+SG
+Va
+SG
+SG
+SG
+rb
+rb
+rb
+rb
+rb
 rb
 rb
 rb
@@ -33651,38 +33724,38 @@ uD
 xY
 rb
 rb
-kR
-GB
-XU
-GB
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-XU
-ag
-XU
-XU
-XU
-XU
-XU
-XU
-IQ
-XU
-XU
-GB
-tO
-tO
+rb
+UW
+rb
+UW
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+gY
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+UW
+rb
+rb
 rb
 rb
 rb
@@ -33855,34 +33928,34 @@ rb
 rb
 rb
 rb
-Mx
 rb
-Mx
-Mx
-Mx
-Mx
-Mx
-Mx
+rb
+rb
+rb
+rb
+rb
+rb
+rb
 gY
 rb
-Mx
-Mx
-Mx
+rb
+rb
+rb
 UW
 rb
 rb
-Mx
 rb
 rb
-Mx
-Mx
-Mx
-Mx
-Mx
-Mx
-ct
-Mx
-Ek
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+Ju
+rb
+UW
 rb
 rb
 rb
@@ -35466,8 +35539,8 @@ qm
 xq
 "}
 (125,1,1) = {"
-uD
-yK
+AY
+kp
 yK
 yK
 yK
@@ -35668,8 +35741,8 @@ qm
 xq
 "}
 (126,1,1) = {"
-uD
-yK
+AY
+mD
 yK
 yK
 yK
