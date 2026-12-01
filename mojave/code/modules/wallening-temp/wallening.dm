@@ -1,3 +1,20 @@
+/client
+	var/image/frill_oval_mask
+
+// Fades the wall tops out around the mob you're playing, so a wall to the south can't hide you. Every login empties
+// client.images, so it goes back in each time.
+/mob/Login()
+	. = ..()
+	if(!. || !client)
+		return
+	if(!client.frill_oval_mask)
+		client.frill_oval_mask = image('mojave/icons/effects/ovalmask.dmi', src, "primary", pixel_x = -32, pixel_y = -12)
+		client.frill_oval_mask.plane = FRILL_MASK_PLANE
+		// Humans keep their overlays together, which without KEEP_APART takes this off its plane and into their sprite.
+		client.frill_oval_mask.appearance_flags = RESET_TRANSFORM|RESET_COLOR|RESET_ALPHA|KEEP_APART
+	client.frill_oval_mask.loc = src
+	client.images |= client.frill_oval_mask
+
 /atom/movable/screen/plane_master/frill_under
 	name = "frill under plane master"
 	plane = UNDER_FRILL_PLANE
