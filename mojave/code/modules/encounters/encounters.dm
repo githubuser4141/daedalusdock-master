@@ -542,7 +542,7 @@ GLOBAL_LIST_EMPTY(ms13_trail_signs)
 	qdel(src)
 
 /world/AVerbsDebug()
-	return ..() + /client/proc/ms13_start_encounter
+	return ..() + /client/proc/ms13_start_encounter + /client/proc/ms13_toggle_backrooms
 
 /client/proc/ms13_start_encounter()
 	set category = "Debug"
