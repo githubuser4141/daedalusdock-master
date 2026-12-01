@@ -14,6 +14,8 @@
 /datum/outfit/job/ms13/wasteland/wastelander
 	name = "_Wastelander"
 	jobtype = /datum/job/ms13/wasteland/wastelander
+	// Everyone needs somewhere to put things, and the ammo given out below goes in here.
+	back = /obj/item/storage/ms13/satchel
 
 /datum/outfit/job/ms13/wasteland/wastelander/pre_equip(mob/living/carbon/human/H)
 	. = ..()
