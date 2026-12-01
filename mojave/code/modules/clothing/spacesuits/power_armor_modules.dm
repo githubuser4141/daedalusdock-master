@@ -143,3 +143,101 @@
 	var/obj/item/ms13/pa_module/kinesis/module = loc
 	return module.part_pa.frame.cell.use(amount)
 
+/// Heavy things sit anchored at rest, but the frame is stronger than anything with heft.
+/obj/item/mod/module/anomaly_locked/kinesis/power_armor/can_grab(atom/target)
+	var/obj/heavy = target
+	if(isobj(heavy) && heavy.heft && heavy.anchored)
+		return !heavy.throwing && heavy.move_resist < MOVE_FORCE_OVERPOWERING
+	return ..()
+
+/obj/item/mod/module/anomaly_locked/kinesis/power_armor/grab_atom(atom/movable/target)
+	var/obj/heavy = target
+	if(isobj(heavy) && heavy.heft)
+		heavy.lift()
+	return ..()
+
+/obj/item/mod/module/anomaly_locked/kinesis/power_armor/clear_grab(playsound = TRUE)
+	var/obj/heavy = grabbed_atom
+	. = ..()
+	if(isobj(heavy) && heavy.heft)
+		heavy.set_down()
+
+/// Stays loose in flight, and comes to rest where it lands.
+/obj/item/mod/module/anomaly_locked/kinesis/power_armor/launch(atom/movable/launched_object)
+	var/obj/heavy = launched_object
+	if(isobj(heavy) && heavy.heft)
+		heavy.lift()
+		RegisterSignal(heavy, COMSIG_MOVABLE_THROW_LANDED, PROC_REF(launch_landed))
+	. = ..()
+	if(isobj(heavy) && heavy.heft && !heavy.throwing)
+		launch_landed(heavy)
+
+/obj/item/mod/module/anomaly_locked/kinesis/power_armor/proc/launch_landed(obj/heavy)
+	SIGNAL_HANDLER
+	UnregisterSignal(heavy, COMSIG_MOVABLE_THROW_LANDED)
+	heavy.set_down()
+
+#ifdef UNIT_TESTS
+/datum/unit_test/ms13_pa_kinesis_heavy
+	name = "POWER ARMOR: Kinesis Lifts Heavy Things, Anchored At Rest Or Not, And Really Moves Them"
+
+/datum/unit_test/ms13_pa_kinesis_heavy/Run()
+	var/mob/living/carbon/human/ms13_kinesis_test/user = allocate(/mob/living/carbon/human/ms13_kinesis_test, run_loc_floor_bottom_left)
+	var/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/frame = allocate(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor, user)
+	var/obj/item/ms13/power_armor/arm/right/arm = allocate(/obj/item/ms13/power_armor/arm/right, null)
+	frame.module_armor[BODY_ZONE_R_ARM] = arm
+	arm.frame = frame
+	var/obj/item/ms13/pa_module/kinesis/module = allocate(/obj/item/ms13/pa_module/kinesis, arm)
+	arm.modules[MAIN_MODULE_PA] = module
+	arm.actions_modules = module.actions_modules.Copy()
+	module.part_pa = arm
+	user.equip_to_slot_if_possible(frame, ITEM_SLOT_OCLOTHING, disable_warning = TRUE)
+	module.added_to_pa()
+	module.ui_action_click(user)
+	var/obj/item/mod/module/anomaly_locked/kinesis/power_armor/controller = module.controller
+
+	var/atom/movable/screen/fullscreen/cursor_catcher/kinesis/catcher_type = /atom/movable/screen/fullscreen/cursor_catcher/kinesis
+	if(initial(catcher_type.icon_state) != "fullscreen_blocker")
+		Fail("Kinesis still tints the screen.")
+
+	var/turf/spot = locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 1, run_loc_floor_bottom_left.z)
+	for(var/heavy_type in list(/obj/structure/closet/ms13/metal, /obj/structure/table/ms13/metal/small))
+		var/obj/heavy = allocate(heavy_type, spot)
+		var/was_anchored = heavy.anchored
+		var/turf/next_spot = get_step(spot, EAST)
+		if(!heavy.heft || !controller.can_grab(heavy))
+			Fail("Kinesis wouldn't grab [heavy_type].")
+			continue
+		heavy.Move(next_spot, EAST)
+		if(heavy.loc != spot)
+			Fail("[heavy_type] moved without anyone holding it.")
+		controller.grab_atom(heavy)
+		controller.kinesis_catcher.given_turf = next_spot
+		controller.move_grabbed()
+		if(heavy.loc != next_spot)
+			Fail("Kinesis held [heavy_type] but couldn't move it.")
+		controller.clear_grab(FALSE)
+		if(heavy.anchored != was_anchored || heavy.lifted || heavy.hauled)
+			Fail("[heavy_type] didn't go back to how it was once let go.")
+
+		// Thrown, it flies, then comes to rest.
+		controller.grab_atom(heavy)
+		controller.clear_grab(FALSE)
+		var/turf/before_throw = heavy.loc
+		controller.launch(heavy)
+		for(var/tick in 1 to 30)
+			if(!heavy.throwing)
+				break
+			sleep(1)
+		if(heavy.loc == before_throw)
+			Fail("Kinesis couldn't launch [heavy_type].")
+		if(heavy.anchored != was_anchored || heavy.lifted || heavy.hauled)
+			Fail("[heavy_type] didn't come to rest after being launched.")
+		qdel(heavy)
+
+	// One with no heft stays put.
+	var/obj/structure/ms13_heft_test/bolted/bolted = allocate(/obj/structure/ms13_heft_test/bolted, spot)
+	if(controller.can_grab(bolted))
+		Fail("Kinesis grabbed something bolted down.")
+#endif
+

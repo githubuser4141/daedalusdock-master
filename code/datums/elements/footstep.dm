@@ -42,6 +42,16 @@
 			footstep_sounds = GLOB.footstep
 		if(FOOTSTEP_MOB_SLIME)
 			footstep_sounds = 'sound/effects/footstep/slime1.ogg'
+		// MOJAVE SUN EDIT: power armor sounds the same on any floor.
+		if(FOOTSTEP_PA)
+			footstep_sounds = list(
+				'mojave/sound/ms13effects/footsteps/PA/PA_01.ogg',
+				'mojave/sound/ms13effects/footsteps/PA/PA_02.ogg',
+				'mojave/sound/ms13effects/footsteps/PA/PA_03.ogg',
+				'mojave/sound/ms13effects/footsteps/PA/PA_04.ogg',
+				'mojave/sound/ms13effects/footsteps/PA/PA_05.ogg',
+				'mojave/sound/ms13effects/footsteps/PA/PA_06.ogg',
+			)
 		if(FOOTSTEP_OBJ_MACHINE)
 			footstep_sounds = 'sound/effects/bang.ogg'
 			RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(play_simplestep_machine))
@@ -116,6 +126,10 @@
 
 	if(isfile(footstep_sounds) || istext(footstep_sounds))
 		playsound(source.loc, footstep_sounds, volume, falloff_distance = 1, vary = sound_vary)
+		return
+
+	if(footstep_type == FOOTSTEP_PA) // MOJAVE SUN EDIT
+		playsound(source.loc, pick(footstep_sounds), 100, falloff_distance = 1, vary = sound_vary)
 		return
 
 	var/turf_footstep = prepared_steps[footstep_type]

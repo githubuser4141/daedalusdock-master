@@ -516,7 +516,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor)
 		return
 	if(!QDELETED(user))
 		user.RemoveElement(/datum/element/footstep, FOOTSTEP_MOB_HUMAN, 1, -6, TRUE)
-		user.AddElement(/datum/element/footstep, FOOTSTEP_MOB_HEAVY, 1, -6, TRUE)
+		user.AddElement(/datum/element/footstep, FOOTSTEP_PA, 1, -6, TRUE)
 	listeningTo = user
 	// How do you buckle a suit of power armor to something?
 	user.can_buckle_to = FALSE
@@ -546,7 +546,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor)
 	user.base_pixel_y = user.base_pixel_y - 6
 	user.pixel_y = user.base_pixel_y
 	if(!QDELETED(user)) // unequipped by the wearer's own Destroy
-		user.RemoveElement(/datum/element/footstep, FOOTSTEP_MOB_HEAVY, 1, -6, TRUE)
+		user.RemoveElement(/datum/element/footstep, FOOTSTEP_PA, 1, -6, TRUE)
 		user.AddElement(/datum/element/footstep, FOOTSTEP_MOB_HUMAN, 1, -6, TRUE)
 	listeningTo.remove_movespeed_modifier(/datum/movespeed_modifier/ms13/pa_broken)
 	listeningTo = null
@@ -902,7 +902,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor)
 
 #ifdef UNIT_TESTS
 /mob/living/carbon/human/consistent/ms13_multiz_listener/pa/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/sound_to_use, max_distance, falloff_distance, distance_multiplier, use_reverb, wait)
-	if(soundin in GLOB.heavyfootstep[FOOTSTEP_GENERIC_HEAVY][1])
+	if(findtext("[soundin]", "footsteps/PA/"))
 		local_sounds++
 	else if(findtext("[soundin]", "footstep/"))
 		distant_sounds++

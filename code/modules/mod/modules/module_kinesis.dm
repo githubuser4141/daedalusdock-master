@@ -271,7 +271,6 @@
 		source.take_damage(source.max_integrity/5, BRUTE, BLUNT)
 
 /atom/movable/screen/fullscreen/cursor_catcher/kinesis
-	icon_state = "kinesis"
 
 /obj/item/mod/module/anomaly_locked/kinesis/prebuilt
 	prebuilt = TRUE
