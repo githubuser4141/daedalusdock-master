@@ -1,10 +1,10 @@
 //This file contains various misc. crafting recipes that don't warrant their own file, as well as the guide below for how this all works
 
-// Used to filter crafting recipes based on what you are crafting with
-// i.e CRAFTING_BENCH_HANDS is the default crafting menu (hidden at time of writing)
-// the general crafting bench only shows recipes with CRAFTING_BENCH_GENERAL, etc.
-// treat this is a flag, so recipes can be shared between (i.e bandages on GENERAL and ARMTAILOR)
-/datum/crafting_recipe/var/crafting_interface = CRAFTING_BENCH_HANDS
+// Where a recipe is made, as flags, so recipes can be shared between benches (i.e bandages on GENERAL and ARMTAILOR).
+// The general crafting bench only shows recipes with CRAFTING_BENCH_GENERAL, etc., and the recipe book shows them all.
+// None by default, which keeps SS13's own recipes out of everything: every Mojave recipe says where it's made.
+// How recipes are laid out, and how to add one: mojave/modules/crafting/CRAFTING.md.
+/datum/crafting_recipe/var/crafting_interface = NONE
 
 // Used to display relevant recipes - match to the recipe's crafting_interface
 /datum/component/personal_crafting/var/crafting_interface = CRAFTING_BENCH_HANDS

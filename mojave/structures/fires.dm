@@ -97,7 +97,7 @@
 			return
 
 /obj/structure/bonfire/ms13/campfire/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/wood/scrap_wood(loc, 2)
 	qdel(src)
 	fire_loop.stop()
@@ -139,7 +139,7 @@
 	my_turf.VapourListTurf(list(/datum/vapours/smoke = 30, /datum/vapours/carbon_air_vapour = 5), VAPOUR_ACTIVE_EMITTER_CAP)
 
 /obj/structure/bonfire/ms13/fire_barrel/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/scrap(loc, 2)
 	qdel(src)
 	fire_loop.stop()

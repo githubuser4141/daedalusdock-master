@@ -35,13 +35,13 @@
 	update_icon_state()
 
 /obj/item
-	/// Optional associative list of result type paths to amounts for item-driven MS salvage.
+	/// What this is made of, as type -> amount, for things with no recipe to say. Salvage keeps a share of it (salvage.dm).
 	var/list/ms13_breakdown_result
 	var/ms13_breakdown_cost = 1
 	var/ms13_breakdown_time = 3 SECONDS
 
 /obj/item/proc/ms13_break_down(mob/living/user, obj/structure/table/ms13/crafting/workbench)
-	if(!ms13_breakdown_result || QDELETED(src))
+	if(!ms13_can_break_down() || QDELETED(src))
 		return FALSE
 	if(isstack(src))
 		var/obj/item/stack/input_stack = src
@@ -49,31 +49,30 @@
 			to_chat(user, span_warning("You need at least [ms13_breakdown_cost] [input_stack.singular_name][ms13_breakdown_cost == 1 ? "" : "s"] to break that down."))
 			return FALSE
 	user.visible_message(span_notice("[user] starts breaking down [src] at [workbench]."), span_notice("You start breaking down [src] at [workbench]."))
+	playsound(workbench, 'sound/items/ratchet.ogg', 35, TRUE)
 	if(!do_after(user, workbench, ms13_breakdown_time, display = src) || QDELETED(src))
 		return FALSE
-	var/turf/drop_turf = get_turf(workbench)
-	var/list/breakdown_results = ms13_breakdown_result
+	var/list/parts = ms13_salvage_parts(user, TRUE)
 	if(isstack(src))
 		var/obj/item/stack/input_stack = src
 		if(!input_stack.use(ms13_breakdown_cost))
 			return FALSE
 	else
 		qdel(src)
-	for(var/result_type as anything in breakdown_results)
-		var/result_amount = max(1, breakdown_results[result_type])
-		if(ispath(result_type, /obj/item/stack))
-			new result_type(drop_turf, result_amount)
-			continue
-		for(var/i in 1 to result_amount)
-			new result_type(drop_turf)
+	ms13_drop_parts(parts, get_turf(workbench))
+	if(!length(parts))
+		to_chat(user, span_warning("Nothing worth keeping survives."))
 	playsound(workbench, 'sound/items/deconstruct.ogg', 50, TRUE)
 	return TRUE
 
-/// Destroyed manufactured items leave a small, deliberately lossy amount of reusable debris.
+/// Destroyed, it leaves what survives of what it's made of, or at least a scrap of debris.
 /obj/item/deconstruct(disassembled = TRUE, mob/user)
 	if(!disassembled && !isstack(src) && !istype(src, /obj/item/food) && !istype(src, /obj/item/organ) && !istype(src, /obj/item/bodypart) && !istype(src, /obj/item/seeds))
 		var/turf/drop_turf = get_turf(src)
-		if(drop_turf)
+		var/list/parts = ms13_salvage_base() ? ms13_salvage_parts(null, FALSE) : null
+		if(drop_turf && length(parts))
+			ms13_drop_parts(parts, drop_turf)
+		else if(drop_turf)
 			var/salvage_type = /obj/item/stack/sheet/ms13/scrap_parts
 			if(istype(src, /obj/item/clothing))
 				salvage_type = /obj/item/stack/sheet/ms13/cloth

@@ -48,25 +48,24 @@
 /datum/component/personal_crafting/ui_interact(mob/user, datum/tgui/ui)
 	if(work_terminal)
 		return
-	if(!ismob(parent))
-		if(!can_work(user))
-			return
-		// The imported benches have categories absent from DD's default hand-crafting list.
-		categories = list()
-		var/list/data = ui_static_data(user)
-		var/list/recipes = data["crafting_recipes"]
-		for(var/category in recipes)
-			var/list/subcategories = recipes[category]
-			if(subcategories["has_subcats"])
-				categories[category] = list()
-				for(var/subcategory in subcategories)
-					if(subcategory != "has_subcats")
-						categories[category] += subcategory
-			else
-				categories[category] = CAT_NONE
-		if(!length(categories))
-			to_chat(user, span_notice("You don't know any recipes for this equipment."))
-			return
+	if(!ismob(parent) && !can_work(user))
+		return
+	// Benches and the recipe book have categories absent from DD's default hand-crafting list.
+	categories = list()
+	var/list/data = ui_static_data(user)
+	var/list/recipes = data["crafting_recipes"]
+	for(var/category in recipes)
+		var/list/subcategories = recipes[category]
+		if(subcategories["has_subcats"])
+			categories[category] = list()
+			for(var/subcategory in subcategories)
+				if(subcategory != "has_subcats")
+					categories[category] += subcategory
+		else
+			categories[category] = CAT_NONE
+	if(!length(categories))
+		to_chat(user, span_notice("You don't know any recipes for this equipment."))
+		return
 	return ..()
 
 /datum/component/personal_crafting/get_environment(atom/source, list/blacklist = null, radius_range = 1)
@@ -97,14 +96,11 @@
 		return FALSE
 	return ..()
 
+/// The recipe book checks every bench's recipes, but only makes those made by hand (recipe_book.dm).
 /datum/component/personal_crafting/proc/knows_recipe(mob/user, datum/crafting_recipe/recipe)
-	if(!recipe || !(recipe.crafting_interface & crafting_interface))
+	if(!is_book() && !(recipe?.crafting_interface & crafting_interface))
 		return FALSE
-	if(!recipe.always_available && !(recipe.type in user.mind?.learned_recipes))
-		return FALSE
-	if(recipe.trait && (!user.mind || !HAS_TRAIT(user.mind, recipe.trait)))
-		return FALSE
-	return TRUE
+	return has_learned(user, recipe)
 
 /datum/component/personal_crafting/ui_act(action, params)
 	if(action == "make" && busy)
@@ -142,7 +138,7 @@ TYPEINFO_DEF(/obj/structure/ms13/smelter)
 	register_context()
 
 /obj/structure/ms13/smelter/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/scrap(loc, 4)
 	qdel(src)
 
@@ -184,7 +180,7 @@ TYPEINFO_DEF(/obj/structure/ms13/chem_set)
 	register_context()
 
 /obj/structure/ms13/chem_set/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/glass(loc, 4)
 		new /obj/item/stack/sheet/ms13/scrap(loc, 2)
 	qdel(src)

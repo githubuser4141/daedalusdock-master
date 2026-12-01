@@ -50,7 +50,7 @@
         return
 
 /obj/structure/ms13/lamp/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		if(disassembled)
 			new /obj/item/stack/sheet/ms13/scrap(loc, 3)
 			new /obj/item/stack/sheet/ms13/scrap_parts(loc, 2)
@@ -114,7 +114,7 @@
         return
 
 /obj/structure/ms13/lamp/makeshift/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		if(disassembled)
 			new /obj/item/stack/sheet/ms13/scrap_lead(loc, 3)
 			new /obj/item/stack/sheet/ms13/scrap_copper(loc, 3)
@@ -168,7 +168,7 @@
         return
 
 /obj/structure/ms13/lamp/mining_lamp/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		if(disassembled)
 			new /obj/item/stack/sheet/ms13/scrap(loc, 2)
 			new /obj/item/stack/sheet/ms13/scrap_parts(loc)

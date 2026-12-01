@@ -946,7 +946,7 @@ TYPEINFO_DEF(/obj/structure/ms13/barricade)
 		return TRUE
 
 /obj/structure/ms13/barricade/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		if(disassembled)
 			new /obj/item/stack/sheet/ms13/wood/plank(loc, 2)
 			new /obj/item/stack/sheet/ms13/scrap_parts(loc)

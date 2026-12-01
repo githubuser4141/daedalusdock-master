@@ -12,7 +12,7 @@ import { Window } from '../layouts';
 
 export const PersonalCrafting = (props) => {
   const { act, data } = useBackend();
-  const { busy, display_craftable_only, display_compact } = data;
+  const { book, busy, display_craftable_only, display_compact } = data;
   const crafting_recipes = data.crafting_recipes || {};
   // Sort everything into flat categories
   const categories = [];
@@ -59,7 +59,12 @@ export const PersonalCrafting = (props) => {
   const [tab, setTab] = useLocalState('tab', categories[0]?.name);
   const shownRecipes = recipes.filter((recipe) => recipe.category === tab);
   return (
-    <Window title="Crafting Menu" width={700} height={700}>
+    <Window
+      title={book ? 'Recipe Book' : 'Crafting'}
+      theme="mojavesun"
+      width={700}
+      height={700}
+    >
       <Window.Content>
         <Stack fill>
           <Stack.Item grow={1}>
@@ -96,7 +101,7 @@ export const PersonalCrafting = (props) => {
                     onClick={() => act('toggle_compact')}
                   />
                   <Button.Checkbox
-                    content="Craftable Only"
+                    content={book ? 'Have Materials Only' : 'Craftable Only'}
                     checked={display_craftable_only}
                     onClick={() => act('toggle_recipes')}
                   />
@@ -124,59 +129,71 @@ export const PersonalCrafting = (props) => {
 const CraftingList = (props) => {
   const { craftables = [] } = props;
   const { act, data } = useBackend();
-  const { craftability = {}, display_compact, display_craftable_only } = data;
+  const {
+    book,
+    craftability = {},
+    have_materials = {},
+    display_compact,
+    display_craftable_only,
+  } = data;
   return craftables.map((craftable) => {
-    if (display_craftable_only && !craftability[craftable.ref]) {
+    const ready = book
+      ? have_materials[craftable.ref]
+      : craftability[craftable.ref];
+    if (display_craftable_only && !ready) {
       return null;
     }
+    // The recipe book only shows what you have, beside the name where it can't scroll out of sight. Making happens at
+    // the bench.
+    const title = book ? (
+      <>
+        <Icon
+          name={ready ? 'check' : 'times'}
+          color={ready ? 'good' : 'grey'}
+          mr={1}
+        />
+        {craftable.name}
+      </>
+    ) : (
+      craftable.name
+    );
+    const action = book ? null : (
+      <Button
+        icon="cog"
+        content="Craft"
+        disabled={!ready}
+        tooltip={craftable.tool_text && 'Tools needed: ' + craftable.tool_text}
+        tooltipPosition="left"
+        onClick={() =>
+          act('make', {
+            recipe: craftable.ref,
+          })
+        }
+      />
+    );
     // Compact display
     if (display_compact) {
       return (
         <LabeledList.Item
           key={craftable.name}
-          label={craftable.name}
+          label={title}
           className="candystripe"
-          buttons={
-            <Button
-              icon="cog"
-              content="Craft"
-              disabled={!craftability[craftable.ref]}
-              tooltip={
-                craftable.tool_text && 'Tools needed: ' + craftable.tool_text
-              }
-              tooltipPosition="left"
-              onClick={() =>
-                act('make', {
-                  recipe: craftable.ref,
-                })
-              }
-            />
-          }
+          buttons={action}
         >
           {craftable.req_text}
+          {!!book && ' (' + craftable.station + ')'}
         </LabeledList.Item>
       );
     }
     // Full display
     return (
-      <Section
-        key={craftable.name}
-        title={craftable.name}
-        level={2}
-        buttons={
-          <Button
-            icon="cog"
-            content="Craft"
-            disabled={!craftability[craftable.ref]}
-            onClick={() =>
-              act('make', {
-                recipe: craftable.ref,
-              })
-            }
-          />
-        }
-      >
+      <Section key={craftable.name} title={title} level={2} buttons={action}>
         <LabeledList>
+          {!!book && (
+            <LabeledList.Item label="Made at">
+              {craftable.station}
+            </LabeledList.Item>
+          )}
           {!!craftable.req_text && (
             <LabeledList.Item label="Required">
               {craftable.req_text}

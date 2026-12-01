@@ -5630,6 +5630,8 @@
 #include "mojave\modules\cdda_tileset\terrain_misc.dm"
 #include "mojave\modules\cdda_tileset\walls.dm"
 #include "mojave\modules\cdda_tileset\windows.dm"
+#include "mojave\modules\crafting\recipe_book.dm"
+#include "mojave\modules\crafting\salvage.dm"
 #include "mojave\modules\crafting\recipes\ammo_recipes.dm"
 #include "mojave\modules\crafting\recipes\clothing_recipes.dm"
 #include "mojave\modules\crafting\recipes\electronics_recipes.dm"

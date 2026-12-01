@@ -325,7 +325,7 @@
 	crafting_interface = CRAFTING_BENCH_GENERAL
 
 /obj/structure/table/ms13/crafting/workbench/base_item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(!tool.ms13_breakdown_result)
+	if(!tool.ms13_can_break_down())
 		return ..()
 	if(!user.combat_mode)
 		tool.ms13_break_down(user, src)
@@ -333,7 +333,7 @@
 	var/list/breakdown_batch = list(tool)
 	for(var/turf/nearby_turf as anything in RANGE_TURFS(1, src))
 		for(var/obj/item/nearby_item in nearby_turf)
-			if(nearby_item.ms13_breakdown_result)
+			if(nearby_item.ms13_can_break_down())
 				breakdown_batch |= nearby_item
 	to_chat(user, span_notice("Combat intent: breaking down [length(breakdown_batch)] nearby item[ length(breakdown_batch) == 1 ? "" : "s"]."))
 	for(var/obj/item/breakdown_item as anything in breakdown_batch)

@@ -76,7 +76,7 @@ TYPEINFO_DEF(/obj/structure/ms13/drying_rack)
 		icon_state = "drying_rack_roped"
 
 /obj/structure/ms13/drying_rack/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/wood/scrap_wood(loc, 3)
 	for(var/atom/movable/M in contents)
 		M.forceMove(get_turf(src))

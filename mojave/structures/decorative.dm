@@ -1150,7 +1150,7 @@ TYPEINFO_DEF(/obj/structure/ms13/cave_decor)
 	pixel_y = 28
 
 /obj/structure/ms13/cave_decor/support/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		if(disassembled)
 			new /obj/item/stack/sheet/ms13/wood/plank(loc, 4)
 		else

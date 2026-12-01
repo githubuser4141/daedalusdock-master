@@ -299,7 +299,7 @@
 	icon_state = "cairn"
 
 /obj/structure/ms13/tombstone/cairn/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/ceramic(loc, 1)
 	qdel(src)
 
@@ -373,7 +373,7 @@
 	icon_state = "[initial(icon_state)][style]"
 
 /obj/structure/ms13/tombstone/slab/cross/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/wood/scrap_wood(loc, 2)
 	qdel(src)
 
@@ -384,7 +384,7 @@
 	icon_state = "plank"
 
 /obj/structure/ms13/tombstone/slab/plank/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/wood/scrap_wood(loc)
 	qdel(src)
 
@@ -399,6 +399,6 @@
 	icon_state = "[icon_state][rand(0, 2)]"
 
 /obj/structure/ms13/tombstone/slab/stone/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/ceramic(loc, 1)
 	qdel(src)

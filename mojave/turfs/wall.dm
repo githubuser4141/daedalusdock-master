@@ -561,7 +561,7 @@ TYPEINFO_DEF(/turf/closed/wall/ms13/dungeon)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/girder/ms13/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/scrap(loc, disassembled ? 4 : 2)
 	qdel(src)
 

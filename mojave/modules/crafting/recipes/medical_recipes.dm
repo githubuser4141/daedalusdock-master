@@ -286,7 +286,7 @@
 
 /datum/crafting_recipe/rad_x
 	name = "rad-x pill"
-	result = /obj/item/reagent_containers/pill/ms13/cateye
+	result = /obj/item/reagent_containers/pill/ms13/radx
 	time = 6 SECONDS
 	tool_paths = list()
 	trait = TRAIT_MEDICAL_TRAINING
