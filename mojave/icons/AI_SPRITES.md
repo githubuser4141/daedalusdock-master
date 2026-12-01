@@ -6,6 +6,8 @@ Sprites drawn or redrawn by AI, so they can be told apart from artists' work and
 |---|---|---|
 | `mojave/icons/structure/backrooms.dmi` | all | Backrooms carpet, wallpaper and ceiling lights, drawn by script as placeholders. |
 | `mojave/icons/structure/crawl_gap.dmi` | `rock`, `concrete`, `through_wall` | Crawl gaps, drawn by script as placeholders. |
+| `mojave/icons/structure/stools.dmi`, `mojave/icons/mob/inhands/stools_lefthand.dmi`, `stools_righthand.dmi` | all | The stool from `icons/obj/chairs.dmi` and its in-hand sprites, recoloured by script. |
+| `mojave/icons/structure/wall_kits.dmi` | all | The first aid wall kit from `storage.dmi`, recoloured by script, with its cross swapped for a mark drawn by script. |
 | `mojave/icons/objects/airlocks/small.dmi`, `small_overlays.dmi` | all | The mechanical door's `generic.dmi` and `overlays.dmi`, squashed to half height by script. |
 | `mojave/icons/structure/manual_generator_ai.dmi` | `idle`, `manual`, `tk` | Generated with Codex's image-generation tool; three static 32x32 states, PACMAN-scale with a taller, slimmer body. Sparks are runtime effects, not artwork. |
 | `mojave/icons/objects/pa_items.dmi` | `utility_*` | Utility power armor inventory icons, generated on T-51's part shapes. |

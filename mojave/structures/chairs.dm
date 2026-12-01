@@ -398,3 +398,34 @@
 	icon_state = "diner_chair"
 	buildstacktype = /obj/item/stack/sheet/ms13/scrap
 	buildstackamount = 1
+
+/obj/structure/chair/stool/blue
+	name = "padded stool"
+	desc = "A grey metal stool with a dark blue cushion. The padding has seen better days."
+	icon = 'mojave/icons/structure/stools.dmi'
+	item_chair = /obj/item/chair/stool/blue
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/chair/stool/blue, 0)
+
+/obj/item/chair/stool/blue
+	name = "padded stool"
+	icon = 'mojave/icons/structure/stools.dmi'
+	lefthand_file = 'mojave/icons/mob/inhands/stools_lefthand.dmi'
+	righthand_file = 'mojave/icons/mob/inhands/stools_righthand.dmi'
+	origin_type = /obj/structure/chair/stool/blue
+
+#ifdef UNIT_TESTS
+/datum/unit_test/ms13_blue_stool
+	name = "MAPPING: The padded stool has all its sprites, and stays itself when picked up and set down"
+
+/datum/unit_test/ms13_blue_stool/Run()
+	var/obj/item/chair/stool/blue/held = allocate(/obj/item/chair/stool/blue, run_loc_floor_bottom_left)
+	var/obj/structure/chair/stool/blue/north = allocate(/obj/structure/chair/stool/blue/directional/north, run_loc_floor_bottom_left)
+	if(!(north.icon_state in icon_states(north.icon)) || !(held.icon_state in icon_states(held.icon)))
+		Fail("The padded stool is missing a sprite.")
+	for(var/file in list(held.lefthand_file, held.righthand_file))
+		if(!(held.inhand_icon_state in icon_states(file)))
+			Fail("The padded stool is missing its sprite in hand in [file].")
+	if(north.dir != NORTH || north.item_chair != held.type || held.origin_type != /obj/structure/chair/stool/blue)
+		Fail("The padded stool would turn into something else when picked up or set down.")
+#endif

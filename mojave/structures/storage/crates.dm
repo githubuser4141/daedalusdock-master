@@ -59,6 +59,12 @@
 	add_fingerprint(user)
 	if(manifest)
 		tear_manifest(user)
+		return
+	if(breakable)
+		to_chat(user, span_notice("[src] is nailed shut. You'd need a crowbar or something like it to pry it open."))
+	else
+		to_chat(user, span_notice("[src] is nailed shut, and won't come open."))
+	playsound(src, 'mojave/sound/ms13effects/impact/wood/wood_generic_1.wav', 25, TRUE)
 
 /obj/structure/closet/crate/ms13/woodcrate/crowbar_act_secondary(mob/living/user, obj/item/tool)
 	if(flags_1&NODECONSTRUCT_1)
@@ -91,10 +97,12 @@
 
 /obj/structure/closet/crate/ms13/woodcrate/add_context(atom/source, list/context, obj/item/held_item, mob/living/user)
 	. = ..()
-
+	// A bare hand can't open it, whatever crates usually say.
+	context -= SCREENTIP_CONTEXT_LMB
 	switch (held_item?.tool_behaviour)
 		if (TOOL_CROWBAR)
-			context[SCREENTIP_CONTEXT_RMB] = "Open"
+			if(breakable)
+				context[SCREENTIP_CONTEXT_RMB] = "Pry open"
 			return CONTEXTUAL_SCREENTIP_SET
 
 /obj/structure/closet/crate/ms13/woodcrate/compact

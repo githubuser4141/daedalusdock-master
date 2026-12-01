@@ -18,10 +18,120 @@
 	wall_mounted = TRUE
 	max_mob_size = MOB_SIZE_TINY
 	mob_storage_capacity = 1
+	/// Spawners or items to fill it with, if nothing's mapped on its tile to go inside.
+	var/list/default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/medical/tier1,
+		/obj/effect/spawner/random/ms13/guaranteed/medical/lowrandom,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/LateInitialize()
+	. = ..()
+	if(length(contents))
+		return
+	for(var/stock in default_stock)
+		new stock(src)
 
 /obj/structure/closet/ms13/wall/firstaid/update_icon()
 	. = ..()
 	layer = ON_EDGED_TURF_LAYER
+
+// The same box painted and marked for other things.
+/obj/structure/closet/ms13/wall/firstaid/ammo
+	name = "ammunition box"
+	desc = "A red box mounted to the wall, marked with a cartridge. Kept handy for whoever was on watch."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "ammo"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/ammo/tier1,
+		/obj/effect/spawner/random/ms13/guaranteed/ammo/lowrandom,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/tool
+	name = "tool box"
+	desc = "An orange box mounted to the wall, marked with a wrench. The tools have a way of wandering off."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "tool"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/tools/tool,
+		/obj/effect/spawner/random/ms13/guaranteed/tools/hardware,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/flashlight
+	name = "flashlight box"
+	desc = "A yellow box mounted to the wall, marked with a flashlight. For when the power goes out."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "flashlight"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/tools/lights,
+		/obj/item/flashlight/ms13,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/misc
+	name = "supply box"
+	desc = "A grey box mounted to the wall, with a question mark on it. Anybody's guess, then."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "misc"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/crafting/household,
+		/obj/effect/spawner/random/ms13/guaranteed/crafting/lowrandom,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/rations
+	name = "ration box"
+	desc = "A green box mounted to the wall, marked with a fork. Emergency food, once upon a time."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "rations"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/food/packaged,
+		/obj/effect/spawner/random/ms13/guaranteed/food/packaged,
+	)
+
+/obj/structure/closet/ms13/wall/firstaid/electrical
+	name = "electrical box"
+	desc = "A blue box mounted to the wall, marked with a lightning bolt. Spares for keeping the lights on."
+	icon = 'mojave/icons/structure/wall_kits.dmi'
+	icon_state = "electrical"
+	default_stock = list(
+		/obj/effect/spawner/random/ms13/guaranteed/crafting/electrical,
+		/obj/effect/spawner/random/ms13/guaranteed/crafting/electrical,
+	)
+
+#ifdef UNIT_TESTS
+/datum/unit_test/ms13_wall_kits
+	name = "MAPPING: Every wall kit has its closed, door and open sprites, and works like the first aid one"
+
+/datum/unit_test/ms13_wall_kits/Run()
+	for(var/obj/structure/closet/ms13/wall/firstaid/kit_type as anything in subtypesof(/obj/structure/closet/ms13/wall/firstaid))
+		var/list/states = icon_states(initial(kit_type.icon))
+		var/state = initial(kit_type.icon_state)
+		if(!(state in states) || !("[state]_door" in states) || !("[state]_open" in states))
+			Fail("[kit_type] is missing sprites for [state].")
+	var/mob/living/carbon/human/consistent/user = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
+	var/obj/item/stuff = allocate(/obj/item, get_step(run_loc_floor_bottom_left, EAST))
+	var/obj/structure/closet/ms13/wall/firstaid/ammo/kit = allocate(/obj/structure/closet/ms13/wall/firstaid/ammo, get_step(run_loc_floor_bottom_left, EAST))
+	if(!kit.open(user))
+		Fail("A wall kit didn't open.")
+	if(!kit.close(user) || stuff.loc != kit)
+		Fail("A wall kit didn't close over what was on its tile.")
+	if(!kit.open(user) || stuff.loc == kit)
+		Fail("A wall kit didn't open and let out what was in it.")
+
+	// Mapped with nothing on its tile, it brings its own. Mapped with something, that's all it holds.
+	var/turf/empty_spot = get_step(run_loc_floor_bottom_left, NORTH)
+	for(var/obj/structure/closet/ms13/wall/firstaid/kit_type as anything in typesof(/obj/structure/closet/ms13/wall/firstaid))
+		var/obj/structure/closet/ms13/wall/firstaid/stocked = allocate(kit_type, empty_spot)
+		if(length(stocked.contents))
+			Fail("[kit_type] stocked itself without being mapped.")
+		stocked.LateInitialize()
+		if(!length(stocked.contents))
+			Fail("[kit_type] was mapped on an empty tile and stayed empty.")
+		qdel(stocked)
+	var/obj/item/mapped_item = allocate(/obj/item, empty_spot)
+	var/obj/structure/closet/ms13/wall/firstaid/tool/mapped_kit = allocate(/obj/structure/closet/ms13/wall/firstaid/tool, empty_spot)
+	mapped_kit.LateInitialize()
+	if(mapped_item.loc != mapped_kit || length(mapped_kit.contents) != 1)
+		Fail("A wall kit mapped over an item added its own stock: [length(mapped_kit.contents)] things inside.")
+#endif
 
 ////Sneaky Storage////
 
@@ -253,7 +363,7 @@
 	return ..()
 
 /obj/structure/ms13/pa_jack/deconstruct(disassembled = TRUE)
-	if(!(flags_1 & NODECONSTRUCT_1))
+	if(!(flags_1 & NODECONSTRUCT_1) && !ms13_drop_salvage(disassembled))
 		new /obj/item/stack/sheet/ms13/scrap_steel/four(loc)
 		new /obj/item/stack/sheet/ms13/scrap_parts/two(loc)
 	qdel(src)
