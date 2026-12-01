@@ -9,7 +9,7 @@
 // mojave/icons/objects/organs/tissue_organs.dmi.
 
 TYPEINFO_DEF(/obj/item/organ/muscle)
-	default_armor = list(BLUNT = 25, PUNCTURE = 20, SLASH = 25, LASER = 50, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
+	default_armor = list(BLUNT = 25, PUNCTURE = 24, SLASH = 25, LASER = 50, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
 
 /obj/item/organ/muscle
 	name = "muscle tissue"

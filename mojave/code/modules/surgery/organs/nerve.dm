@@ -8,7 +8,7 @@
 // Sprite ported from CEV-Eris (icons/obj/surgery.dmi, AGPL-3.0) into mojave/icons/objects/organs/tissue_organs.dmi.
 
 TYPEINFO_DEF(/obj/item/organ/nerve)
-	default_armor = list(BLUNT = 15, PUNCTURE = 2, SLASH = 5, LASER = 10, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
+	default_armor = list(BLUNT = 15, PUNCTURE = 6, SLASH = 5, LASER = 10, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
 
 /obj/item/organ/nerve
 	name = "nerve"
@@ -55,6 +55,9 @@ TYPEINFO_DEF(/obj/item/organ/nerve)
 	name = "right leg nerve"
 	zone = BODY_ZONE_R_LEG
 	slot = ORGAN_SLOT_NERVE_R_LEG
+
+TYPEINFO_DEF(/obj/item/organ/nerve/spine)
+	default_armor = list(BLUNT = 15, PUNCTURE = 38, SLASH = 5, LASER = 10, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
 
 /obj/item/organ/nerve/spine
 	name = "spinal cord"
