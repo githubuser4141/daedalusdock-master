@@ -48,6 +48,8 @@
 	var/heft = 0
 	/// Let loose to be dragged, and anchored again once let go.
 	var/tmp/hauled = FALSE
+	/// Held or thrown by kinesis, which moves it without anyone having a grip on it.
+	var/tmp/lifted = FALSE
 
 /// Kilograms of drag that slow the one dragging as much again as their own walk.
 #define MS13_HEFT_PER_SLOWDOWN 60
@@ -114,7 +116,7 @@
 
 /datum/element/ms13_heavy/proc/check_move(obj/source, atom/newloc)
 	SIGNAL_HANDLER
-	if(!LAZYLEN(source.grabbed_by))
+	if(!LAZYLEN(source.grabbed_by) && !source.lifted)
 		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
 /datum/element/ms13_heavy/proc/let_go(obj/source)
@@ -138,6 +140,18 @@
 	if(hauled && !LAZYLEN(grabbed_by))
 		hauled = FALSE
 		set_anchored(TRUE)
+
+/// Kinesis takes hold of it, loose or at rest.
+/obj/proc/lift()
+	lifted = TRUE
+	if(anchored)
+		hauled = TRUE
+		set_anchored(FALSE)
+
+/// Kinesis lets go, and it's back to how it was.
+/obj/proc/set_down()
+	lifted = FALSE
+	settle()
 
 /// Heavy things come loose to be dragged, and settle again if they can't be.
 /mob/living/try_make_grab(atom/movable/target, grab_type, use_offhand)
@@ -249,6 +263,86 @@
 	heft = 300
 /obj/machinery/griddle
 	heft = 90
+
+// Freestanding furniture and clutter, for power armor kinesis as much as hands. Built-in things stay out of this list.
+/obj/structure/table
+	heft = 40
+/obj/structure/table/ms13/low_wall
+	heft = 0
+/obj/structure/table/ms13/conveyor_belt
+	heft = 0
+/obj/structure/chair
+	heft = 10
+/obj/structure/chair/ms13_vehicle_seat
+	heft = 0
+/obj/structure/chair/office
+	heft = 0
+/obj/structure/rack
+	heft = 30
+/obj/structure/bookcase
+	heft = 40
+/obj/structure/bedsheetbin
+	heft = 10
+/obj/structure/kitchenspike
+	heft = 40
+/obj/structure/punching_bag
+	heft = 30
+/obj/structure/weightmachine
+	heft = 60
+/obj/structure/bonfire
+	heft = 20
+/obj/structure/ms13/trash
+	heft = 5
+/obj/structure/ms13/rug
+	heft = 5
+/obj/structure/ms13/skeleton
+	heft = 5
+/obj/structure/ms13/bonepile
+	heft = 5
+/obj/structure/ms13/pallet
+	heft = 15
+/obj/structure/ms13/sandbag
+	heft = 30
+/obj/structure/ms13/brickstack
+	heft = 60
+/obj/structure/ms13/road_barrier
+	heft = 150
+/obj/structure/ms13/lamp
+	heft = 10
+/obj/structure/ms13/pot
+	heft = 10
+/obj/structure/ms13/phone
+	heft = 3
+/obj/structure/ms13/toilet
+	heft = 40
+/obj/structure/ms13/drying_rack
+	heft = 20
+/obj/machinery/ms13/coffee
+	heft = 15
+/obj/machinery/ms13/terminal
+	heft = 30
+/obj/machinery/recharger
+	heft = 10
+/obj/machinery/microwave
+	heft = 15
+/obj/machinery/reagentgrinder
+	heft = 10
+/obj/machinery/washing_machine
+	heft = 70
+/obj/machinery/photocopier
+	heft = 40
+/obj/machinery/deepfryer
+	heft = 40
+/obj/machinery/vending
+	heft = 300
+/obj/machinery/ms13/terminal/wall
+	heft = 0
+/obj/machinery/ms13/terminal/wall/classic
+	heft = 0
+/obj/machinery/ms13/terminal/wall/pristine
+	heft = 0
+/obj/machinery/ms13/terminal/wall/rust
+	heft = 0
 
 #ifdef UNIT_TESTS
 /// Heavy things drag, slowly, for the strong enough, and settle anchored again; walking into one doesn't shove it.
