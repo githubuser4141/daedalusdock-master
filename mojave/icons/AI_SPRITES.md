@@ -12,3 +12,4 @@ Sprites drawn or redrawn by AI, so they can be told apart from artists' work and
 | `icons/obj/supermatter.dmi` | `darkmatter`, `darkmatter_glow`, `darkmatter_shard`, `darkmatter_shard_glow` | Supermatter crystal and shard, redrawn. |
 | `mojave/icons/wip/terrain_hivemind/marker_giant.dmi` | all | DS13's Marker, re-shaded by AI (see `DS13_ATTRIBUTION.md` beside it). |
 | `mojave/icons/structure/door_frame.dmi`, `mojave/icons/objects/door_frame_kit.dmi` | all | Door frame and kit, edited by AI from the MS13 wood door. |
+| `mojave/icons/objects/vehicle_headlight.dmi` | `headlight` | Vehicle headlight in four directions, drawn by script (one facing, turned and flipped for the rest); replaces CDDA's one-direction `vp_headlight`. |

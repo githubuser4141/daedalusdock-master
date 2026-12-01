@@ -356,6 +356,7 @@
 /obj/structure/ms13_vehicle_part/exterior_equipment/setDir(new_dir)
 	. = ..()
 	if(exterior_image)
+		exterior_image.dir = dir // Art drawn in four directions turns with the part.
 		exterior_image.pixel_x = dir == EAST ? 16 : dir == WEST ? -16 : 0
 		exterior_image.pixel_y = dir == NORTH ? 16 : dir == SOUTH ? -16 : 0
 	if(rotated_art)
@@ -563,9 +564,9 @@
 /obj/structure/ms13_vehicle_part/exterior_equipment/light
 	name = "vehicle exterior light"
 	desc = "An exterior lamp. Its switch is at the driver's controls."
-	equipment_icon = 'mojave/icons/cdda_ultimate_cataclysm/vehicle_equipment.dmi'
-	on_state = "vp_headlight"
-	off_state = "vp_headlight"
+	equipment_icon = 'mojave/icons/objects/vehicle_headlight.dmi'
+	on_state = "headlight"
+	off_state = "headlight"
 	power_draw = 2
 	// World lighting clips against walls; oversized overlay masks shine through neighboring rooms.
 	light_system = COMPLEX_LIGHT
