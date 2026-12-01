@@ -7,6 +7,10 @@
 /// vision masks, sticking out of it, and BYOND grows its render bounds to fit them, which shoves the map off centre.
 #define CRAWLSPACE_ZOOM 1.5
 #define CRAWL_UNDER_TRAIT "crawl_under"
+#define CRAWL_WALL_TRAIT "crawl_wall"
+/// Both on the plane of fullscreen effects, underneath the effects themselves.
+#define TUNNEL_MASK_LAYER 0.1
+#define TUNNEL_SIDE_LAYER 0.2
 
 /area/ms13/crawlspace
 	name = "Crawlspace"
@@ -19,34 +23,37 @@
 	. = ..()
 	if(ishuman(arrived))
 		var/mob/living/carbon/human/crawler = arrived
-		crawler.set_in_crawlspace(TRUE)
+		crawler.update_in_crawlspace()
 
 /area/ms13/crawlspace/Exited(atom/movable/gone, direction)
 	. = ..()
 	if(ishuman(gone))
 		var/mob/living/carbon/human/crawler = gone
-		crawler.set_in_crawlspace(FALSE)
+		crawler.update_in_crawlspace()
 
-/mob/living/carbon/human/proc/set_in_crawlspace(inside)
-	QDEL_NULL(crawlspace_light)
+/// Goes by where the mob is now, so stepping from one low space straight into another changes nothing.
+/mob/living/carbon/human/proc/update_in_crawlspace()
+	var/inside = in_low_space()
 	if(inside)
 		ADD_TRAIT(src, TRAIT_FLOORED, CRAWLSPACE_TRAIT)
 		overlay_fullscreen("crawlspace", /atom/movable/screen/fullscreen/impaired, 2)
-		// Barely enough to feel your way by: without it you can't even see yourself.
-		crawlspace_light = mob_light(2, 0.4)
 	else
 		REMOVE_TRAIT(src, TRAIT_FLOORED, CRAWLSPACE_TRAIT)
 		clear_fullscreen("crawlspace")
 	update_crawlspace_view()
 
+/// In a crawlspace, or a crawlway that's part of a longer way through. One on its own is just a hole to get through.
+/mob/living/proc/in_low_space()
+	if(istype(get_area(src), /area/ms13/crawlspace))
+		return TRUE
+	var/obj/structure/ms13_crawl_gap/through_wall/crawlway = locate() in loc
+	return crawlway?.part_of_tunnel()
+
 /mob/proc/wants_crawlspace_view()
 	return FALSE
 
 /mob/living/carbon/human/wants_crawlspace_view()
-	return crawling_under || istype(get_area(src), /area/ms13/crawlspace)
-
-/mob/living/carbon/human
-	var/obj/effect/dummy/lighting_obj/moblight/crawlspace_light
+	return crawling_under || in_low_space()
 
 /datum/view_data
 	var/crawlspace_zoom = FALSE
@@ -88,6 +95,7 @@
 	. = ..()
 	if(. && client)
 		update_crawlspace_view()
+		client.update_tunnel_mask()
 
 /// A way in that's too low to walk through. Paint it on the crawlspace's first tile, or on a pocket mouth to make it crawl-only.
 /obj/structure/ms13_crawl_gap
@@ -109,17 +117,28 @@
 	desc = "A low square hole, where a vent cover used to be. You'd have to crawl."
 	icon_state = "concrete"
 
+/// Whether this gap can be crossed heading that way.
+/obj/structure/ms13_crawl_gap/proc/opens_towards(direction)
+	return TRUE
+
 /obj/structure/ms13_crawl_gap/CanAllowThrough(atom/movable/mover, border_dir)
 	. = ..()
 	if(. || !isliving(mover))
 		return
 	var/mob/living/crawler = mover
-	if(crawler.mob_size <= MOB_SIZE_SMALL)
+	return crawler.can_crawl_past(loc, max_gear)
+
+/// Whether this mob gets past something low on where, carrying no more than max_gear.
+/mob/living/proc/can_crawl_past(turf/where, max_gear)
+	if(mob_size <= MOB_SIZE_SMALL)
 		return TRUE
-	if(crawler.body_position != LYING_DOWN || crawler.buckled)
+	// An NPC on a crawl route goes straight in, and drops to crawl once it's inside. Not with a fight going on, though.
+	if(may_crawl_through(where, max_gear) && (in_crawlspace() || !crawl_fighting()))
+		return TRUE
+	if(body_position != LYING_DOWN || buckled)
 		return FALSE
 	// Never a way to get stuck: whatever you picked up in there, you can always drag it back out.
-	return istype(get_area(crawler), /area/ms13/crawlspace) || !crawler.crawl_blocker(max_gear)
+	return in_crawlspace() || !crawl_blocker(max_gear)
 
 /// What's stopping this mob fitting somewhere low, if anything.
 /mob/living/proc/crawl_blocker(max_gear)
@@ -139,6 +158,318 @@
 	var/obj/item/gear = crawler.crawl_blocker(max_gear)
 	if(gear)
 		to_chat(crawler, span_warning("[gear] won't fit through [src]."))
+
+/// A crawlspace inside a wall. Paint it on a wall, and the wall stays as it is apart from letting crawlers through. Its dir
+/// sets the way through: north or south goes north to south, east or west goes east to west, and a diagonal is a corner
+/// joining those two sides, so northwest joins north and west.
+/obj/structure/ms13_crawl_gap/through_wall
+	name = "crawlway"
+	desc = "A low hole right through the wall. Somebody could get through it, if they got down on their belly."
+	icon_state = "through_wall"
+	/// The floor someone inside sees in place of the wall. Any floor type will do.
+	var/turf/open/floor/floor_type = /turf/open/floor/ms13/concrete
+
+/obj/structure/ms13_crawl_gap/through_wall/Initialize(mapload)
+	. = ..()
+	var/static/list/loc_connections = list(
+		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
+		COMSIG_ATOM_EXITED = PROC_REF(on_exited),
+		COMSIG_ATOM_EXIT = PROC_REF(on_exit),
+	)
+	AddElement(/datum/element/connect_loc, loc_connections)
+	// This gap decides who gets onto the tile. Everything else about the wall carries on: sight, air, how it looks.
+	var/turf/wall = loc
+	wall.set_density(FALSE)
+	// ponytail: each tile keeps its own air, so gas and smoke don't travel the tunnel. Fine until something needs them to.
+	wall.initial_gas = OPENTURF_DEFAULT_ATMOS
+	wall.temperature = T20C
+	wall.make_air()
+	RegisterSignal(wall, COMSIG_TURF_CHANGE, PROC_REF(wall_gone))
+	update_hole()
+
+/obj/structure/ms13_crawl_gap/through_wall/setDir(newdir)
+	. = ..()
+	update_hole()
+
+/// Its sprite in the map editor shows the way through. In game there's only something to see if a room looks onto a way in:
+/// walls are seen from the south, so that's a hole in the wall's face, and everywhere else the wall gives nothing away.
+/obj/structure/ms13_crawl_gap/through_wall/proc/update_hole()
+	var/turf/south = get_step(src, SOUTH)
+	icon_state = "through_wall_hole"
+	icon = (opens_towards(SOUTH) && south && !isclosedturf(south)) ? initial(icon) : null
+
+/obj/structure/ms13_crawl_gap/through_wall/Destroy()
+	var/turf/wall = loc
+	for(var/mob/living/carbon/human/crawler in wall)
+		REMOVE_TRAIT(crawler, TRAIT_FLOORED, CRAWL_WALL_TRAIT)
+	for(var/mob/living/crawler in wall)
+		crawler.client?.clear_tunnel_mask()
+	wall?.set_density(initial(wall.density))
+	return ..()
+
+/obj/structure/ms13_crawl_gap/through_wall/proc/wall_gone(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
+
+/obj/structure/ms13_crawl_gap/through_wall/opens_towards(direction)
+	// A map can clear dir altogether, which the map editor shows as the default, south.
+	var/way = dir || SOUTH
+	var/sides = ISDIAGONALDIR(way) ? way : ((way & (NORTH|SOUTH)) ? (NORTH|SOUTH) : (EAST|WEST))
+	// One side at a time: a corner isn't a way through diagonally.
+	return !direction || (!ISDIAGONALDIR(direction) && (direction & sides))
+
+/// What someone inside can see: the tiles it opens on, and straight on out of an end. A tile doesn't block sight from
+/// inside itself, and opacity can't be one-sided, so the wall alone would show them the rooms to each side.
+/obj/structure/ms13_crawl_gap/through_wall/proc/tunnel_view()
+	. = list(loc)
+	for(var/direction in GLOB.cardinals)
+		if(!opens_towards(direction))
+			continue
+		var/turf/ahead = get_step(src, direction)
+		for(var/tile in 1 to 4)
+			if(!ahead)
+				break
+			. += ahead
+			if(ahead.opacity || (locate(/obj/structure/ms13_crawl_gap) in ahead))
+				break
+			ahead = get_step(ahead, direction)
+
+/// What this piece looks like to someone in the tunnel: its floor down the middle, and wall down the sides that don't open.
+/obj/structure/ms13_crawl_gap/through_wall/proc/inside_images()
+	. = list()
+	var/turf/wall = loc
+	var/image/floor = image(initial(floor_type.icon), wall, initial(floor_type.icon_state))
+	floor.override = TRUE
+	floor.plane = wall.plane
+	floor.layer = wall.layer
+	. += floor
+	// The hole's sprite and the lid are for those looking from outside. An override with nothing in it hides them.
+	for(var/atom/hidden as anything in list(src, crawl_lid))
+		if(hidden)
+			var/image/nothing = image(null, hidden)
+			nothing.override = TRUE
+			. += nothing
+	for(var/direction in GLOB.cardinals)
+		var/turf/beside = get_step(src, direction)
+		if(!beside || opens_towards(direction))
+			continue
+		// Over whatever is really there, which may well be someone's room. Dimmed, since it's above the lighting.
+		var/turf/looks_like = isclosedturf(beside) ? beside : wall
+		var/image/side = image(null, beside)
+		side.appearance = looks_like.appearance
+		side.loc = beside
+		side.plane = FULLSCREEN_PLANE
+		side.layer = TUNNEL_SIDE_LAYER
+		side.color = "#808080"
+		side.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+		side.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		. += side
+
+/// Someone's lid has come or gone: those in the tunnel nearby need it hidden, or no longer hidden.
+/obj/structure/ms13_crawl_gap/through_wall/proc/refresh_tunnel_views()
+	for(var/mob/living/nearby in range(4, src))
+		nearby.client?.update_tunnel_mask()
+
+/client
+	var/list/image/tunnel_mask
+	var/list/image/tunnel_inside
+
+/// Blacks out everything a crawler in a tunnel of crawlways shouldn't be able to see, for this client only.
+/client/proc/update_tunnel_mask()
+	var/turf/here = mob?.loc
+	var/obj/structure/ms13_crawl_gap/through_wall/crawlway = (isliving(mob) && isturf(here)) ? (locate() in here) : null
+	if(!crawlway?.part_of_tunnel())
+		clear_tunnel_mask()
+		return
+	var/list/view_size = getviewsize(view)
+	var/radius = CEILING(max(view_size[1], view_size[2]) / 2, 1) + 1
+	if(!tunnel_mask)
+		tunnel_mask = list()
+		for(var/tile in 1 to (radius * 2 + 1) ** 2)
+			var/image/mask = image('icons/effects/alphacolors.dmi', null, "")
+			mask.color = COLOR_BLACK
+			mask.plane = FULLSCREEN_PLANE
+			mask.layer = TUNNEL_MASK_LAYER
+			mask.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+			mask.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			tunnel_mask += mask
+		images += tunnel_mask
+	var/list/shown = crawlway.tunnel_view()
+	var/index = 0
+	for(var/turf/tile in block(locate(max(here.x - radius, 1), max(here.y - radius, 1), here.z), locate(min(here.x + radius, world.maxx), min(here.y + radius, world.maxy), here.z)))
+		var/image/mask = tunnel_mask[++index]
+		mask.loc = (tile in shown) ? null : tile
+	// Near the map edge there are fewer tiles than masks.
+	while(index < length(tunnel_mask))
+		var/image/mask = tunnel_mask[++index]
+		mask.loc = null
+	if(tunnel_inside)
+		images -= tunnel_inside
+	tunnel_inside = list()
+	for(var/turf/tile as anything in shown)
+		var/obj/structure/ms13_crawl_gap/through_wall/piece = locate() in tile
+		if(piece)
+			tunnel_inside += piece.inside_images()
+	images += tunnel_inside
+
+/client/proc/clear_tunnel_mask()
+	if(tunnel_mask)
+		images -= tunnel_mask
+		tunnel_mask = null
+	if(tunnel_inside)
+		images -= tunnel_inside
+		tunnel_inside = null
+
+/// Nobody reaches across the sides of a crawlway, either way, though the wall itself can still be reached.
+/turf/closed/ClickCross(target_dir, border_only, atom/target, atom/movable/mover)
+	var/obj/structure/ms13_crawl_gap/through_wall/crawlway = locate() in src
+	if(crawlway && target != src && !crawlway.opens_towards(target_dir))
+		return FALSE
+	return ..()
+
+/obj/structure/ms13_crawl_gap/through_wall/proc/part_of_tunnel()
+	for(var/direction in GLOB.cardinals)
+		var/turf/beside = get_step(src, direction)
+		if(beside && opens_towards(direction) && (istype(beside.loc, /area/ms13/crawlspace) || (locate(/obj/structure/ms13_crawl_gap/through_wall) in beside)))
+			return TRUE
+	return FALSE
+
+/obj/structure/ms13_crawl_gap/through_wall/CanAllowThrough(atom/movable/mover, border_dir)
+	return opens_towards(border_dir) && ..()
+
+/obj/structure/ms13_crawl_gap/through_wall/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
+	return opens_towards(to_dir) && ..()
+
+/obj/structure/ms13_crawl_gap/through_wall/proc/on_exit(datum/source, atom/movable/leaving, direction)
+	SIGNAL_HANDLER
+	if(leaving != src && !opens_towards(direction))
+		leaving.Bump(src)
+		return COMPONENT_ATOM_BLOCK_EXIT
+
+/obj/structure/ms13_crawl_gap/through_wall/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	SIGNAL_HANDLER
+	if(!isliving(arrived))
+		return
+	var/mob/living/crawler = arrived
+	crawler.entered_crawlspace()
+	if(ishuman(crawler))
+		var/mob/living/carbon/human/person = crawler
+		ADD_TRAIT(person, TRAIT_FLOORED, CRAWL_WALL_TRAIT)
+		person.update_in_crawlspace()
+	// Drawn over them, so they're in the wall rather than on top of it.
+	if(!crawl_lid)
+		crawl_lid = new(loc, loc)
+		crawl_lid.alpha = 255
+	refresh_tunnel_views()
+
+/obj/structure/ms13_crawl_gap/through_wall/proc/on_exited(datum/source, atom/movable/gone, direction)
+	SIGNAL_HANDLER
+	if(!isliving(gone))
+		return
+	var/mob/living/crawler = gone
+	if(ishuman(crawler))
+		var/mob/living/carbon/human/person = crawler
+		if(!(locate(/obj/structure/ms13_crawl_gap/through_wall) in person.loc))
+			REMOVE_TRAIT(person, TRAIT_FLOORED, CRAWL_WALL_TRAIT)
+		person.update_in_crawlspace()
+	crawler.left_crawlspace()
+	crawler.client?.update_tunnel_mask()
+	if(!(locate(/mob/living) in loc))
+		QDEL_NULL(crawl_lid)
+		refresh_tunnel_views()
+
+/// A hatch for a crawlspace: the mechanical door at half the height, so you have to crawl through it even when it's open.
+/// It sits on the edge of its tile that its dir points at, like a windoor, and the rest of the tile is free to use.
+/obj/machinery/door/airlock/ms13/small
+	name = "small mechanical door"
+	desc = "A mechanical door for a much lower doorway. Open or shut, you won't get through it standing up."
+	icon = 'mojave/icons/objects/airlocks/small.dmi'
+	overlays_file = 'mojave/icons/objects/airlocks/small_overlays.dmi'
+	manual_open_time = 5 SECONDS
+	// Open, it still stops anyone on foot, so route searches have to ask.
+	can_astar_pass = CANASTARPASS_ALWAYS_PROC
+	// Only ever blocks one edge, so it can't hold up sight or air across the tile, or crush anyone on it when it shuts.
+	visible = FALSE
+	opacity = FALSE
+	can_atmos_pass = CANPASS_ALWAYS
+	dont_close_on_dense_objects = FALSE
+	/// The biggest thing that fits through, worn or in hand.
+	var/max_gear = WEIGHT_CLASS_BULKY
+
+/obj/machinery/door/airlock/ms13/small/Initialize(mapload)
+	. = ..()
+	flags_1 = (flags_1 | ON_BORDER_1) & ~PREVENT_CLICK_UNDER_1
+	var/static/list/loc_connections = list(
+		COMSIG_ATOM_EXIT = PROC_REF(on_exit),
+	)
+	AddElement(/datum/element/connect_loc, loc_connections)
+	// Offsets set by hand on the map win.
+	if(!pixel_x && !pixel_y)
+		align_to_edge()
+
+/obj/machinery/door/airlock/ms13/small/setDir(newdir)
+	. = ..()
+	align_to_edge()
+
+/// The sprite's feet stand 4 pixels up its tile, and the sides are drawn side on, down the middle of it.
+/obj/machinery/door/airlock/ms13/small/proc/align_to_edge()
+	pixel_x = 0
+	pixel_y = 0
+	switch(dir)
+		if(NORTH)
+			pixel_y = 28
+		if(SOUTH)
+			pixel_y = -4
+		if(EAST)
+			pixel_x = 16
+		if(WEST)
+			pixel_x = -16
+
+/obj/machinery/door/airlock/ms13/small/crush()
+	return
+
+/obj/machinery/door/airlock/ms13/small/close(forced = FALSE, force_crush = FALSE)
+	. = ..()
+	flags_1 &= ~PREVENT_CLICK_UNDER_1
+
+/obj/machinery/door/airlock/ms13/small/CanAllowThrough(atom/movable/mover, border_dir)
+	if(border_dir != dir)
+		return TRUE
+	. = ..()
+	if(. && isliving(mover))
+		var/mob/living/crawler = mover
+		return crawler.can_crawl_past(loc, max_gear)
+
+/obj/machinery/door/airlock/ms13/small/proc/on_exit(datum/source, atom/movable/leaving, direction)
+	SIGNAL_HANDLER
+	if(leaving == src || direction != dir || (leaving.movement_type & PHASING))
+		return
+	var/mob/living/crawler = leaving
+	if(density || (isliving(crawler) && !crawler.can_crawl_past(loc, max_gear)))
+		leaving.Bump(src)
+		return COMPONENT_ATOM_BLOCK_EXIT
+
+/obj/machinery/door/airlock/ms13/small/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
+	if(to_dir != dir)
+		return TRUE
+	var/mob/living/crawler = pass_info?.caller_ref?.resolve()
+	if(!isliving(crawler))
+		return !density
+	return density ? crawler.crawl_can_pass_door(src) : crawler.may_crawl_through(loc, max_gear)
+
+/obj/machinery/door/airlock/ms13/small/blocks_way_in(direction)
+	return direction == dir
+
+/obj/machinery/door/airlock/ms13/small/blocks_way_out(direction)
+	return direction == dir
+
+/obj/machinery/door/airlock/ms13/small/hides_crawlspace()
+	return TRUE
+
+/obj/machinery/door/airlock/ms13/small/crawl_force_open()
+	locked = FALSE
+	lock_locked = FALSE
+	return open(2)
 
 /// Things you can crawl underneath: anyone on foot is blocked as usual, and anyone under one can't stand up.
 /obj/structure
@@ -220,10 +551,11 @@
 /obj/effect/overlay/crawl_lid
 	anchored = TRUE
 
-/obj/effect/overlay/crawl_lid/Initialize(mapload, obj/structure/lid_of)
+/obj/effect/overlay/crawl_lid/Initialize(mapload, atom/lid_of)
 	. = ..()
 	appearance = lid_of.appearance
 	plane = GAME_PLANE
+	opacity = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	// See through enough to tell someone's there.
 	alpha = 210
@@ -476,7 +808,7 @@
 		Fail("Someone crawling didn't get through a crawl gap.")
 	if(!HAS_TRAIT_FROM(crawler, TRAIT_FLOORED, CRAWLSPACE_TRAIT) || !crawler.wants_crawlspace_view())
 		Fail("Entering a crawlspace didn't keep the crawler down, or didn't ask for the close view.")
-	if(!crawler.screens["crawlspace"] || !crawler.crawlspace_light)
+	if(!crawler.screens["crawlspace"])
 		Fail("Entering a crawlspace didn't darken the crawler's view, or left them with no light at all.")
 	// Fits 480 pixels of view into a 960 pixel map at 2x, then goes past that, cropped by the shorter side.
 	if(crawlspace_zoom_for(1500, 960, 15, 15) != 2 * CRAWLSPACE_ZOOM)
@@ -495,7 +827,7 @@
 		Fail("Oversized gear picked up inside trapped someone in a crawlspace.")
 
 	crawler.Move(outside, WEST)
-	if(HAS_TRAIT_FROM(crawler, TRAIT_FLOORED, CRAWLSPACE_TRAIT) || crawler.wants_crawlspace_view() || crawler.crawlspace_light)
+	if(HAS_TRAIT_FROM(crawler, TRAIT_FLOORED, CRAWLSPACE_TRAIT) || crawler.wants_crawlspace_view())
 		Fail("Leaving a crawlspace kept its effects.")
 	if(crawler.screens["crawlspace"] && crawler.screens["crawlspace"].alpha)
 		sleep(2 SECONDS)
@@ -541,5 +873,8 @@
 #endif
 
 #undef CRAWLSPACE_TRAIT
+#undef CRAWL_WALL_TRAIT
+#undef TUNNEL_MASK_LAYER
+#undef TUNNEL_SIDE_LAYER
 #undef CRAWLSPACE_ZOOM
 #undef CRAWL_UNDER_TRAIT

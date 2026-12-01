@@ -4,7 +4,8 @@ Sprites drawn or redrawn by AI, so they can be told apart from artists' work and
 
 | File | States | What was done |
 |---|---|---|
-| `mojave/icons/structure/crawl_gap.dmi` | `rock`, `concrete` | Crawl gaps, drawn by script as placeholders. |
+| `mojave/icons/structure/crawl_gap.dmi` | `rock`, `concrete`, `through_wall` | Crawl gaps, drawn by script as placeholders. |
+| `mojave/icons/objects/airlocks/small.dmi`, `small_overlays.dmi` | all | The mechanical door's `generic.dmi` and `overlays.dmi`, squashed to half height by script. |
 | `mojave/icons/structure/manual_generator_ai.dmi` | `idle`, `manual`, `tk` | Generated with Codex's image-generation tool; three static 32x32 states, PACMAN-scale with a taller, slimmer body. Sparks are runtime effects, not artwork. |
 | `mojave/icons/objects/pa_items.dmi` | `utility_*` | Utility power armor inventory icons, generated on T-51's part shapes. |
 | `mojave/icons/mob/large-worn-icons/32x48/armor.dmi` | `utility_*` | Utility power armor worn parts, generated on T-51's frame-fitted shapes. |

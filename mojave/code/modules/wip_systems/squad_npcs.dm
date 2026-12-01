@@ -696,7 +696,8 @@ GLOBAL_LIST_INIT(ms13_squad_fire_modes, list("Careful" = 1 SECONDS, "Precise" = 
 		INVOKE_ASYNC(src, PROC_REF(open_path_door), obstacle)
 
 /obj/machinery/door/unpowered/ms13/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
-	if(density && istype(pass_info.caller_ref?.resolve(), /mob/living/carbon/human/ms13_squad) && (locked || bolted || (ms13_flags_1 & LOCKABLE_1 && lock_locked)))
+	var/mob/living/carbon/human/ms13_squad/unit = pass_info.caller_ref?.resolve()
+	if(density && istype(unit) && (locked || bolted || (ms13_flags_1 & LOCKABLE_1 && lock_locked)) && !unit.crawl_can_pass_door(src))
 		return FALSE
 	return ..()
 

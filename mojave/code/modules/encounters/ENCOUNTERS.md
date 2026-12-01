@@ -101,18 +101,32 @@ A space too low to stand in, on any map. Paint `/area/ms13/crawlspace` over it a
 `/obj/structure/ms13_crawl_gap` on its first tile, with walls everywhere else.
 
 - **Getting in:** the gap blocks anyone standing, so you lie down first. It's opaque, so the far side stays
-  hidden until you're in it. Small mobs fit without lying down. NPCs won't path in.
+  hidden until you're in it. Small mobs fit without lying down.
 - **Inside:** you can't stand up, the map zooms in 1.5 times past fitting the window and darkens at the edges,
   and the area has no sunlight, so you only have a dim glow to feel your way by. Bring a light. Leaving lets you
   get back up, if you didn't choose to stay down.
 - **Gear:** gear larger than the gap's `max_gear`, worn or in hand, won't fit, and power armor never does. Set
   `max_gear` to `WEIGHT_CLASS_NORMAL` on a tight gap to keep out backpacks and rifles. Gaps always let you
   out from inside, whatever you've picked up, so nobody can get trapped.
+- **Through a wall:** `/obj/structure/ms13_crawl_gap/through_wall` goes straight on a wall tile, with no area to paint. Its `dir` sets the way through: north or south goes north to south, east or west goes east to west, and a diagonal is a corner joining those two sides, so northwest joins north and west. It can't be entered or left any other way. In the map editor its sprite is arrows showing the ways through, and with the encounter tools on, hovering over one and pressing **T** turns it. In game there's only a hole to see where it opens south onto open floor, since that's the wall's only visible face, so a tunnel running along a wall shows nothing to the room. It hides whoever is inside. Sight and air stay blocked, and if the wall comes down it goes too.
+- **Tunnels inside walls:** put crawlways on each wall tile along the way, with a corner at each turn. A run of them, or one leading into a crawlspace, zooms and darkens like a crawlspace. One on its own is just a hole to get through, and doesn't. Each end needs open ground beyond it.
+- **Sides of a tunnel:** anyone inside a run of crawlways only sees the tiles it opens on, and straight on out of an end. Everything else is black to them, so they can't see into the rooms either side, and nothing can reach through the sides in either direction. Someone inside is hidden from anyone looking at the wall.
+- **Inside a tunnel:** the crawler sees a floor down the middle and wall down each side that doesn't open, whatever is really there. The floor comes from each crawlway's `floor_type` var, concrete unless set, and the side walls copy the real wall where there is one, or the crawlway's own wall where there's a room. Only the crawler sees any of this.
+- **Small door:** `/obj/machinery/door/airlock/ms13/small` is the mechanical door at half height, opened the same way but in half the time. It sits on one edge of its tile, the side its `dir` points at, and only blocks crossing that edge: open or shut, nobody gets across standing up. The rest of the tile is free to use. Put it on the floor in front of a crawlway, facing the wall, or on the crawlway's own tile on the side you come in from. **T** turns these too.
 - **As a pocket entrance:** put a gap on each tile of a mouth and set its `view_depth` to 0. Vehicles can't use it.
 
 A scope used inside still widens the view while it's up, and the close zoom comes back when it's put away.
 The zoom crops the edges of the view, which takes HUD pieces anchored to the view's edge with it, like alerts and
 action buttons. Resizing the window while inside only takes effect the next time you go in.
+
+**NPCs:** to a route search a gap is a wall, so NPCs only crawl when walking won't get them where they're going:
+
+- **Who:** monsters and animals up to a wolf's size are keen: they crawl for what they're after, on a patrol, and go in after someone they're chasing. Raiders and human NPCs only crawl for what they're after, and don't follow anyone in. Robots and anything big never do, except eyebots. Set `npc_crawl` on a mob to change this.
+- **Boring crawlspaces:** with a way round on foot, nobody crawls, however much shorter the tunnel is. Nobody crawls just to be inside one, so a dead end only draws someone hunting whatever is in it. A crawlspace is only worth anything to NPCs if it gets them somewhere they can't otherwise go, or someone runs into it.
+- **Doors:** a small door, or a door on or beside a gap, or in the crawlspace, is forced by anything with hands if that's the only way, locked or not. That means raiders, ghouls, human NPCs and hive units. No other door is forced for this. Animals can't, unless they fit under it.
+- **Fights:** they won't go in while hurt in the last few seconds or with their enemy in sight, and a gap blocks sight. Once inside they stay to finish a fight, then head for the nearest gap once they've no more business there. Anyone stuck in one is moved out after 30 seconds, unseen.
+- **Pocket mouths:** gaps on a mouth are never on an NPC's route.
+- **Limits:** only human NPCs drop to their bellies: other mobs go through looking as they always do. Ghouls, wild animals without a den and melee raiders have no route finding of their own, so they only use crawlspaces to go after someone.
 
 ## Crawling under things
 

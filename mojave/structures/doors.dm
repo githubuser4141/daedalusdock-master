@@ -346,7 +346,8 @@ TYPEINFO_DEF(/obj/machinery/door/unpowered/ms13)
 /// Anything solid standing the way the door swings, which holds it shut.
 /obj/machinery/door/unpowered/ms13/proc/swing_blocker()
 	for(var/obj/thing in get_step(src, swing_dir()))
-		if(thing.density)
+		// A crawl gap is a hole low in a wall: a door swings over it.
+		if(thing.density && !istype(thing, /obj/structure/ms13_crawl_gap))
 			return thing
 
 /obj/machinery/door/unpowered/ms13/proc/is_busted()

@@ -435,7 +435,8 @@ GLOBAL_LIST_EMPTY(ms13_wildlife)
 		else
 			var/distance = get_dist(animal, target)
 			var/target_health = isliving(target) ? astype(target, /mob/living).health : null
-			if(distance < best_distance || (!isnull(target_health) && target_health < last_target_health))
+			// A way round through a crawlspace can lead away from the target for a while.
+			if(distance < best_distance || (!isnull(target_health) && target_health < last_target_health) || world.time < animal.crawl_route_until)
 				best_distance = distance
 				progress_deadline = world.time + 10 SECONDS
 			last_target_health = target_health
