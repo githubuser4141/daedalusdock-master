@@ -570,7 +570,7 @@
 /datum/reagent/consumable/ethanol/ms13/nukashine/affect_blood(mob/living/carbon/M, removed)
 	M.AdjustStun(-20, FALSE)
 	M.AdjustKnockdown(-20, FALSE)
-	M.stamina.adjust(-5, 0)
+	M.stamina.adjust(5)
 	M.adjust_jitter(2)
 	if(prob(25))
 		M.adjustOrganLoss(ORGAN_SLOT_HEART, rand(1,3))

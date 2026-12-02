@@ -300,7 +300,7 @@
 	return ..()
 
 /datum/reagent/ms13/jet/affect_blood(mob/living/carbon/M, removed)
-	M.stamina.adjust(-2.5, 0)
+	M.stamina.adjust(2.5)
 	M.setOrganLoss(ORGAN_SLOT_LUNGS, rand(0.25, 2))
 	if(prob(12))
 		M.emote(pick("drool", "moan", "chuckle"))
@@ -355,7 +355,7 @@
 	return ..()
 
 /datum/reagent/ms13/rocket/affect_blood(mob/living/carbon/M, removed)
-	M.stamina.adjust(-5, 0)
+	M.stamina.adjust(5)
 	M.setOrganLoss(ORGAN_SLOT_LUNGS, rand(0.25, 1))
 	if(prob(12))
 		M.emote("twitch")
@@ -714,7 +714,7 @@
 	C.adjustBruteLoss(-budget, updating_health = FALSE)
 	C.adjustFireLoss(-budget, updating_health = FALSE)
 	if(stamina_damage)
-		C.stamina.adjust(stamina_damage * removed)
+		C.stamina.adjust(-stamina_damage * removed)
 	C.ms13_heal_tissue(tissue_heal * removed, tissue_max_ratio, tissue_heals_critical)
 
 	if(!was_working)
@@ -871,7 +871,7 @@
 	else
 		M.adjustFireLoss(-0.5)
 		M.adjustBruteLoss(-0.5)
-		M.stamina.adjust(1)
+		M.stamina.adjust(-1)
 	..()
 
 /datum/reagent/medicine/bitter_drink/overdose_process(mob/living/M)
@@ -906,7 +906,7 @@
 	else
 		M.adjustToxLoss(-0.5)
 		M.adjustBruteLoss(-0.5)
-		M.stamina.adjust(1)
+		M.stamina.adjust(-1)
 	..()
 
 /datum/reagent/medicine/blood_remedy/overdose_process(mob/living/M)
@@ -950,7 +950,7 @@
 		. = TRUE
 	else
 		M.adjustToxLoss(-0.6)
-		M.stamina.adjust(1)
+		M.stamina.adjust(-1)
 	..()
 
 /datum/reagent/medicine/herb_antitox/overdose_process(mob/living/M)
@@ -981,7 +981,7 @@
 		. = TRUE
 	else
 		M.adjustFireLoss(-0.75)
-		M.stamina.adjust(1.5)
+		M.stamina.adjust(-1.5)
 		M.losebreath += rand(3, 4)
 	if(prob(5))
 		M.losebreath += rand(3, 5)
@@ -1026,7 +1026,7 @@
 	return ..()
 
 /datum/reagent/medicine/trail_brew/affect_blood(mob/living/carbon/M, removed)
-	M.stamina.adjust(-1.5, 0)
+	M.stamina.adjust(1.5)
 	if(prob(4))
 		M.emote(pick("sniff", "sneeze"))
 		M.adjust_jitter(2)
@@ -1071,7 +1071,7 @@
 	else
 		M.adjustFireLoss(-0.5)
 		M.adjustBruteLoss(-0.5)
-		M.stamina.adjust(2)
+		M.stamina.adjust(-2)
 		M.vomit()
 	..()
 
@@ -1158,7 +1158,7 @@
 	if(!M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid/super) && !M.reagents.has_reagent(/datum/reagent/medicine/bitter_drink) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/dried_xander))
 		if(M.getBruteLoss() >= 30)
 			M.adjustBruteLoss(-4)
-			M.stamina.adjust(3)
+			M.stamina.adjust(-3)
 			. = TRUE
 	// AI EDIT (bugfix): on_mob_life() is DD's SHOULD_NOT_OVERRIDE dispatcher, not a per-reagent hook.
 	// Without this the dispatcher's tail never ran, so this reagent was never metabolised away - it sat
@@ -1179,7 +1179,7 @@
 	if(!M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid/super) && !M.reagents.has_reagent(/datum/reagent/medicine/bitter_drink) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/concentrated_xander))
 		if(M.getBruteLoss() >= 60)
 			M.adjustBruteLoss(-2)
-			M.stamina.adjust(1)
+			M.stamina.adjust(-1)
 			. = TRUE
 	// AI EDIT (bugfix): on_mob_life() is DD's SHOULD_NOT_OVERRIDE dispatcher, not a per-reagent hook.
 	// Without this the dispatcher's tail never ran, so this reagent was never metabolised away - it sat
@@ -1202,7 +1202,7 @@
 	if(!M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/stimpak_fluid/super) && !M.reagents.has_reagent(/datum/reagent/medicine/bitter_drink) && !M.reagents.has_reagent(/datum/reagent/ms13/medicine/dried_broc))
 		if(M.getFireLoss() >= 30)
 			M.adjustFireLoss(-4)
-			M.stamina.adjust(1)
+			M.stamina.adjust(-1)
 			. = TRUE
 	// AI EDIT (bugfix): on_mob_life() is DD's SHOULD_NOT_OVERRIDE dispatcher, not a per-reagent hook.
 	// Without this the dispatcher's tail never ran, so this reagent was never metabolised away - it sat

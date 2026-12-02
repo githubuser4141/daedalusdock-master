@@ -209,8 +209,6 @@ code/modules/tgui/tgui.dm,
 code/game/objects/structures/ladders.dm,
 */
 
-#warn adjustStaminaLoss was turned into stamina.adjust, which doesn't REDUCE stamina, make sure to fix this after.
-
 // tgui/packages/tgui/interfaces/MS13Terminal.jsx
 // tgui/packages/tgui/styles/interfaces/MS13Terminal.scss
 // tgui/packages/tgui/interfaces/MS13Squad.jsx

@@ -156,7 +156,7 @@
 	M.adjust_jitter(5)
 	M.adjust_dizzy(10)
 	if(prob(20))
-		M.stamina.adjust(25)
+		M.stamina.adjust(-25)
 		to_chat(M, span_warning("[pick("Your head hurts a lot.", "Your head pounds incessantly.")]"))
 
 /datum/addiction/mentats/withdrawal_enters_stage_3(mob/living/carbon/M)
@@ -248,7 +248,7 @@
 	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 1)
 	M.adjust_jitter(45)
 	M.adjust_dizzy(10)
-	M.stamina.adjust(2.5)
+	M.stamina.adjust(-2.5)
 	if(prob(20))
 		to_chat(M, span_warning("[pick("You feel so tired- and it's REALLY pissing you off!", "Your arms ache heavily.", "Your whole body throbs with fatigue.")]"))
 
