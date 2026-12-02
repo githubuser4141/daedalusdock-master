@@ -119,7 +119,7 @@
 		if(limb.bodypart_flags & BP_IS_GRABBY_LIMB)
 			limb.refresh_muscle_effects() // Unarmed damage.
 	for(var/obj/item/organ/organ as anything in organs)
-		organ.update_strength_density()
+		organ.update_organ_toughness()
 
 /// The attribute as the body puts it to work.
 /mob/living/proc/get_body_special_offset(attribute)
@@ -465,18 +465,22 @@
 	var/obj/item/organ/muscle/weak_muscle = locate() in weak_arm.contained_organs
 	var/obj/projectile/bullet/ms13/a762/into_strong = allocate(/obj/projectile/bullet/ms13/a762)
 	var/obj/projectile/bullet/ms13/a762/into_weak = allocate(/obj/projectile/bullet/ms13/a762)
-	if(abs(muscle.maxHealth - MS13_MUSCLE_MAX_HEALTH * (1 + SPECIAL_STRENGTH_TISSUE_DENSITY * 0.36)) > 0.001 || muscle.get_bullet_soak_power(into_strong) <= muscle.get_bullet_stopping_power(into_strong) || weak_muscle.get_bullet_soak_power(into_weak) >= weak_muscle.get_bullet_stopping_power(into_weak))
+	if(muscle.get_bullet_soak_power(into_strong) <= muscle.get_bullet_stopping_power(into_strong) || weak_muscle.get_bullet_soak_power(into_weak) >= weak_muscle.get_bullet_stopping_power(into_weak))
 		Fail("Strength didn't make muscle denser, or weakness lighter.")
-	// The same round through nothing but muscle: the dense one soaks more of it.
+	// Endurance, not Strength, sets how much an organ takes.
+	if(abs(muscle.maxHealth - MS13_MUSCLE_MAX_HEALTH * (1 + person.get_special_offset(SPECIAL_ENDURANCE) * SPECIAL_ENDURANCE_TOUGHNESS)) > 0.001 || weak_muscle.maxHealth != MS13_MUSCLE_MAX_HEALTH)
+		Fail("Muscle took [muscle.maxHealth] at Endurance [person.get_special(SPECIAL_ENDURANCE)] and [weak_muscle.maxHealth] at Strength 2, not Endurance's share of [MS13_MUSCLE_MAX_HEALTH].")
+	// The same round through nothing but muscle: the dense one soaks more of it. No frame in the way.
+	qdel(frame)
 	for(var/obj/item/organ/O in arm.contained_organs + weak_arm.contained_organs)
 		O.bullet_hit_chance = istype(O, /obj/item/organ/muscle) ? 100 : 0
 	if(person.get_bullet_transfer_fraction(into_strong, arm) <= weakling.get_bullet_transfer_fraction(into_weak, weak_arm))
 		Fail("Dense muscle didn't soak more of a round than light muscle.")
-	// A muscle's max off the whole numbers, at Strength 4: full damage still has to destroy it.
-	person.set_special_base(SPECIAL_STRENGTH, 4)
+	// A muscle's max off the whole numbers, at Endurance 4: full damage still has to destroy it.
+	person.set_special_base(SPECIAL_ENDURANCE, 4)
 	muscle.setOrganDamage(muscle.maxHealth)
 	if(!(muscle.organ_flags & ORGAN_DEAD))
-		Fail("Muscle at full damage under Strength 4 wasn't destroyed.")
+		Fail("Muscle at full damage under Endurance 4 wasn't destroyed.")
 	person.set_special_base(SPECIAL_INTELLIGENCE, 9)
 	if(abs(special_crafting_mult(person) - (1 - 4 * SPECIAL_INTELLIGENCE_CRAFT_SPEED)) > 0.001)
 		Fail("Intelligence didn't speed up crafting.")

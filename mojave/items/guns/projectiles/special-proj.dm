@@ -8,6 +8,7 @@
 	embedding = null
 	shrapnel_type = null
 	sharpness = NONE
+	bullet_width = WIDTH_AUTOCANNON
 
 /obj/projectile/bullet/ms13/a40mm/scrap
 	name ="40mm scrap round"

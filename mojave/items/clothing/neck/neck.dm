@@ -2,6 +2,7 @@ TYPEINFO_DEF(/obj/item/clothing/neck/cloak/ms13)
 	default_armor = MS13_ARMOR_CLOTH
 
 /obj/item/clothing/neck/cloak/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth
 	name = "brown cloak"
 	desc = "This shouldn't really exist"
 	icon = 'mojave/icons/objects/clothing/clothing_world/neck_world.dmi'

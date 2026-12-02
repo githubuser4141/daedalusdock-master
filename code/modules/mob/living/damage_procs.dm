@@ -42,7 +42,7 @@
 		// fire/acid for BURN etc, so those aren't wired to avoid guessing. ignore_subarmor lets a
 		// caller (e.g. power armor with a destroyed component covering this zone) skip this layer
 		// entirely for one hit - see /mob/living/carbon/human/apply_damage() override.
-		if(damagetype == BRUTE && !ignore_subarmor)
+		if(damagetype == BRUTE && !ignore_subarmor && !resolving_bullet_hit)
 			// 0.2 mirrors mojave/__DEFINES/armor.dm's MAXIMUM_ARMOR_REDUCTION (can't #include a
 			// mojave define here - mojave loads after all of code/ in daedalus.dme). Subarmor can
 			// never reduce a hit below this fraction of its original damage, so a high tier softens

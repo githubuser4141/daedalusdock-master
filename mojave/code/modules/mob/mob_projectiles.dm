@@ -115,6 +115,7 @@
 	name = "nail"
 	icon_state = "nail"
 	damage = 15
+	bullet_mass = 0.3
 	subtractible_armour_penetration = 5
 	//wound_bonus = 5
 	//bare_wound_bonus 10

@@ -1,4 +1,5 @@
 /obj/item/clothing/under/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth
 	female_sprite_flags = NO_FEMALE_UNIFORM
 	///femstatics destroyed (Also stops it going invisible when someone dosent make a thottiana version.)
 	can_adjust = FALSE

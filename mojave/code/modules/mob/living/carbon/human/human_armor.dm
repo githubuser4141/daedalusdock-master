@@ -8,6 +8,9 @@
  * half-protecting through a part that was either broken or punched clean through.
  */
 /mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, forced = FALSE, spread_damage = FALSE, sharpness = NONE, attack_direction = null, obj/item/attacking_item = null, ignore_subarmor = FALSE, armor_penetration = 0)
+	// A bullet's armor was settled by get_bullet_transfer_fraction() (ballistic_armor.dm).
+	if(resolving_bullet_hit)
+		return ..(damage, damagetype, def_zone, blocked = 0, forced = forced, spread_damage = spread_damage, sharpness = sharpness, attack_direction = attack_direction, attacking_item = attacking_item, ignore_subarmor = TRUE, armor_penetration = armor_penetration)
 	blocked += physiology?.damage_resistance // DD's real human apply_damage() did this - see damage_procs.dm
 	if(!forced && damagetype == BRUTE && !ignore_subarmor && istype(wear_suit, /obj/item/clothing/suit/space/hardsuit/ms13/power_armor))
 		var/obj/item/bodypart/hit_part = isbodypart(def_zone) ? def_zone : get_bodypart(deprecise_zone(def_zone))
@@ -35,7 +38,6 @@
 					// Passing subarmor_flag through double-applies the same reduction twice, making the
 					// component nearly unbreakable in practice.
 					PA_part.take_damage(routed_damage, damagetype)
-					power_armor_stopped_bullet = resolving_bullet_hit
 					return 0
 			return ..(damage, damagetype, def_zone, blocked, forced, spread_damage, sharpness, attack_direction, attacking_item, ignore_subarmor = TRUE, armor_penetration = armor_penetration)
 	return ..()

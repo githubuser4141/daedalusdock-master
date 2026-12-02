@@ -214,6 +214,7 @@ code/game/objects/structures/ladders.dm,
 // tgui/packages/tgui/interfaces/MS13Terminal.jsx
 // tgui/packages/tgui/styles/interfaces/MS13Terminal.scss
 // tgui/packages/tgui/interfaces/MS13Squad.jsx
+// tgui/packages/tgui/interfaces/MS13FiringRange.jsx
 // code/modules/unit_tests/vehicles_ms13.dm
 // code/controllers/subsystem/shuttle.dm
 // code/modules/shuttle/docking.dm

@@ -176,9 +176,15 @@ TYPEINFO_DEF(/obj/item/organ/bone/head)
 // SHOULD_CALL_PARENT, so a second /obj/item/bodypart/apply_bone_break() in this file would silently replace
 // the original body outright instead of layering (same DM redeclaration trap noted elsewhere this session).
 
+/// A round in the flesh breaks the bone only by crossing it (bullet_penetration.dm), not again by DD's chance break
+/// from the limb's damage. A stopped round's blunt blow (no point to it) still can.
+/obj/item/bodypart/receive_damage(brute = 0, burn = 0, blocked = 0, updating_health = TRUE, required_status = null, sharpness = NONE, modifiers = DEFAULT_DAMAGE_FLAGS, obj/item/weapon_used = null)
+	if(owner?.resolving_bullet_hit && sharpness)
+		modifiers &= ~DAMAGE_CAN_FRACTURE
+	return ..(brute, burn, blocked, updating_health, required_status, sharpness, modifiers, weapon_used)
+
 /obj/item/organ/bone/Insert(mob/living/carbon/reciever, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
-	update_strength_density()
 	if(ownerlimb)
 		ownerlimb.refresh_muscle_effects()
 

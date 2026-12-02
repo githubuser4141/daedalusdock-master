@@ -217,6 +217,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 
 //T-51 SET
 /obj/item/ms13/power_armor/leg/left/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor left leg"
 	icon_state = "t51_leftleg"
 	icon_state_pa = "t51_leftleg"
@@ -233,6 +234,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 35
 
 /obj/item/ms13/power_armor/leg/right/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor right leg"
 	icon_state = "t51_rightleg"
 	icon_state_pa = "t51_rightleg"
@@ -249,6 +251,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 35
 
 /obj/item/ms13/power_armor/chest/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor chest"
 	icon_state = "t51_chest"
 	icon_state_pa = "t51_chest"
@@ -265,6 +268,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 25
 
 /obj/item/ms13/power_armor/arm/left/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor left arm"
 	icon_state = "t51_lefthand"
 	icon_state_pa = "t51_lefthand"
@@ -281,6 +285,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 35
 
 /obj/item/ms13/power_armor/arm/right/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor right arm"
 	icon_state = "t51_righthand"
 	icon_state_pa = "t51_righthand"
@@ -297,6 +302,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 35
 
 /obj/item/ms13/power_armor/head/t51
+	ballistic_armor = /datum/ballistic_armor/power_armor/t51
 	name = "T-51 Power Armor helmet"
 	icon_state = "t51_helmet"
 	type_helmet = /obj/item/clothing/head/helmet/space/hardsuit/ms13/power_armor/t51
@@ -304,6 +310,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 
 //T-45
 /obj/item/ms13/power_armor/leg/left/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor left leg"
 	icon_state = "t45_leftleg"
 	icon_state_pa = "t45_leftleg"
@@ -320,6 +327,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 65
 
 /obj/item/ms13/power_armor/leg/right/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor right leg"
 	icon_state = "t45_rightleg"
 	icon_state_pa = "t45_rightleg"
@@ -336,6 +344,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 65
 
 /obj/item/ms13/power_armor/chest/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor chest"
 	icon_state = "t45_chest"
 	icon_state_pa = "t45_chest"
@@ -352,6 +361,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 75
 
 /obj/item/ms13/power_armor/arm/left/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor left arm"
 	icon_state = "t45_lefthand"
 	icon_state_pa = "t45_lefthand"
@@ -368,6 +378,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 65
 
 /obj/item/ms13/power_armor/arm/right/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor right arm"
 	icon_state = "t45_righthand"
 	icon_state_pa = "t45_righthand"
@@ -384,18 +395,21 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 65
 
 /obj/item/ms13/power_armor/head/t45
+	ballistic_armor = /datum/ballistic_armor/power_armor/t45
 	name = "T-45 Power Armor helmet"
 	icon_state = "t45_helmet"
 	type_helmet = /obj/item/clothing/head/helmet/space/hardsuit/ms13/power_armor/t45
 	chance = 75
 
 /obj/item/ms13/power_armor/head/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA helmet"
 	icon_state = "apa_helmet"
 	type_helmet = /obj/item/clothing/head/helmet/space/hardsuit/ms13/power_armor/advanced
 	chance = 0
 
 /obj/item/ms13/power_armor/chest/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA chest"
 	icon_state = "apa_chest"
 	icon_state_pa = "apa_chest"
@@ -412,6 +426,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 0
 
 /obj/item/ms13/power_armor/arm/left/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA left arm"
 	icon_state = "apa_lefthand"
 	icon_state_pa = "apa_lefthand"
@@ -428,6 +443,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 0
 
 /obj/item/ms13/power_armor/arm/right/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA right arm"
 	icon_state = "apa_righthand"
 	icon_state_pa = "apa_righthand"
@@ -444,6 +460,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 0
 
 /obj/item/ms13/power_armor/leg/left/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA left leg"
 	icon_state = "apa_leftleg"
 	icon_state_pa = "apa_leftleg"
@@ -460,6 +477,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	chance = 0
 
 /obj/item/ms13/power_armor/leg/right/advanced
+	ballistic_armor = /datum/ballistic_armor/power_armor/enclave
 	name = "APA right leg"
 	icon_state = "apa_rightleg"
 	icon_state_pa = "apa_rightleg"
@@ -478,6 +496,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 //Utility - civilian work power armor on a T-51 pattern frame fit: hard hat, hazard paint, light plating
 // Sprites are AI-generated (mojave/icons/AI_SPRITES.md).
 /obj/item/ms13/power_armor/leg/left/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor left leg"
 	icon_state = "utility_leftleg"
 	icon_state_pa = "utility_leftleg"
@@ -485,6 +504,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	subarmor = list(SUBARMOR_FLAGS = NONE,                 EDGE_PROTECTION = CLASS3_EDGE,                 CRUSHING = CLASS4_CRUSH,                 CUTTING = CLASS4_CUT,                 PIERCING = CLASS3_PIERCE,                 IMPALING = CLASS4_STAB,                 LASER = CLASS2_LASER,                 ENERGY = CLASS2_PLASMA,                 FIRE = CLASS4_FIRE)
 
 /obj/item/ms13/power_armor/leg/right/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor right leg"
 	icon_state = "utility_rightleg"
 	icon_state_pa = "utility_rightleg"
@@ -492,6 +512,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	subarmor = list(SUBARMOR_FLAGS = NONE,                 EDGE_PROTECTION = CLASS3_EDGE,                 CRUSHING = CLASS4_CRUSH,                 CUTTING = CLASS4_CUT,                 PIERCING = CLASS3_PIERCE,                 IMPALING = CLASS4_STAB,                 LASER = CLASS2_LASER,                 ENERGY = CLASS2_PLASMA,                 FIRE = CLASS4_FIRE)
 
 /obj/item/ms13/power_armor/chest/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor chest"
 	icon_state = "utility_chest"
 	icon_state_pa = "utility_chest"
@@ -499,6 +520,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	subarmor = list(SUBARMOR_FLAGS = NONE,                 EDGE_PROTECTION = CLASS3_EDGE,                 CRUSHING = CLASS4_CRUSH,                 CUTTING = CLASS4_CUT,                 PIERCING = CLASS3_PIERCE,                 IMPALING = CLASS4_STAB,                 LASER = CLASS2_LASER,                 ENERGY = CLASS2_PLASMA,                 FIRE = CLASS4_FIRE)
 
 /obj/item/ms13/power_armor/arm/left/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor left arm"
 	icon_state = "utility_lefthand"
 	icon_state_pa = "utility_lefthand"
@@ -506,6 +528,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	subarmor = list(SUBARMOR_FLAGS = NONE,                 EDGE_PROTECTION = CLASS3_EDGE,                 CRUSHING = CLASS4_CRUSH,                 CUTTING = CLASS4_CUT,                 PIERCING = CLASS3_PIERCE,                 IMPALING = CLASS4_STAB,                 LASER = CLASS2_LASER,                 ENERGY = CLASS2_PLASMA,                 FIRE = CLASS4_FIRE)
 
 /obj/item/ms13/power_armor/arm/right/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor right arm"
 	icon_state = "utility_righthand"
 	icon_state_pa = "utility_righthand"
@@ -513,6 +536,7 @@ TYPEINFO_DEF(/obj/item/ms13/power_armor)
 	subarmor = list(SUBARMOR_FLAGS = NONE,                 EDGE_PROTECTION = CLASS3_EDGE,                 CRUSHING = CLASS4_CRUSH,                 CUTTING = CLASS4_CUT,                 PIERCING = CLASS3_PIERCE,                 IMPALING = CLASS4_STAB,                 LASER = CLASS2_LASER,                 ENERGY = CLASS2_PLASMA,                 FIRE = CLASS4_FIRE)
 
 /obj/item/ms13/power_armor/head/utility
+	ballistic_armor = /datum/ballistic_armor/power_armor/utility
 	name = "Utility Power Armor helmet"
 	icon_state = "utility_helmet"
 	type_helmet = /obj/item/clothing/head/helmet/space/hardsuit/ms13/power_armor/utility

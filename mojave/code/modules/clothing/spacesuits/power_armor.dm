@@ -131,6 +131,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0,  FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/space/hardsuit/ms13/power_armor
+	ballistic_armor = /datum/ballistic_armor/pa_underlayer
 	name = "Power Armor"
 	desc = "A power armour frame. It is capable of accepting any armor module with a bit of elbow grease."
 	icon = 'mojave/icons/mob/large-worn-icons/32x48/armor.dmi'
@@ -779,6 +780,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor)
                 FIRE = CLASS5_FIRE)
 
 /obj/item/clothing/suit/space/hardsuit/ms13/power_armor/advanced
+	ballistic_armor = /datum/ballistic_armor/pa_underlayer/enhanced
 	module_armor = list(
 		BODY_ZONE_HEAD = /obj/item/ms13/power_armor/head/advanced,
 		BODY_ZONE_CHEST = /obj/item/ms13/power_armor/chest/advanced,

@@ -15,60 +15,55 @@
 	var/datum/weakref/parentRef
 
 /datum/hitbox/New(atom/parent)
-	parentRef = parent.create_weakref()
+	if(parent)
+		parentRef = parent.create_weakref()
 
 /datum/hitbox/proc/getRelevantLines(atom/parent, list/incoming)
 	return hitboxLines
 
-// wx , wy and angle are pointer outputs.
-/datum/hitbox/proc/getPointOfCollision(list/incoming, wx, wy, angle)
-	var/atom/parent = parentRef.resolve()
+// wx , wy and angle are pointer outputs. Returns TRUE (1) if no edge intersected, FALSE (0) on hit.
+/datum/hitbox/proc/getPointOfCollision(list/incoming, wx, wy, angle, atom/override_parent)
+	var/atom/parent = override_parent || parentRef?.resolve()
 	if(parent == null)
-		return 0
+		return 1
 	var/xTranslation = (parent.x - 1) * 32
 	var/yTranslation = (parent.y - 1) * 32
+	var/inc_sx = incoming[INDICE_STARTX]
+	var/inc_sy = incoming[INDICE_STARTY]
+	var/inc_dx = incoming[INDICE_ENDX] - inc_sx
+	var/inc_dy = incoming[INDICE_ENDY] - inc_sy
 	var/list/collisions = list()
 	for (var/list/line in getRelevantLines(parent, incoming))
-		line[INDICE_STARTX] += xTranslation
-		line[INDICE_ENDX] += xTranslation
-		line[INDICE_STARTY] += yTranslation
-		line[INDICE_ENDY] += yTranslation
+		var/sx = line[INDICE_STARTX] + xTranslation
+		var/sy = line[INDICE_STARTY] + yTranslation
+		var/ex = line[INDICE_ENDX] + xTranslation
+		var/ey = line[INDICE_ENDY] + yTranslation
+		var/wall_dx = ex - sx
+		var/wall_dy = ey - sy
 
 		/*---------------------------------------
 		* 1.  Intersection test                *
 		*--------------------------------------*/
 
-		var/denominator = ((incoming[INDICE_ENDY] - incoming[INDICE_STARTY]) * (line[INDICE_ENDX] - line[INDICE_STARTX]) \
-			             - (incoming[INDICE_ENDX] - incoming[INDICE_STARTX]) * (line[INDICE_ENDY] - line[INDICE_STARTY]))
-
+		var/denominator = (inc_dy * wall_dx) - (inc_dx * wall_dy)
 		if (!denominator) // lines are parallel or degenerate
-			goto resetLine
+			continue
 
-		var/firstRatio  = ((incoming[INDICE_ENDX] - incoming[INDICE_STARTX]) * (line[INDICE_STARTY] - incoming[INDICE_STARTY]) \
-			             - (incoming[INDICE_ENDY] - incoming[INDICE_STARTY]) * (line[INDICE_STARTX] - incoming[INDICE_STARTX])) / denominator
-		var/secondRatio = ((line[INDICE_ENDX]   - line[INDICE_STARTX])       * (line[INDICE_STARTY] - incoming[INDICE_STARTY]) \
-			             - (line[INDICE_ENDY]   - line[INDICE_STARTY])       * (line[INDICE_STARTX] - incoming[INDICE_STARTX])) / denominator
+		var/firstRatio  = (inc_dx * (sy - inc_sy) - inc_dy * (sx - inc_sx)) / denominator
+		var/secondRatio = (wall_dx * (sy - inc_sy) - wall_dy * (sx - inc_sx)) / denominator
 
 		// ensure bullet is actually in our segment.
 		if (firstRatio >= 0 && firstRatio <= 1 && secondRatio >= 0 && secondRatio <= 1)
-			var/lx = line[INDICE_STARTX] + firstRatio * (line[INDICE_ENDX] - line[INDICE_STARTX])
-			var/ly = line[INDICE_STARTY] + firstRatio * (line[INDICE_ENDY] - line[INDICE_STARTY])
-			var/deltaLineX = (incoming[INDICE_ENDX] - incoming[INDICE_STARTX])
-			var/deltaLineY = (incoming[INDICE_ENDY] - incoming[INDICE_STARTY])
-			var/deltaWallX = (line[INDICE_ENDX] - line[INDICE_STARTX])
-			var/deltaWallY = (line[INDICE_ENDY] - line[INDICE_STARTY])
-			var/dot = deltaLineX * deltaWallX + deltaLineY* deltaWallY
-			var/relativeangle = -arctan(dot, deltaLineX * deltaWallY - deltaLineY * deltaWallX) * sign(dot)
-			if(relativeangle > 90)
-				relativeangle = 180 - relativeangle
+			var/lx = sx + firstRatio * wall_dx
+			var/ly = sy + firstRatio * wall_dy
+			var/dot = inc_dx * wall_dx + inc_dy * wall_dy
+			if(dot < 0)
+				wall_dx = -wall_dx
+				wall_dy = -wall_dy
+				dot = -dot
+			var/relativeangle = -arctan(dot, inc_dx * wall_dy - inc_dy * wall_dx)
 			collisions += 0
-			collisions[length(collisions)] = list(lx,ly,relativeangle,(incoming[INDICE_STARTX] - lx)**2 + (incoming[INDICE_STARTY] - ly)**2)
-
-		resetLine:
-		line[INDICE_STARTX] -= xTranslation
-		line[INDICE_ENDX] -= xTranslation
-		line[INDICE_STARTY] -= yTranslation
-		line[INDICE_ENDY] -= yTranslation
+			collisions[length(collisions)] = list(lx, ly, relativeangle, (inc_sx - lx)**2 + (inc_sy - ly)**2)
 
 	for(var/i = 1 to length(collisions)-1)
 		if(collisions[i][4] > collisions[i+1][4])
@@ -160,19 +155,18 @@
 // went through everything without doing damage") almost exactly. Scoped to walls plus other solid /obj/structure
 // and /obj/machinery below (per request - "a lot of other objects" should get this), explicitly excluding mobs
 // and the projectile itself.
-/turf/closed/wall/New()
-	. = ..()
-	atomHitbox = new /datum/hitbox/standardWall(src)
+// Shared stateless 32x32 hitbox so walls, structures and machinery don't each allocate a datum + weakref at boot.
+// Subtypes that want a custom shape can still assign an explicit /datum/hitbox instance to atomHitbox.
+GLOBAL_DATUM_INIT(standard_wall_hitbox, /datum/hitbox/standardWall, new)
 
-/obj/structure/New()
-	. = ..()
-	if(!atomHitbox)
-		atomHitbox = new /datum/hitbox/standardWall(src)
+/turf/closed/wall
+	atomHitbox = TRUE
 
-/obj/machinery/New()
-	. = ..()
-	if(!atomHitbox)
-		atomHitbox = new /datum/hitbox/standardWall(src)
+/obj/structure
+	atomHitbox = TRUE
+
+/obj/machinery
+	atomHitbox = TRUE
 
 /datum/hitbox/standardWall
 	hitboxLines = list(
@@ -249,38 +243,42 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 /// part soaked: dense muscle that takes half a round costs it 30, the same as a ricochet (20) and then some. A round
 /// mangled this way dumps more of what it has left into everything behind.
 #define MS13_BULLET_DEFORM 60
+/// A bone turns a round aside with chance (its share of the round) ^ this, times how easily the round is thrown off
+/// (get_destabilisation_factor()): a .22 or a spent pistol round often, a fresh 9mm now and then, a heavy magnum or
+/// a rifle round almost never.
+#define MS13_BULLET_BONE_DEFLECT_EXPONENT 4
+/// How much a round's weight over its frontal area (bullet_mass / bullet_width squared), against how readily it yaws
+/// (get_destabilisation_factor()), drives it through flesh.
+#define MS13_BULLET_TISSUE_DENSITY_EXPONENT 0.5
+/// The weight-over-area-and-yaw a round drives through flesh at par: about a 5.56's.
+#define MS13_BULLET_TISSUE_DENSITY_REFERENCE 0.53
 /// How deep an organ sits, for the order a round crosses them in (bullet_penetration.dm).
 #define BULLET_DEPTH_OUTER 1
 #define BULLET_DEPTH_MIDDLE 2
 #define BULLET_DEPTH_INNER 3
 /// Bullet Malus defines for fragmenting or expanding
 
+#define WIDTH_SUBCALIBER 0.9
+#define WIDTH_20CAL 1
+#define WIDTH_25CAL 1.1
+#define WIDTH_30CAL 1.15
+#define WIDTH_35CAL 1.2
+#define WIDTH_40CAL 1.25
+#define WIDTH_45CAL 1.3
+#define WIDTH_50CAL 1.5
+#define WIDTH_SLUG 1.5
+#define WIDTH_AUTOCANNON 2
 
 // Begin Bullet Armors
 
-#define BUCKSHOT list(BLUNT = 0, PUNCTURE = 100, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define SLUG list(BLUNT = 0, PUNCTURE = 75, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-
-#define SOFTPOINT_RIFLE list(BLUNT = 0, PUNCTURE = 35, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define SOFTPOINT_PISTOL list(BLUNT = 0, PUNCTURE = 50, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+/// A round's own armor for a hardness of `h` (get_own_hardness_ratio()) on a tip of hardness `tip` (bulletTipHardness).
+#define BULLET_HARDNESS(h, tip) list(BLUNT = 0, PUNCTURE = MS13_BULLET_HARDNESS_BASELINE * ((h) / (tip)) ** 2, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+#define BULLET_TIP_SHARP 1.1
+#define BULLET_TIP_ROUNDED 0.8
 
 #define FMJ_RIFLE list(BLUNT = 0, PUNCTURE = 50, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define FMJ_PISTOL list(BLUNT = 0, PUNCTURE = 60, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
-#define HP_PISTOL list(BLUNT = 0, PUNCTURE = 40, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define HP_RIFLE list(BLUNT = 0, PUNCTURE = 50, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-
-#define HIGH_CAL_RIFLE list(BLUNT = 0, PUNCTURE = 120, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define HIGH_CAL_PISTOL list(BLUNT = 0, PUNCTURE = 150, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-
-#define GIANT_CAL_RIFLE list(BLUNT = 0, PUNCTURE = 200, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define GIANT_CAL_PISTOL list(BLUNT = 0, PUNCTURE = 230, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-
-#define AP_PISTOL list(BLUNT = 0, PUNCTURE = 130, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define AP_RIFLE list(BLUNT = 0, PUNCTURE = 100, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-
-#define HIGH_CAL_AP_PISTOL list(BLUNT = 0, PUNCTURE = 200, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-#define HIGH_CAL_AP_RIFLE list(BLUNT = 0, PUNCTURE = 250, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+#define GIANT_CAL_RIFLE list(BLUNT = 0, PUNCTURE = 150, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 #define ANTI_MATERIEL list(BLUNT = 0, PUNCTURE = 350, SLASH = 0, LASER = 0, ENERGY = 0 , BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
@@ -293,15 +291,15 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 // ARMOR_RIFLES, ...). A creature also takes that much off as a share, as armor does. Worked out from the ammo in
 // mojave/items/guns/projectiles; the ms13_armor_ratings test checks they still hold if the ammo changes.
 /// .22, 9mm, .45, 10mm and .357 (bar .357 AP): pistols, and the SMGs, which fire the same.
-#define ARMOR_HANDGUNS 40
+#define ARMOR_HANDGUNS 55
 /// Buckshot, flechettes and slugs.
-#define ARMOR_SHOTGUNS 45
+#define ARMOR_SHOTGUNS 35
 /// .44 and 12.7mm, bar 12.7mm high velocity, and .357 AP.
 #define ARMOR_MAGNUMS 60
 /// 5.56, 7.62, .308 and .45-70, bar 7.62 AP and high velocity .308 and .45-70.
-#define ARMOR_RIFLES 90
+#define ARMOR_RIFLES 100
 /// Every rifle round short of .50, AP and high velocity included.
-#define ARMOR_HEAVY_RIFLES 120
+#define ARMOR_HEAVY_RIFLES 140
 /// .50 BMG, any load.
 #define ARMOR_ANTI_MATERIEL 250
 // End Armor Ratings
@@ -316,7 +314,7 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 
 #define COMPACTPISTOL_DAMAGE 20
 #define PISTOL_DAMAGE 30
-#define MAGNUM_DAMAGE 50
+#define MAGNUM_DAMAGE 60
 #define GIANT_PISTOL_DAMAGE 70
 
 #define GIANT_RIFLE_DAMAGE 100
@@ -342,13 +340,13 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 /// hardness_ratio that scales its penetration power - a tougher round holds together and punches through
 /// more, one that deforms/fragments easily (< 1) dumps more of its energy into whatever it hits.
 GLOBAL_LIST_INIT(bulletTipHardness, list(
-	"[BULLET_SHARP]" = 1.1,
-	"[BULLET_ROUNDED]" = 0.8,
+	"[BULLET_SHARP]" = BULLET_TIP_SHARP,
+	"[BULLET_ROUNDED]" = BULLET_TIP_ROUNDED,
 	"[BULLET_ULTRASHARP]" = 1.4,
 	"[BULLET_FRAGMENTED]" = 0.5,
 	"[BULLET_FLAT]" = 0.7,
 ))
-/// "Neutral" reference toughness rating (FMJ_RIFLE/HP_RIFLE's PUNCTURE value, both 50 above) - a round's own
+/// "Neutral" reference toughness rating (FMJ_RIFLE's PUNCTURE value, 50 above) - a round's own
 /// rating divided by this, then sqrt'd (get_bullet_transfer_fraction()), gives its hardness contribution.
 /// sqrt because the raw ratings span a 10x range (35 to 350) that would otherwise either clip most tough
 /// ammo to the same ceiling, or need a clamp so wide it makes ordinary ammo swing wildly - sqrt compresses
@@ -374,10 +372,13 @@ GLOBAL_LIST_INIT(bulletTipHardness, list(
 /// stopping power: damage scales by (power / stopping) to this power. 2 = a round with half the power needed
 /// does a quarter of the damage.
 #define MS13_BULLET_FLATTEN_FALLOFF 2
+/// Share of what a creature's hide stops that still reaches it as a blow: mid-range of the worn-armor materials'
+/// blunt_transfer (ballistic_armor.dm).
+#define MS13_BULLET_HIDE_BLUNT 0.3
 /// A barrier always takes at least this share of a round that passes through it.
 #define MS13_WALL_BULLET_TRANSFER_MIN 0.1
 /// Share of what an organ soaks from a round that it keeps as its own damage; the wound channel around it takes the rest.
-#define MS13_BULLET_ORGAN_SHARE 0.5
+#define MS13_BULLET_ORGAN_SHARE 0.65
 /// Share of a round a glancing hit leaves in the barrier it bounces off.
 #define MS13_BULLET_RICOCHET_LOSS 0.2
 /// A round this far ahead of a barrier's stopping power (see hitbox_impact()) bites in instead of glancing off.
@@ -428,6 +429,10 @@ TYPEINFO_DEF(/obj/projectile)
 	/// the fragmentTowards() call in projectile.dm's Impact()). Deliberately separate from armor_penetration:
 	/// an AP round trades size for penetration, so this can't be inferred from the round's own armor rating.
 	var/bullet_mass = 3
+	/// Relative wound-channel width (1.0 = narrow like .22/2mm, ~1.05-1.15 = pistol/rifle, ~1.22-1.35 = .45-70/slug/.50).
+	/// Gently increases how much of the bullet's own energy budget is dumped when passing through flesh, and
+	/// deducts every point dumped from the bullet's remaining energy so total damage never exceeds initial damage.
+	var/bullet_width = 1
 	/// Lands on a body like a blow instead of taking the path through it (bullet_penetration.dm): through armor and the
 	/// body's own tissue layers, a plain wound to treat, and it stays in. Far cheaper, for rounds that come in numbers
 	/// where the detail's lost anyway.
@@ -454,6 +459,11 @@ TYPEINFO_DEF(/obj/projectile)
 /obj/projectile/proc/get_velocity()
 	return clamp(BULLET_SPEED_BASELINE / max(speed, 0.1), MS13_BULLET_VELOCITY_MIN, MS13_BULLET_VELOCITY_MAX)
 
+/// How easily this round is destabilised/deformed when overpenetrating armor, barriers, or walls.
+/// Light, fast rounds (e.g. 5.56, 2mm) destabilise much more than big, heavy rounds (.50 BMG, .45-70, slugs).
+/obj/projectile/proc/get_destabilisation_factor()
+	return clamp(get_velocity() / max(bullet_mass, 1), 0.15, 1.5)
+
 /*
  * Penetration, for everything a bullet can hit.
  *
@@ -476,6 +486,9 @@ TYPEINFO_DEF(/obj/projectile)
 
 /mob/living
 	bullet_min_absorb = MS13_BULLET_TRANSFER_CONVERGENCE
+	/// How deep the body is to a round, from its build (1 = an average human). Thinner bodies let rounds through
+	/// cleaner, thicker ones catch more of them.
+	var/body_depth = 1
 
 /atom/run_atom_armor(damage_amount, damage_type, damage_flag = NONE, attack_dir, armor_penetration = 0)
 	if(resolving_bullet_hit)
@@ -552,18 +565,33 @@ TYPEINFO_DEF(/obj/projectile)
 	if(stop_fraction >= 1)
 		. *= min(P.get_penetration_power() / max(get_bullet_stopping_power(P), 1), 1) ** MS13_BULLET_FLATTEN_FALLOFF
 
-/// A body takes whatever stops in it.
+/// Share of P a creature's own hide or plating (its armor) stops before the round reaches flesh. 1 or more: it never does.
+/mob/living/proc/get_bullet_hide_stop(obj/projectile/P)
+	return get_bullet_stopping_power(P) / max(P.get_penetration_power(), 1)
+
+/// The hide, then the flesh behind it takes its usual share of what got through.
+/mob/living/get_bullet_transfer_fraction(obj/projectile/P, def_zone)
+	var/hide = get_bullet_hide_stop(P)
+	// bullet_min_absorb is what an average depth of flesh catches; depth compounds it like thickness.
+	return hide >= 1 ? 1 : hide + (1 - hide) * (1 - (1 - bullet_min_absorb) ** body_depth)
+
+/// A body takes whatever stops in its flesh, and of what its hide stopped only a blow, smaller the further short a
+/// stopped round fell. A hide can fumble a round that would have gone through and keep it in: that hurts more only by
+/// the energy it leaves behind.
 /mob/living/get_bullet_damage_share(obj/projectile/P, stop_fraction)
-	return clamp(bullet_damage_ratio, 0, 1)
+	var/hide = get_bullet_hide_stop(P)
+	if(hide >= 1)
+		return clamp(bullet_damage_ratio, 0, 1) * MS13_BULLET_HIDE_BLUNT / hide ** MS13_BULLET_FLATTEN_FALLOFF
+	return clamp(bullet_damage_ratio, 0, 1) * (MS13_BULLET_HIDE_BLUNT * hide + stop_fraction - hide) / max(stop_fraction, 0.01)
 
 /// Damage about to be applied to this atom by a bullet that should land somewhere else instead (an organ).
 /// Returns how much to take out of the hit; finish_bullet_hit() is told whether it landed.
 /atom/proc/divert_bullet_damage(obj/projectile/P)
 	return 0
 
-/// Returns TRUE if the round stopped against something outside it after all (power armor plating).
+/// Called once the hit is applied, with what divert_bullet_damage() took out and whether it landed.
 /atom/proc/finish_bullet_hit(obj/projectile/P, diverted, landed)
-	return FALSE
+	return
 
 /// Whoever is inside this atom, for a round that gets through it to hit next (a mech's pilot).
 /atom/proc/get_bullet_occupant()
@@ -583,6 +611,8 @@ TYPEINFO_DEF(/obj/projectile)
 /obj/projectile/proc/penetrating_hit(atom/target, def_zone, piercing_hit)
 	if(!can_overpenetrate(target))
 		return target.bullet_act(src, def_zone, piercing_hit)
+	if(ishuman(target))
+		def_zone = settle_torso_zone(def_zone)
 	var/original_damage = damage
 	var/stop_fraction = target.get_bullet_transfer_fraction(src, def_zone)
 	if(original_damage * (1 - stop_fraction) < MS13_BULLET_OVERPEN_MIN_REMAINING)
@@ -599,17 +629,32 @@ TYPEINFO_DEF(/obj/projectile)
 		return
 
 	var/landed = (. == BULLET_ACT_HIT) && last_hit_blocked < 100
-	if(target.finish_bullet_hit(src, diverted, landed))
-		landed = FALSE
-	if(!landed || stop_fraction >= 1 || QDELETED(target))
+	target.finish_bullet_hit(src, diverted, landed)
+	if(!landed || stop_fraction >= 1)
 		damage = original_damage
 		return
-	damage = original_damage * (1 - stop_fraction)
+	damage = original_damage
+	// Punching through a barrier or wall destabilises light, fast rounds far more than big, heavy ones.
+	if(!isliving(target) && stop_fraction > 0)
+		var/barrier_deform = min(MS13_BULLET_DEFORM * stop_fraction * get_destabilisation_factor(), getBIntegrity() - 5)
+		if(barrier_deform > 0)
+			adjustIntegrity(-barrier_deform)
+	// It comes out with what it didn't leave behind, and slower for it.
+	spend_energy(original_damage * stop_fraction)
 	// Through a shell with someone inside, it hits them, and only flies on if it gets through them too.
-	var/atom/occupant = target.get_bullet_occupant()
+	var/atom/occupant = QDELETED(target) ? null : target.get_bullet_occupant()
 	if(occupant)
 		return penetrating_hit(occupant, def_zone)
 	return BULLET_ACT_FORCE_PIERCE
+
+/**
+ * The torso is one bodypart, but its lower half is a place of its own (BODY_ZONE_PRECISE_GROIN): its own organs and
+ * armor coverage. The aim/miss roll only ever lands "chest", so which half a torso hit lands on is settled here.
+ */
+/obj/projectile/proc/settle_torso_zone(def_zone)
+	if(def_zone != BODY_ZONE_CHEST)
+		return def_zone
+	return prob(aimed_def_zone == BODY_ZONE_PRECISE_GROIN ? MS13_BALLISTIC_LOWER_TORSO_AIMED : MS13_BALLISTIC_LOWER_TORSO_STRAY) ? BODY_ZONE_PRECISE_GROIN : BODY_ZONE_CHEST
 
 /// target stops `amount` of this round's damage and takes its bullet_damage_ratio share of that.
 /obj/projectile/proc/bullet_barrier_damage(atom/target, amount)
@@ -630,7 +675,9 @@ TYPEINFO_DEF(/obj/projectile)
 	var/wx
 	var/wy
 	var/wallHitAngle
-	target.atomHitbox.getPointOfCollision(BM_LINE(trajectory.starting_x, trajectory.starting_y, trajectory.x + trajectory.mpx * 10, trajectory.y + trajectory.mpy * 10), &wx, &wy, &wallHitAngle)
+	var/datum/hitbox/box = istype(target.atomHitbox, /datum/hitbox) ? target.atomHitbox : GLOB.standard_wall_hitbox
+	if(box.getPointOfCollision(BM_LINE(trajectory.starting_x, trajectory.starting_y, trajectory.x + trajectory.mpx * 10, trajectory.y + trajectory.mpy * 10), &wx, &wy, &wallHitAngle, target))
+		return FALSE
 	var/orig = Angle
 	var/ricochetAngle = wallHitAngle
 	if(abs(wallHitAngle) > 90)
@@ -658,7 +705,7 @@ TYPEINFO_DEF(/obj/projectile)
 		return TRUE
 
 	var/list/fragment_angles = GLOB.bulletStandardFragmentAngles["[bulletTipType]"]
-	if(canFragment && margin < 0 && getBIntegrity() >= getBIntegrityMax() * 0.3 && abs(ricochetAngle) > fragment_angles[1] && abs(ricochetAngle) < fragment_angles[2])
+	if(canFragment && margin < 0 && getBIntegrity() >= getBIntegrityMax() * 0.3 && abs(ricochetAngle) > fragment_angles[1] && abs(ricochetAngle) <= fragment_angles[2])
 		impacted[target] = TRUE
 		bullet_barrier_damage(target, damage * (1 - MS13_BULLET_FRAGMENT_SHARE))
 		fragmentTowards(target, clamp(bullet_mass, 1, 8), abs(ricochetAngle) > 60 ? (ricochetAngle + orig + abs(ricochetAngle) + 90) : ricochetAngle + orig - sign(reflected_angle) * 3, BULLET_FRAGMENT_MAXANGLEVARIATION, abs(ricochetAngle) > 60)
@@ -689,19 +736,21 @@ TYPEINFO_DEF(/obj/projectile)
 		return
 	var/fragment_damage = damage / fragmentCount
 	for(var/i = 1 to fragmentCount)
-		var/obj/projectile/projectile = new /obj/projectile/bullet(get_turf(lastHit))
+		var/obj/projectile/projectile = new /obj/projectile/bullet/shrapnel(get_turf(lastHit))
 		projectile.setBIntegrity(getBIntegrity())
 		projectile.speed = speed
-		projectile.firer = src
+		projectile.bullet_mass = bullet_mass / fragmentCount
+		projectile.firer = firer
 		projectile.fired_from = lastHit
-		projectile.impacted = list(lastHit)
+		projectile.impacted = list()
+		projectile.impacted[lastHit] = TRUE
 		// AI EDIT: a fragment used to spawn as a plain /obj/projectile/bullet, which defaults canFragment to
 		// TRUE - hitting another wall at the right angle let it fragment AGAIN, and each of its 8 children
 		// could too, exponentially. "no fragmentation of the fragmentation" per this file's own
 		// bulletStandardFragmentAngles comment - now actually enforced.
 		projectile.canFragment = FALSE
 		projectile.simple_bullet = TRUE
-		projectile.preparePixelProjectile(get_turf_in_angle(fragmentAngle, lastHit, 2), src)
+		projectile.preparePixelProjectile(get_turf_in_angle(fragmentAngle, lastHit, 2), lastHit)
 		projectile.adjustSpeed(-BULLET_FRAGMENT_SPEEDMALUS)
 		projectile.adjustIntegrity(-BULLET_INTEGRITYLOSS_FRAGMENT)
 		if(QDELETED(projectile))
@@ -755,4 +804,134 @@ TYPEINFO_DEF(/obj/projectile/bullet/shrapnel)
 	// it negative, breaking the movement math outright (the projectile never actually travels).
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_INSANE
 	bulletTipType = BULLET_SHARP
+
+#ifdef UNIT_TESTS
+/obj/structure/ms13_bullet_test_crate
+	name = "fragile test crate"
+	density = TRUE
+	anchored = TRUE
+	uses_integrity = TRUE
+	max_integrity = 5
+	armor = list(BLUNT = 0, PUNCTURE = 5, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+
+/datum/unit_test/ms13_bullet_math_bugs
+	name = "BULLETS: Hitbox, Fragmentation & Overpenetration"
+
+/datum/unit_test/ms13_bullet_math_bugs/Run()
+	var/turf/start = locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	var/turf/wall_turf = locate(start.x + 1, start.y, start.z)
+	var/turf/off_turf = locate(start.x, start.y + 2, start.z)
+	var/obj/structure/ms13_bullet_test_crate/barrier = allocate(/obj/structure/ms13_bullet_test_crate, wall_turf)
+	barrier.max_integrity = 500
+	barrier.update_integrity(500)
+	barrier.armor = getArmor(PUNCTURE = 200)
+	var/mob/living/carbon/human/consistent/shooter = allocate(/mob/living/carbon/human/consistent, start)
+
+	if(istype(barrier.atomHitbox, /datum/hitbox))
+		Fail("Standard barrier allocated a per-atom hitbox datum instead of using the shared hitbox.")
+
+	// 1. Perpendicular 90-degree hit must report ~90 degrees, not 0, and must NOT ricochet straight through.
+	var/obj/projectile/bullet/pistol = allocate(/obj/projectile/bullet, start)
+	pistol.damage = 25
+	pistol.speed = 1
+	pistol.bulletTipType = BULLET_SHARP
+	pistol.firer = shooter
+	pistol.Angle = 90
+	pistol.trajectory = new(
+		start.x,
+		start.y,
+		start.z,
+		0,
+		0,
+		90,
+		32,
+	)
+	var/wx
+	var/wy
+	var/hit_angle
+	var/missed = GLOB.standard_wall_hitbox.getPointOfCollision(
+		BM_LINE(pistol.trajectory.starting_x, pistol.trajectory.starting_y, pistol.trajectory.x + pistol.trajectory.mpx * 10, pistol.trajectory.y + pistol.trajectory.mpy * 10),
+		&wx,
+		&wy,
+		&hit_angle,
+		barrier,
+	)
+	if(missed || isnull(wx) || isnull(wy))
+		Fail("Perpendicular shot missed hitbox.")
+	else if(abs(hit_angle) < 85)
+		Fail("Perpendicular shot computed grazing angle [hit_angle] instead of ~90.")
+
+	pistol.canFragment = FALSE
+	var/ricocheted = pistol.hitbox_impact(barrier)
+	if(ricocheted || pistol.ricochets > 0)
+		Fail("Perpendicular 90-degree shot falsely ricocheted (ricocheted=[ricocheted], ricochets=[pistol.ricochets]).")
+
+	// 2. Missed hitbox test must return FALSE and never null out trajectory.starting_x.
+	var/obj/projectile/bullet/miss_bullet = allocate(/obj/projectile/bullet, off_turf)
+	miss_bullet.damage = 25
+	miss_bullet.speed = 1
+	miss_bullet.firer = shooter
+	miss_bullet.trajectory = new(
+		off_turf.x,
+		off_turf.y,
+		off_turf.z,
+		0,
+		0,
+		90,
+		32,
+	)
+	if(miss_bullet.hitbox_impact(barrier) || isnull(miss_bullet.trajectory.starting_x))
+		Fail("Missed hitbox intersection falsely triggered a ricochet or nulled trajectory origin.")
+
+	// 3. fragmentTowards() must preserve shooter firer, set associative impacted[lastHit], and spawn shrapnel.
+	var/obj/projectile/bullet/frag_parent = allocate(/obj/projectile/bullet, start)
+	frag_parent.damage = 40
+	frag_parent.speed = 1
+	frag_parent.firer = shooter
+	frag_parent.fragmentTowards(barrier, 2, 90, 5, FALSE)
+	var/found_frags = 0
+	for(var/obj/projectile/bullet/frag in range(6, wall_turf))
+		if(frag == frag_parent || frag == pistol || frag == miss_bullet)
+			continue
+		found_frags++
+		if(frag.firer != shooter)
+			Fail("Fragment inherited wrong firer ([frag.firer] instead of [shooter]).")
+		if(!frag.impacted[barrier])
+			Fail("Fragment impacted list did not hash barrier (impacted[barrier] is falsy).")
+		if(!istype(frag, /obj/projectile/bullet/shrapnel))
+			Fail("Fragment spawned as [frag.type] instead of /obj/projectile/bullet/shrapnel.")
+		qdel(frag)
+	if(!found_frags)
+		Fail("fragmentTowards() spawned no fragments.")
+
+	// 4. Shattering a fragile dense barrier with a heavy round must overpenetrate, not stop dead.
+	var/obj/structure/ms13_bullet_test_crate/fragile = allocate(/obj/structure/ms13_bullet_test_crate, wall_turf)
+	var/obj/projectile/bullet/bmg50/heavy = allocate(/obj/projectile/bullet/bmg50, start)
+	heavy.firer = shooter
+	var/pen_result = heavy.penetrating_hit(fragile, BODY_ZONE_CHEST, FALSE)
+	if(!QDELETED(fragile))
+		Fail("Fragile barrier survived a .50 BMG hit.")
+	if(pen_result != BULLET_ACT_FORCE_PIERCE)
+		Fail("Heavy round stopped dead after shattering a fragile barrier (result=[pen_result]).")
+/// Whatever a round gets through, it comes out slower: speed goes with the square root of the energy it kept.
+/datum/unit_test/ms13_bullet_speed_carry
+	name = "BULLETS: Rounds Come Out Slower"
+
+/datum/unit_test/ms13_bullet_speed_carry/Run()
+	var/obj/structure/window/ms13_vehicle_wall/solid/plate = allocate(/obj/structure/window/ms13_vehicle_wall/solid)
+	plate.setArmor(getArmor(puncture = 10))
+	var/mob/living/carbon/human/consistent/body = allocate(/mob/living/carbon/human/consistent)
+	set_bullet_paths(body, BODY_ZONE_CHEST, list(/obj/item/organ/muscle = 100)) // No bone to turn it aside.
+	for(var/atom/target in list(plate, body))
+		var/obj/projectile/bullet/ms13/a308/P = allocate(/obj/projectile/bullet/ms13/a308)
+		var/energy = P.damage
+		var/velocity = P.get_velocity()
+		if(P.penetrating_hit(target, BODY_ZONE_CHEST) != BULLET_ACT_FORCE_PIERCE)
+			Fail("A .308 didn't get through [target].")
+			continue
+		var/expected = velocity * sqrt(P.damage / energy)
+		if(abs(P.get_velocity() - expected) > 0.01)
+			Fail("A .308 came out of [target] at [P.get_velocity()], not [expected] for the [P.damage] of [energy] it kept.")
+
+#endif
 

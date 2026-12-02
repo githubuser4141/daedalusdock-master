@@ -565,7 +565,9 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/vehicle_autocannon)
 /obj/projectile/bullet/ms13/vehicle_autocannon
 	parent_type = /obj/projectile/bullet/ms13/a50MG/ap
 	name = "30mm autocannon shell"
-	damage = 180
+	damage = 240
+	bullet_mass = 25
+	bullet_width = WIDTH_AUTOCANNON
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_INSANE
 	bulletTipType = BULLET_SHARP
 
@@ -606,6 +608,9 @@ TYPEINFO_DEF(/obj/projectile/bullet/cannonball/ms13_vehicle/medium)
 /obj/projectile/bullet/cannonball/ms13_vehicle/medium
 	name = "76mm AP shell"
 	damage = 400
+	// Mass and width on the same squashed scale as small arms (.50 BMG = 11.5, 1.5).
+	bullet_mass = 67
+	bullet_width = 2.9
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_INSANE
 	bulletTipType = BULLET_SHARP
 
@@ -639,13 +644,16 @@ TYPEINFO_DEF(/obj/projectile/bullet/cannonball/ms13_vehicle/medium)
 	damage = 360
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RAILGUN
 	bulletTipType = BULLET_ULTRASHARP
-	bullet_mass = 2
+	bullet_mass = 40
+	bullet_width = 2
 
 TYPEINFO_DEF(/obj/projectile/bullet/cannonball/ms13_vehicle/heavy)
 	default_armor = GIANT_CAL_RIFLE
 /obj/projectile/bullet/cannonball/ms13_vehicle/heavy
 	name = "122mm AP shell"
 	damage = 800
+	bullet_mass = 108
+	bullet_width = 3.2
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_INSANE
 	bulletTipType = BULLET_SHARP
 
@@ -676,12 +684,14 @@ TYPEINFO_DEF(/obj/projectile/bullet/cannonball/ms13_vehicle/heavy)
 	damage = 720
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RAILGUN
 	bulletTipType = BULLET_ULTRASHARP
-	bullet_mass = 2
+	bullet_mass = 61
+	bullet_width = 2.2
 
 /// Canister shot: a can of heavy balls that bursts at the muzzle, like buckshot the size of a fist.
 /obj/projectile/bullet/pellet/ms13/buckshot/canister
 	name = "canister ball"
 	damage = 45
+	bullet_mass = 3
 
 /obj/item/ammo_casing/ms13/vehicle_autocannon
 	name = "30mm autocannon shell casing"

@@ -636,8 +636,9 @@ TYPEINFO_DEF(/obj/structure/ms13/barrel/quadruple)
 		deconstruct(disassembled = TRUE)
 		return TRUE
 
+// Pistol rounds get through, a .22 only just.
 TYPEINFO_DEF(/obj/structure/ms13/pallet/stack)
-	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 30, LASER = 10, ENERGY = 20, BOMB = 0, BIO = 100, FIRE = 40, ACID = 100)
+	default_armor = list(BLUNT = 30, PUNCTURE = 6, SLASH = 30, LASER = 10, ENERGY = 20, BOMB = 0, BIO = 100, FIRE = 40, ACID = 100)
 
 /obj/structure/ms13/pallet/stack
 	name = "pallet stack"
@@ -647,7 +648,7 @@ TYPEINFO_DEF(/obj/structure/ms13/pallet/stack)
 	density = TRUE
 	projectile_passchance = 25
 
-#warn remember that passchance is MISS chance
+// projectile_passchance is the % chance a shot passes through/misses the cover (see cover.dm).
 
 /obj/structure/ms13/pallet/stack/deconstruct(disassembled = TRUE)
 	if(!(flags_1 & NODECONSTRUCT_1))
@@ -661,8 +662,9 @@ TYPEINFO_DEF(/obj/structure/ms13/pallet/stack)
 
 // brix.... //
 
+// Stops pistol rounds; a .44 and up get through.
 TYPEINFO_DEF(/obj/structure/ms13/brickstack)
-	default_armor = list(BLUNT = 50, PUNCTURE = 50, SLASH = 50, LASER = 60, ENERGY = 20, BOMB = 0, BIO = 100, FIRE = 40, ACID = 100)
+	default_armor = list(BLUNT = 50, PUNCTURE = 30, SLASH = 50, LASER = 60, ENERGY = 20, BOMB = 0, BIO = 100, FIRE = 40, ACID = 100)
 
 /obj/structure/ms13/brickstack
 	name = "brick stack"

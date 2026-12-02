@@ -1,7 +1,8 @@
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+	default_armor = MS13_ARMOR_NONE
 
 /obj/item/clothing/suit/armor/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth/heavy
 	name = "generic ms13 armor"
 	desc = "You shouldn't be seeing this."
 	icon = 'mojave/icons/objects/clothing/clothing_world/suits_world.dmi'
@@ -22,9 +23,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13)
 	AddElement(/datum/element/world_icon, null, icon, 'mojave/icons/objects/clothing/clothing_inventory/suits_inventory.dmi')
 
 TYPEINFO_DEF(/obj/item/clothing/suit/hooded/ms13)
-	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+	default_armor = MS13_ARMOR_NONE
 
 /obj/item/clothing/suit/hooded/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth/heavy
 	name = "generic ms13 hooded clothing"
 	desc = "BASE CLASE BASE CLASS. AAAAAAAAAAAAAAA"
 	icon = 'mojave/icons/objects/clothing/clothing_world/suits_world.dmi'
@@ -44,7 +46,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/hooded/ms13)
 // Armor Kits //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/kit)
-	default_armor = list(BLUNT = 20, PUNCTURE = 10, SLASH = 20, LASER = 15, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
+	default_armor = MS13_ARMOR_LIGHT
 
 /obj/item/clothing/suit/armor/ms13/kit
 	name = "armor kit"
@@ -113,9 +115,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/tire)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/leather = 2, /obj/item/stack/sheet/ms13/cloth = 3, /obj/item/stack/sheet/ms13/rubber = 5)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/leatherarmor)
-	default_armor = list(BLUNT = 40, PUNCTURE = 15, SLASH = 40, LASER = 40, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 50, ACID = 50)
+	default_armor = MS13_ARMOR_LEATHER
 
 /obj/item/clothing/suit/armor/ms13/leatherarmor
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "leather armor"
 	desc = "A suit of armor made of hardened leather, a wasteland staple."
 	icon_state = "leatherarmor"
@@ -136,9 +139,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/leatherarmor)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/scrap = 1, /obj/item/stack/sheet/ms13/leather = 5, /obj/item/stack/sheet/ms13/cloth = 2)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/leatherarmor/reinforced)
-	default_armor = list(BLUNT = 60, PUNCTURE = 30, SLASH = 50, LASER = 50, ENERGY = 0, BOMB = 20, BIO = 0, FIRE = 75, ACID = 50)
+	default_armor = MS13_ARMOR_LEATHER_REINF
 
 /obj/item/clothing/suit/armor/ms13/leatherarmor/reinforced
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "reinforced leather armor"
 	desc = "A suit of leather armor with light ballistic padding, more leather, and some ceramic reinforcements. A solid defense."
 	icon_state = "reinforcedleather"
@@ -159,9 +163,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/leatherarmor/reinforced)
 // Metal Armor //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/metal)
-	default_armor = list(BLUNT = 60, PUNCTURE = 20, SLASH = 80, LASER = 50, ENERGY = 0, BOMB = 25, BIO = 0, FIRE = 50, ACID = 50)
+	default_armor = MS13_ARMOR_METAL
 
 /obj/item/clothing/suit/armor/ms13/metal
+	ballistic_armor = /datum/ballistic_armor/metal
 	name = "metal armor"
 	desc = "Standard metal armor, great protection from blades but quite bulky, vulnerable to bullets."
 	icon_state = "metalarmor"
@@ -183,9 +188,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/metal)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/scrap = 10, /obj/item/stack/sheet/ms13/leather = 2, /obj/item/stack/sheet/ms13/cloth = 2)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/metal/reinforced)
-	default_armor = list(BLUNT = 70, PUNCTURE = 40, SLASH = 80, LASER = 55, ENERGY = 0, BOMB = 25, BIO = 0, FIRE = 50, ACID = 50)
+	default_armor = MS13_ARMOR_METAL_REINF
 
 /obj/item/clothing/suit/armor/ms13/metal/reinforced
+	ballistic_armor = /datum/ballistic_armor/metal/mk2
 	name = "reinforced metal armor"
 	desc = "Sturdy metal armor with additional reinforcements, excellent protection from blades, blunt, lasers and decent protection against bullets. Very bulky and difficult to move in."
 	icon_state = "reinforcedmetal"
@@ -205,9 +211,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/metal/reinforced)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/scrap = 7, /obj/item/stack/sheet/ms13/leather = 4, /obj/item/stack/sheet/ms13/cloth = 4, /obj/item/stack/sheet/ms13/scrap_steel = 3)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/metal/heavy)
-	default_armor = list(BLUNT = 75, PUNCTURE = 50, SLASH = 90, LASER = 60, ENERGY = 0, BOMB = 40, BIO = 0, FIRE = 75, ACID = 75)
+	default_armor = MS13_ARMOR_METAL_HEAVY
 
 /obj/item/clothing/suit/armor/ms13/metal/heavy
+	ballistic_armor = /datum/ballistic_armor/metal/mk3
 	name = "heavy metal armor"
 	desc = "A full suit of heavy duty plated metal armor. Looks quite intimidating and offers the protection to match, assuming you're strong enough to wear it."
 	icon_state = "heavymetal"
@@ -255,6 +262,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/vest)
 	default_armor = list(BLUNT = 40, PUNCTURE = 30, SLASH = 50, LASER = 40, ENERGY = 0, BOMB = 15, BIO = 0, FIRE = 50, ACID = 50)
 
 /obj/item/clothing/suit/armor/ms13/vest
+	ballistic_armor = /datum/ballistic_armor/kevlar
 	name = "police kevlar vest"
 	desc = "A bulletproof kevlar vest used primarily by pre-war police forces during emergencies."
 	icon_state = "police_kevlar"
@@ -280,6 +288,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/vest/civilian)
 	default_armor = list(BLUNT = 25, PUNCTURE = 25, SLASH = 35, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 50)
 
 /obj/item/clothing/suit/armor/ms13/vest/civilian
+	ballistic_armor = /datum/ballistic_armor/kevlar_slim
 	name = "slim kevlar vest"
 	desc = "A bulletproof kevlar vest intended for civilian use, not quite as good as it's police or military counterparts."
 	icon_state = "civ_kevlar"
@@ -296,9 +305,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/vest/civilian)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/cloth = 1, /obj/item/stack/sheet/ms13/rubber = 2, /obj/item/stack/sheet/ms13/mil_fiber = 3)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/vest/military)
-	default_armor = list(BLUNT = 50, PUNCTURE = 35, SLASH = 50, LASER = 50, ENERGY = 0, BOMB = 15, BIO = 0, FIRE = 50, ACID = 50)
+	default_armor = MS13_ARMOR_VEST_MIL
 
 /obj/item/clothing/suit/armor/ms13/vest/military
+	ballistic_armor = /datum/ballistic_armor/kevlar/military
 	name = "military kevlar vest"
 	desc = "A military grade bulletproof kevlar vest, giving unmatched protection from fragmentation and low velocity bullets."
 	icon_state = "military_kevlar"
@@ -410,6 +420,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/raider/plated)
 	default_armor = list(BLUNT = 35, PUNCTURE = 15, SLASH = 40, LASER = 35, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/ms13/raider/plated
+	ballistic_armor = /datum/ballistic_armor/metal
 	name = "raider plated jacket"
 	desc = "A light jacket that has been crudely reinforced with various metal plates and strips. An armored jacket like this is almost exclusively used by raiders."
 	icon_state = "knightlyraider"
@@ -430,6 +441,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/raider/kevlar)
 	default_armor = list(BLUNT = 35, PUNCTURE = 25, SLASH = 40, LASER = 35, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/ms13/raider/kevlar
+	ballistic_armor = /datum/ballistic_armor/kevlar_slim
 	name = "raider kevlar jacket"
 	desc = "A fur lined jacket with an added light kevlar vest and some metal reinforcements. Predominantly seen protecting raiders from bullets seeking justice."
 	icon_state = "dapperraider"
@@ -449,47 +461,33 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/raider/kevlar)
 // Combat Armor //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/combat)
-	default_armor = list(BLUNT = 50, PUNCTURE = 45, SLASH = 50, LASER = 50, ENERGY = 0, BOMB = 25, BIO = 0, FIRE = 60, ACID = 60)
+	default_armor = MS13_ARMOR_COMBAT
 
 /obj/item/clothing/suit/armor/ms13/combat
+	ballistic_armor = /datum/ballistic_armor/combat_mk1
 	name = "combat armor"
 	desc = "Pre-war military grade combat armor. Offers great all around protection, however, the composite armor is vulnerable to breaking."
 	icon_state = "combatarmor"
 	inhand_icon_state = "combatarmor"
 	body_parts_covered = CHEST|ARMS|GROIN|LEGS
 	slowdown = 0.15
-	subarmor = list(SUBARMOR_FLAGS = NONE, \
-                EDGE_PROTECTION = CLASS2_EDGE, \
-                CRUSHING = CLASS2_CRUSH, \
-                CUTTING = CLASS3_CUT, \
-                PIERCING = CLASS3_PIERCE, \
-                IMPALING = CLASS3_STAB, \
-                LASER = CLASS2_LASER, \
-                ENERGY = CLASS2_PLASMA, \
-                FIRE = CLASS3_FIRE)
+	subarmor = MS13_SUBARMOR_COMBAT
 	max_integrity = 350
 	equip_delay_self = 4 SECONDS
 	equip_delay_other = 6 SECONDS
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/kevlar = 3, /obj/item/stack/sheet/ms13/mil_fiber = 5, /obj/item/stack/sheet/ms13/ceramic = 5)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/combat/advanced)
-	default_armor = list(BLUNT = 60, PUNCTURE = 60, SLASH = 75, LASER = 60, ENERGY = 0, BOMB = 50, BIO = 0, FIRE = 75, ACID = 75)
+	default_armor = MS13_ARMOR_COMBAT_ADV
 
 /obj/item/clothing/suit/armor/ms13/combat/advanced
+	ballistic_armor = /datum/ballistic_armor/combat_mk2
 	name = "advanced combat armor"
 	desc = "An advanced and more protective model of combat armor. Excellent overall protection, however, the composite armor is vulnerable to breaking."
 	icon_state = "adv_combatarmor"
 	inhand_icon_state = "combat_armor_mk2"
 	slowdown = 0.2
-	subarmor = list(SUBARMOR_FLAGS = NONE, \
-                EDGE_PROTECTION = CLASS2_EDGE, \
-                CRUSHING = CLASS3_CRUSH, \
-                CUTTING = CLASS4_CUT, \
-                PIERCING = CLASS3_PIERCE, \
-                IMPALING = CLASS3_STAB, \
-                LASER = CLASS3_LASER, \
-                ENERGY = CLASS3_PLASMA, \
-                FIRE = CLASS3_FIRE)
+	subarmor = MS13_SUBARMOR_COMBAT_ADV
 	max_integrity = 400
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/ball_plastic = 5, /obj/item/stack/sheet/ms13/mil_fiber = 7, /obj/item/stack/sheet/ms13/ceramic = 8)
 
@@ -499,6 +497,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/assassin)
 	default_armor = list(BLUNT = 15, PUNCTURE = 25, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 0)
 
 /obj/item/clothing/suit/armor/ms13/assassin
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "assassin armor"
 	desc = "A prototype pre-war lightweight suit of armor that is so light and optimized that it can serve to speed the wearer up and mask the sound of footsteps."
 	icon_state = "assassin"
@@ -521,9 +520,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/assassin)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/kevlar = 1, /obj/item/stack/sheet/ms13/mil_fiber = 3)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/tesla)
-	default_armor = list(BLUNT = 40, PUNCTURE = 10, SLASH = 30, LASER = 80, ENERGY = 80, BOMB = 0, BIO = 0, FIRE = 60, ACID = 60)
+	default_armor = MS13_ARMOR_TESLA
 
 /obj/item/clothing/suit/armor/ms13/tesla
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "tesla armor"
 	desc = "Pre-war experimental armor designed to expressly limit damage from laser and energy weapons."
 	icon_state = "tesla_armor"
@@ -546,9 +546,10 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/tesla)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/rubber = 3, /obj/item/stack/sheet/ms13/mil_fiber = 3, /obj/item/stack/sheet/ms13/ceramic = 4)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/eliteriot)
-	default_armor = list(BLUNT = 70, PUNCTURE = 30, SLASH = 70, LASER = 50, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 80, ACID = 80)
+	default_armor = MS13_ARMOR_RIOT
 
 /obj/item/clothing/suit/armor/ms13/eliteriot
+	ballistic_armor = /datum/ballistic_armor/riot
 	name = "elite riot gear"
 	desc = "A highly advanced suit of armor originally in use by elite riot control units before the war."
 	icon_state = "riotgear"
@@ -573,6 +574,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/ljacket/bountyhunter)
 	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 50, LASER = 50, ENERGY = 0, BOMB = 25, BIO = 0, FIRE = 60, ACID = 60)
 
 /obj/item/clothing/suit/ms13/ljacket/bountyhunter
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "bounty hunter's jacket"
 	desc = "A unique fur lined leather coat featuring thick ballistic weave fibers through it. Built to hold up to the worse while retaining protection against the elements."
 	icon_state = "bountyhunter"
@@ -601,7 +603,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/combat/enforcer)
 // Enviro Armor //
 
 TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/firesuit)
-	default_armor = list(BLUNT = 25, PUNCTURE = 5, SLASH = 30, LASER = 50, ENERGY = 25, BOMB = 25, BIO = 0, FIRE = 100, ACID = 80)
+	default_armor = MS13_ARMOR_FIRESUIT
 
 /obj/item/clothing/suit/armor/ms13/firesuit
 	name = "fire suit"
@@ -690,7 +692,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/hooded/ms13/hazmat)
 	ms13_breakdown_result = list(/obj/item/stack/sheet/ms13/rubber = 5, /obj/item/stack/sheet/ms13/mil_fiber = 2)
 
 TYPEINFO_DEF(/obj/item/clothing/suit/space/ms13)
-	default_armor = list(BLUNT = 25, PUNCTURE = 10, SLASH = 25, LASER = 25, ENERGY = 25, BOMB = 5, BIO = 90, FIRE = 70, ACID = 60)
+	default_armor = MS13_ARMOR_HAZMAT
 
 /obj/item/clothing/suit/space/ms13
 	name = "\improper Space suit"
@@ -706,6 +708,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/ncr)
 	default_armor = list(BLUNT = 25, PUNCTURE = 15, SLASH = 25, LASER = 25, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/armor/ms13/ncr
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "\improper NCR infantry vest"
 	desc = "A standard issue NCR infantry vest specialized for arctic environments."
 	icon_state = "ncr_vest"
@@ -731,6 +734,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/ncr/reinforced)
 	default_armor = list(BLUNT = 40, PUNCTURE = 25, SLASH = 40, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/armor/ms13/ncr/reinforced
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "\improper NCR reinforced infantry vest"
 	desc = "An NCR infantry vest with extra protective reinforcements."
 	icon_state = "ncr_reinforced_vest"
@@ -751,6 +755,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/ncr/mantle)
 	default_armor = list(BLUNT = 40, PUNCTURE = 30, SLASH = 40, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/armor/ms13/ncr/mantle
+	ballistic_armor = /datum/ballistic_armor/kevlar
 	name = "\improper NCR mantle vest"
 	desc = "An NCR vest with a mantle on the shoulder, normally indicating some form of authority or command position."
 	icon_state = "ncr_standard_mantle"
@@ -770,6 +775,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/ncr/mantle/reinforced)
 	default_armor = list(BLUNT = 50, PUNCTURE = 45, SLASH = 50, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/armor/ms13/ncr/mantle/reinforced
+	ballistic_armor = /datum/ballistic_armor/kevlar/military
 	name = "\improper NCR reinforced mantle vest"
 	desc = "An NCR mantle vest with additional protective reinforcements."
 	icon_state = "ncr_reinforced_mantle"
@@ -825,6 +831,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/prime)
 	default_armor = list(BLUNT = 35, PUNCTURE = 15, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 35, ACID = 35)
 
 /obj/item/clothing/suit/armor/ms13/legion/prime
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "\improper Legion prime armor"
 	desc = "Legion leather armor with the small addition of some metal reinforcements for added protection. Intended for Prime Legionaries."
 	icon_state = "leg_prime"
@@ -844,6 +851,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/veteran)
 	default_armor = list(BLUNT = 45, PUNCTURE = 25, SLASH = 50, LASER = 40, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 50, ACID = 50)
 
 /obj/item/clothing/suit/armor/ms13/legion/veteran
+	ballistic_armor = /datum/ballistic_armor/metal
 	name = "\improper Legion veteran armor"
 	desc = "A full suit of Legion armor with plenty of hardened leather, padding, and metal reinforcements. Worn by feared Legion Veterans."
 	icon_state = "leg_vet"
@@ -865,6 +873,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/scout)
 	default_armor = list(BLUNT = 35, PUNCTURE = 15, SLASH = 35, LASER = 25, ENERGY = 5, BOMB = 20, BIO = 5, FIRE = 25, ACID = 25)
 
 /obj/item/clothing/suit/armor/ms13/legion/scout
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "\improper Legion scout armor"
 	desc = "Legion recruit armor without a chestplate, slightly reduced protection as a result."
 	icon_state = "leg_scout"
@@ -873,6 +882,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/explorer)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 35, LASER = 40, ENERGY = 5, BOMB = 0, BIO = 0, FIRE = 25, ACID = 25)
 
 /obj/item/clothing/suit/armor/ms13/legion/explorer
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "\improper Legion explorer armor"
 	desc = "A light and agile suit of Legion armor worn by Explorers."
 	icon_state = "leg_exp"
@@ -894,6 +904,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/speculatore)
 	default_armor = list(BLUNT = 40, PUNCTURE = 20, SLASH = 45, LASER = 10, ENERGY = 10, BOMB = 25, BIO = 20, FIRE = 25, ACID = 20)
 
 /obj/item/clothing/suit/armor/ms13/legion/speculatore
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "\improper Legion speculatore armor"
 	desc = "Legion veteran armor with less reinforcements, reducing some of it's protection."
 	icon_state = "leg_spec"
@@ -902,6 +913,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/vexillarius)
 	default_armor = list(BLUNT = 40, PUNCTURE = 20, SLASH = 40, LASER = 10, ENERGY = 10, BOMB = 25, BIO = 0, FIRE = 20, ACID = 20)
 
 /obj/item/clothing/suit/armor/ms13/legion/vexillarius
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "\improper Legion vexillarius armor"
 	desc = "Legion vexillarius armor. Lighter than his typical Veteran counterparts."
 	icon_state = "leg_prime" //placeholder for now
@@ -922,6 +934,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/praetorian)
 	default_armor = list(BLUNT = 65, PUNCTURE = 40, SLASH = 70, LASER = 50, ENERGY = 25, BOMB = 30, BIO = 20, FIRE = 50, ACID = 50)
 
 /obj/item/clothing/suit/armor/ms13/legion/praetorian
+	ballistic_armor = /datum/ballistic_armor/metal/mk2
 	name = "\improper Legion praetorian armor"
 	desc = "Legion praetorian armor, made out of high-quality steel that's worn only by the most skilled guardians of the Legion. Looks heavy."
 	icon_state = "leg_prae"
@@ -931,6 +944,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/legion/centurion)
 	default_armor = list(BLUNT = 70, PUNCTURE = 45, SLASH = 80, LASER = 60, ENERGY = 25, BOMB = 30, BIO = 0, FIRE = 75, ACID = 75)
 
 /obj/item/clothing/suit/armor/ms13/legion/centurion
+	ballistic_armor = /datum/ballistic_armor/metal/mk2
 	name = "\improper Legion centurion armor"
 	desc = "A hulking suit of armor cobbled together mostly from various other pieces of armor. It serves as both great protection and a status symbol for a Legion Centurion."
 	icon_state = "leg_cent"
@@ -983,6 +997,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/armor/ms13/head_paladin)
 	default_armor = list(BLUNT = 20, PUNCTURE = 20, SLASH = 20, LASER = 30, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 15, ACID = 15)
 
 /obj/item/clothing/suit/armor/ms13/head_paladin
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "\improper Brotherhood head paladin's battlecoat"
 	desc = "A masterwork of Brotherhood tailoring, featuring good reinforcements and armoring while not compromising on style or weight."
 	icon_state = "battlecoat"
@@ -1125,6 +1140,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/hooded/ms13/reinf/mon_city)
 	default_armor = list(BLUNT = 35, PUNCTURE = 15, SLASH = 40, LASER = 25, ENERGY = 25, BOMB = 25, BIO = 0, FIRE = 60, ACID = 60)
 
 /obj/item/clothing/suit/ms13/veteran_coat/reinf/mon_city
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "reinforced winter apparel"
 	desc = "A set of winter clothes with the addition of some protective leather reinforcements and some kevlar padding."
 	icon_state = "mon_padded"
@@ -1144,6 +1160,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/veteran_coat/reinf/mon_city/captain)
 	default_armor = list(BLUNT = 50, PUNCTURE = 35, SLASH = 50, LASER = 40, ENERGY = 25, BOMB = 25, BIO = 0, FIRE = 60, ACID = 60)
 
 /obj/item/clothing/suit/ms13/veteran_coat/reinf/mon_city/captain
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "padded winter fur coat"
 	desc = "A bulky winter fur coat with lots of padding and kevlar on the inside. This will probably protect you just as well from the cold as it would any bullets coming your way."
 	icon_state = "mon_captain"
@@ -1164,6 +1181,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/veteran_coat/reinf/mon_city/pointman)
 	default_armor = list(BLUNT = 60, PUNCTURE = 45, SLASH = 60, LASER = 50, ENERGY = 25, BOMB = 25, BIO = 0, FIRE = 60, ACID = 60)
 
 /obj/item/clothing/suit/ms13/veteran_coat/reinf/mon_city/pointman
+	ballistic_armor = /datum/ballistic_armor/metal
 	name = "metal reinforced winter fur coat"
 	desc = "A heavy fur coat with lots of metal reinforcements and additions. Quite protective, but also very bulky, and the cold metal doesn't make it any warmer."
 	icon_state = "mon_pointer"

@@ -86,8 +86,9 @@ TYPEINFO_DEF(/turf/closed/wall/ms13/metal) // Thin iron sheet wall
 	frill_icon = 'mojave/icons/turf/walls/rustmetal_frill.dmi'
 	max_integrity = 300
 
+// Wood barely slows a round: even a .22 gets through a log wall, a little short of half spent.
 TYPEINFO_DEF(/turf/closed/wall/ms13/wood)
-	default_armor = list(BLUNT = 50, PUNCTURE = 10, SLASH = 80, LASER = 35, ENERGY = 25, BOMB = 10, BIO = 100, FIRE = 10, ACID = 50)
+	default_armor = list(BLUNT = 50, PUNCTURE = 5, SLASH = 80, LASER = 35, ENERGY = 25, BOMB = 10, BIO = 100, FIRE = 10, ACID = 50)
 
 /turf/closed/wall/ms13/wood
 	bullet_damage_ratio = 1
@@ -100,7 +101,7 @@ TYPEINFO_DEF(/turf/closed/wall/ms13/wood)
 	sheet_type = WALL_MATS_WOOD
 
 TYPEINFO_DEF(/turf/closed/wall/ms13/wood/fresh)
-	default_armor = list(BLUNT = 50, PUNCTURE = 15, SLASH = 80, LASER = 50, ENERGY = 25, BOMB = 25, BIO = 100, FIRE = 25, ACID = 50)
+	default_armor = list(BLUNT = 50, PUNCTURE = 6, SLASH = 80, LASER = 50, ENERGY = 25, BOMB = 25, BIO = 100, FIRE = 25, ACID = 50)
 
 /turf/closed/wall/ms13/wood/fresh
 	name = "fresh log wall"

@@ -69,6 +69,7 @@
 	armor_penetration = 20*/
 
 #ifdef UNIT_TESTS
+#include "../../code/modules/projectiles/ballistics_rig_test.dm"
 /// The armor ratings in bullet_math.dm still stop the rounds they're for, at the muzzle.
 /datum/unit_test/ms13_armor_ratings
 	name = "BULLETS: Armor Ratings Stop The Rounds They're For"

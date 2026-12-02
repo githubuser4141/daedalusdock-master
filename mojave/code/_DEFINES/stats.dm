@@ -38,8 +38,10 @@
 #define SPECIAL_STRENGTH_TISSUE_DENSITY 0.5
 /// Each point of Endurance off baseline changes maximum stamina by this much.
 #define SPECIAL_ENDURANCE_STAMINA 12
-/// Each point of Endurance off baseline makes limbs take this much more damage, or less, before they give out.
+/// Each point of Endurance off baseline makes limbs and organs take this much more damage, or less, before they give out.
 #define SPECIAL_ENDURANCE_TOUGHNESS 0.05
+/// Each point of Luck off baseline makes a round this much less likely to cross a vital organ or major vessel.
+#define SPECIAL_LUCK_VITAL_DODGE 0.03
 /// Each point of Endurance off baseline makes pain hurt this much less, or more.
 #define SPECIAL_ENDURANCE_PAIN 0.05
 /// How much better the body rides out blood loss at Endurance 10 (and worse, by the same curve, at 1): fainting,

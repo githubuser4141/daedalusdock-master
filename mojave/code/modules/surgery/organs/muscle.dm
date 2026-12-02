@@ -169,14 +169,13 @@ TYPEINFO_DEF(/obj/item/organ/muscle/chest)
 
 /obj/item/organ/muscle/Insert(mob/living/carbon/reciever, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
-	update_strength_density()
 	if(ownerlimb)
 		ownerlimb.refresh_muscle_effects()
 
 /**
- * Strength packs muscle and bone denser: tougher and with more to give. Dense tissue soaks more of a round and
- * mangles it on the way (bullet_penetration.dm), so a weak round stops short of what's behind it and a strong one
- * comes through deformed; light tissue lets rounds through cleaner and deeper.
+ * Strength packs muscle and bone denser, no tougher. Dense tissue soaks more of a round and mangles it on the way
+ * (bullet_penetration.dm), so a weak round stops short of what's behind it and a strong one comes through deformed;
+ * light tissue lets rounds through cleaner and deeper.
  */
 /obj/item/organ/proc/get_strength_density()
 	if(!owner || !(istype(src, /obj/item/organ/muscle) || istype(src, /obj/item/organ/bone)))
@@ -184,11 +183,19 @@ TYPEINFO_DEF(/obj/item/organ/muscle/chest)
 	var/offset = owner.get_special_offset(SPECIAL_STRENGTH) / SPECIAL_BASELINE
 	return 1 + SPECIAL_STRENGTH_TISSUE_DENSITY * offset * abs(offset)
 
-/obj/item/organ/proc/update_strength_density()
-	if(istype(src, /obj/item/organ/muscle) || istype(src, /obj/item/organ/bone))
-		// On damage's own grid: rounded damage can otherwise land just under a fractional max and never kill it.
-		maxHealth = round(initial(maxHealth) * get_strength_density(), DAMAGE_PRECISION)
-		damage = min(damage, maxHealth)
+/// Endurance makes every organ, muscle and bone take more before it gives out, as it does limbs (update_toughness()).
+/// Not the brain, whose damage stages are fixed amounts (BRAIN_DAMAGE_*).
+/obj/item/organ/proc/update_organ_toughness()
+	if(istype(src, /obj/item/organ/brain))
+		return
+	var/endurance = owner ? owner.get_special_offset(SPECIAL_ENDURANCE) : 0
+	// On damage's own grid: rounded damage can otherwise land just under a fractional max and never kill it.
+	maxHealth = round(initial(maxHealth) * (1 + endurance * SPECIAL_ENDURANCE_TOUGHNESS), DAMAGE_PRECISION)
+	damage = min(damage, maxHealth)
+
+/obj/item/organ/Insert(mob/living/carbon/reciever, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	update_organ_toughness()
 
 /// A missing muscle floors performance at MS13_MUSCLE_MISSING_PERFORMANCE_FLOOR instead of 0 - refresh
 /// immediately since no more on_life() ticks are coming from this (removed) organ.

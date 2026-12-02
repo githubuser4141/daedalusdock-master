@@ -158,6 +158,7 @@ TYPEINFO_DEF(/obj/item/organ/vessel)
 	slot = ORGAN_SLOT_VESSEL_HEAD
 	vessel_size = 2
 	bullet_hit_chance = 10
+	bullet_vital = TRUE
 
 TYPEINFO_DEF(/obj/item/organ/vessel/chest)
 	default_armor = list(BLUNT = 25, PUNCTURE = 12, SLASH = 5, LASER = 10, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 25, ACID = 25)
@@ -169,6 +170,7 @@ TYPEINFO_DEF(/obj/item/organ/vessel/chest)
 	vessel_size = 3
 	bullet_hit_chance = 8
 	bullet_depth = BULLET_DEPTH_INNER
+	bullet_vital = TRUE
 
 /**
  * DD's own artery-fix tooling (the fix_vein surgery step, anti-coagulant chems, human.dm's full-heal) all

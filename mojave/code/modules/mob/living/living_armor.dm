@@ -111,6 +111,12 @@
 /mob/living/proc/get_subarmor_dt_reduction(def_zone, sharpness = NONE)
 	return 0
 
+/// A bullet being resolved already met this body's armor in get_bullet_transfer_fraction(): none of it applies twice.
+/mob/living/check_projectile_armor(def_zone, obj/projectile/impacting_projectile, is_silent)
+	if(resolving_bullet_hit)
+		return 0
+	return ..()
+
 /**
  * A creature's own hide or plating, set on its type as any atom's is: TYPEINFO_DEF(type) with default_armor, which takes
  * a share off each hit (armor penetration gets through it as it does worn armor), and default_subarmor, which takes a
@@ -144,9 +150,30 @@
 	if(bare.maxHealth - bare.health != 20 || plated.maxHealth - plated.health != 8)
 		Fail("A 20 damage blow took [bare.maxHealth - bare.health] off a bare creature and [plated.maxHealth - plated.health] off a plated one, not 20 and 8.")
 
+/// A creature takes the energy a round leaves in it, never more: what got into its flesh, plus a blow for what its
+/// armor stopped. Armor can fumble a round that would have gone through and keep it in, which can hurt more; that
+/// comes only from the extra energy left behind.
+/datum/unit_test/ms13_creature_bullet_armor
+	name = "BULLETS: Creatures Take The Energy Left In Them"
+
+/datum/unit_test/ms13_creature_bullet_armor/Run()
+	for(var/round_type in list(/obj/projectile/bullet/ms13/c9mm, /obj/projectile/bullet/ms13/a308, /obj/projectile/bullet/ms13/a50MG))
+		for(var/dog_type in list(/mob/living/simple_animal/hostile/ms13/mongrel, /mob/living/simple_animal/hostile/ms13/mongrel/plated_test))
+			var/mob/living/simple_animal/dog = allocate(dog_type)
+			var/obj/projectile/P = allocate(round_type)
+			var/energy = P.damage
+			var/hide = min(dog.get_bullet_hide_stop(P), 1)
+			var/out = P.penetrating_hit(dog, BODY_ZONE_CHEST) == BULLET_ACT_FORCE_PIERCE ? P.damage : 0
+			var/taken = dog.maxHealth - dog.health
+			var/deposited = energy - out - energy * hide * (1 - MS13_BULLET_HIDE_BLUNT)
+			if(taken > deposited + 0.1)
+				Fail("[dog_type] took [taken] from [round_type], more than the [deposited] it left there.")
+			if(hide >= 1 && taken > energy * MS13_BULLET_HIDE_BLUNT)
+				Fail("A [round_type] the plating stopped still did [taken] of its [energy].")
+
 /mob/living/simple_animal/hostile/ms13/mongrel/plated_test
 
 TYPEINFO_DEF(/mob/living/simple_animal/hostile/ms13/mongrel/plated_test)
-	default_armor = list(BLUNT = 50)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_HANDGUNS)
 	default_subarmor = list(CRUSHING = 4)
 #endif

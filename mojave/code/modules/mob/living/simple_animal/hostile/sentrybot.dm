@@ -602,6 +602,8 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/sentry)
 	damage = SMALL_RIFLE_DAMAGE
 	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE_VFAST
 	bulletTipType = BULLET_SHARP
+	bullet_mass = 0.6 // A little lighter than a 5.56.
+	bullet_width = WIDTH_20CAL
 	debris_chance = 20
 
 /datum/action/cooldown/railgun

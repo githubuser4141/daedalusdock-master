@@ -9,6 +9,7 @@
 	health = 100
 	maxHealth = 100
 	speed = 0.25
+	body_depth = 0.85 // Wasted.
 	attack_verb_continuous = "tears"
 	attack_verb_simple = "claws"
 	melee_damage_lower = 22

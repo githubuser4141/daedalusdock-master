@@ -2,6 +2,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0,  FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth/heavy
 	name = "generic ms13 suit"
 	desc = "You shouldn't be seeing this. It do be lookin' kinda clean doe."
 	icon = 'mojave/icons/objects/clothing/clothing_world/suits_world.dmi'
@@ -26,6 +27,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13)
 	default_armor = list(BLUNT = 20, PUNCTURE = 0, SLASH = 15, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/suit/toggle/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth/heavy
 	name = "generic ms13 toggleable"
 	desc = "Don't look. Don't look. NIGHTMARE NIGHTMARE NIGHTMARE."
 	icon_state = "winterjacketorange"
@@ -231,6 +233,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/orange/armored)
 	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/orange/armored
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "armored orange winter jacket"
 	desc = "An heavily reinforced orange winter jacket with the addition of bulky metal plates."
 	icon_state = "armoredwinterorange"
@@ -280,6 +283,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/brown/armored)
 	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/brown/armored
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "armored brown jacket"
 	desc = "An armored and sturdily reinforced brown winter jacket."
 	icon_state = "armoredwinterbrown"
@@ -329,6 +333,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/blue/armored)
 	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/blue/armored
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "armored blue winter jacket"
 	desc = "An armored and sturdily reinforced blue winter jacket."
 	icon_state = "armoredwinterblue"
@@ -378,6 +383,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/toggle/ms13/wjacket/black/armored)
 	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/toggle/ms13/wjacket/black/armored
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "armored black winter jacket"
 	desc = "An armored and sturdily reinforced black winter jacket."
 	icon_state = "armoredwinterblack"
@@ -631,6 +637,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/trench/black/armored)
 	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/suit/ms13/trench/black/armored
+	ballistic_armor = /datum/ballistic_armor/leather_mk2
 	name = "armored black trenchcoat"
 	desc = "A heavily armored black trenchcoat that is a near perfect balance between maximum style and maximum protection."
 	icon_state = "armorblacktrench"
@@ -830,6 +837,7 @@ TYPEINFO_DEF(/obj/item/clothing/suit/ms13/drylander/headtaker)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/suit/ms13/drylander/headtaker
+	ballistic_armor = /datum/ballistic_armor/leather_mk1
 	name = "\improper Drylander Headtaker padded robes"
 	desc = "Padded robes worn by the notorious Headtakers of the Drylander tribe. A frightening sight."
 	body_parts_covered = CHEST|GROIN|LEGS|ARM_RIGHT

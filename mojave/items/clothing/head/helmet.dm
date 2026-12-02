@@ -2,6 +2,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/head/helmet/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth
 	name = "generic ms13 helmet"
 	desc = "You shouldn't be seeing this helmet."
 	icon = 'mojave/icons/objects/clothing/clothing_world/hats_world.dmi'
@@ -34,6 +35,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/head/ms13/hood
+	ballistic_armor = /datum/ballistic_armor/cloth
 	name = "generic ms13 hood"
 	desc = "We in this."
 	icon = 'mojave/icons/objects/clothing/clothing_world/hats_world.dmi'
@@ -66,6 +68,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/hooded/ms13)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/head/hooded/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth
 	name = "generic ms13 suit hood"
 	desc = "Gamer phone home. Something is wrong."
 	icon = 'mojave/icons/objects/clothing/clothing_world/hats_world.dmi'
@@ -81,6 +84,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/soft/ms13)
 	default_armor = list(BLUNT = 0, PUNCTURE = 0, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/head/soft/ms13
+	ballistic_armor = /datum/ballistic_armor/cloth
 	name = "generic ms13 flip cap"
 	desc = "Now you flipped dawg."
 	icon = 'mojave/icons/objects/clothing/clothing_world/hats_world.dmi'
@@ -105,6 +109,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/assaultron)
 	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 0, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/assaultron
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy
 	name = "assaultron helmet"
 	desc = "A hollowed out and re-fitted head of an assaultron robot, being made of metal won't help it at all in protecting from lasers."
 	icon_state = "assaultron"
@@ -166,6 +171,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/bladed)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/bladed
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "bladed helmet"
 	desc = "A menancing metal helmet, adorned with two huge blades on the side."
 	icon_state = "bladed"
@@ -189,6 +195,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/junk)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/junk
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "junk helmet"
 	desc = "An intimidating helmet crudely made from metal scrap."
 	icon_state = "junk"
@@ -242,6 +249,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eyebot)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/eyebot
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "eyebot helmet"
 	desc = "A hollowed out eyebot drone converted into a metal helmet."
 	icon_state = "eyebot"
@@ -406,6 +414,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/army)
 	default_armor = list(BLUNT = 35, PUNCTURE = 45, SLASH = 30, LASER = 30, ENERGY = 10, BOMB = 25, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/army
+	ballistic_armor = /datum/ballistic_armor/helmet/kevlar
 	name = "army helmet"
 	desc = "An old pre-war helmet. Seems someone added quite a bit of ballistic padding on the inside, likely to try and modernize it."
 	icon_state = "armyhelmet"
@@ -429,6 +438,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/army/civildefence)
 	default_armor = list(BLUNT = 20, PUNCTURE = 35, SLASH = 15, LASER = 15, ENERGY = 0, BOMB = 20, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/army/civildefence
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "civil defense helmet"
 	desc = "A pre-war helmet intended for 'civil defense'. Whatever that is supposed to mean."
 	icon_state = "civildefence"
@@ -459,6 +469,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/banded)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/ms13/hood/banded
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "banded helmet"
 	desc = "A crude helmet made by placing various banded metal sheets over a hood. Not very comfortable, but offers decent protection from conventional threats."
 	icon_state = "banded"
@@ -484,6 +495,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/plated)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/ms13/hood/plated
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "plated cowl"
 	desc = "A cloth cowl with plated metal reinforcements."
 	icon_state = "plated"
@@ -527,6 +539,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/ms13/hood/inquisitor)
 	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 0, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/ms13/hood/inquisitor
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy
 	name = "inquisitors helm"
 	desc = "A strange looking piece of armored metal religious headgear. The brass, gold, and iron have a strange shine to them despite the apocalyptic conditions."
 	icon_state = "inquisitor"
@@ -1202,6 +1215,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal)
 	default_armor = list(BLUNT = 40, PUNCTURE = 35, SLASH = 60, LASER = 15, ENERGY = 35, BOMB = 20, BIO = 0, FIRE = 75, ACID = 35)
 
 /obj/item/clothing/head/helmet/ms13/metal
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy
 	name = "heavy metal helmet"
 	desc = "A sturdy and robust metal helmet offering excellent conventional protection."
 	icon_state = "metalhelmet"
@@ -1229,6 +1243,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat)
 	default_armor = MS13_ARMOR_COMBAT
 
 /obj/item/clothing/head/helmet/ms13/combat
+	ballistic_armor = /datum/ballistic_armor/helmet/combat
 	name = "combat helmet"
 	desc = "A standard pre-war combat helmet. Good overall protection."
 	icon_state = "combathelm"
@@ -1264,6 +1279,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/tesla)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 55, ENERGY = 20, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/tesla
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "tesla helmet"
 	desc = "An experimental helmet specialized to protect from laser weaponry."
 	icon_state = "tesla_helmet"
@@ -1289,6 +1305,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eliteriot)
 	default_armor = list(BLUNT = 65, PUNCTURE = 35, SLASH = 60, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/eliteriot
+	ballistic_armor = /datum/ballistic_armor/helmet/riot
 	name = "elite riot helmet"
 	desc = "An advanced helmet originally used by elite pre-war riot control units."
 	icon_state = "riotgearhelmet"
@@ -1316,6 +1333,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/vaulthelmet)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/vaulthelmet
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "vault security helmet"
 	desc = "A rather pristine vault-tec security helmet with the addition of some ballistic fiber padding for the changing, post apocalypse world."
 	icon_state = "vaulthelmet"
@@ -1341,6 +1359,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/eliteriot/bountyhunter)
 	default_armor = list(BLUNT = 50, PUNCTURE = 50, SLASH = 50, LASER = 35, ENERGY = 25, BOMB = 50, BIO = 25, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/helmet/ms13/eliteriot/bountyhunter
+	ballistic_armor = /datum/ballistic_armor/helmet/riot/heavy
 	name = "bounty hunter's helmet"
 	desc = "A highly customized advanced Riot helmet. Featuring a thick furred hat slipped over the helmet to keep insulation at an all-time high."
 	icon_state = "bountyhunter"
@@ -1372,6 +1391,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/metal/baron)
 	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 45, LASER = 0, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/metal/baron
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "\improper Baron's Visage"
 	desc = "A cold, insidious metal mask belonging to a very particular and very feared man."
 	icon_state = "baron"
@@ -1396,6 +1416,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/snowguard)
 	default_armor = list(BLUNT = 35, PUNCTURE = 35, SLASH = 45, LASER = 30, ENERGY = 10, BOMB = 20, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/snowguard
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy
 	name = "visored helmet"
 	desc = "A hardy, visored helmet. Quite protective, even if a bit bulky."
 	icon_state = "snow_guard"
@@ -1529,6 +1550,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/ncr)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 15, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/ncr
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "\improper NCR infantry helmet"
 	desc = "A standard issue NCR infantry helmet adapted for arctic environments."
 	icon_state = "ncr_infantry_helmet"
@@ -1689,6 +1711,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/prime)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/legion/prime
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "\improper Legion prime helmet"
 	desc = "A red helmet used by Prime Legionaries. Has additional padding for added protection."
 	icon_state = "leg_prime"
@@ -1713,6 +1736,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/veteran)
 	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/helmet/ms13/legion/veteran
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "\improper Legion veteran helmet"
 	desc = "A red helmet used by Veteran Legionaries with an added face guard. Only the best protection for the Legion's finest."
 	icon_state = "leg_vet"
@@ -1737,6 +1761,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/decanus)
 	default_armor = list(BLUNT = 50, PUNCTURE = 20, SLASH = 45, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 50, ACID = 25)
 
 /obj/item/clothing/head/helmet/ms13/legion/decanus
+	ballistic_armor = /datum/ballistic_armor/helmet
 	name = "\improper Legion recruit decanus helmet"
 	desc = "A feathery, quite protective helmet used by recruit decanii of the Legion. It's got brown feathers to signify lesser leadership."
 	icon_state = "leg_decr"
@@ -1772,6 +1797,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/centurion)
 	default_armor = list(BLUNT = 50, PUNCTURE = 35, SLASH = 60, LASER = 15, ENERGY = 20, BOMB = 20, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/legion/centurion
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy
 	name = "\improper Legion centurion helmet"
 	desc = "A strong helmet donned by Centurions in the Legion. Some reinforcements on the helmet no doubt came from fallen enemies."
 	icon_state = "leg_cent"
@@ -1797,6 +1823,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/legion/praetorian)
 	default_armor = list(BLUNT = 65, PUNCTURE = 65, SLASH = 65, LASER = 45, ENERGY = 20, BOMB = 65, BIO = 20, FIRE = 25, ACID = 20)
 
 /obj/item/clothing/head/helmet/ms13/legion/praetorian
+	ballistic_armor = /datum/ballistic_armor/helmet/heavy/plated
 	name = "\improper Legion praetorian helmet"
 	desc = "A skillfuly forged helmet for a skill endowed man. Only the highest of guards may wear this."
 	icon_state = "leg_prae"
@@ -1840,6 +1867,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/initiate)
 	default_armor = list(BLUNT = 20, PUNCTURE = 20, SLASH = 15, LASER = 15, ENERGY = 10, BOMB = 10, BIO = 0, FIRE = 35, ACID = 15)
 
 /obj/item/clothing/head/helmet/ms13/initiate
+	ballistic_armor = /datum/ballistic_armor/helmet/kevlar/light
 	name = "\improper Brotherhood kevlar helmet"
 	desc = "A light kevlar helmet in use by the Brotherhood of Steel, usually seen accompanying the kevlar vests of the Initiates."
 	icon_state = "bos_kevlar_helmet"
@@ -1863,6 +1891,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/combat/bos)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 45, LASER = 45, ENERGY = 20, BOMB = 10, BIO = 0, FIRE = 60, ACID = 30)
 
 /obj/item/clothing/head/helmet/ms13/combat/bos
+	ballistic_armor = /datum/ballistic_armor/helmet/kevlar/light
 	name = "\improper Brotherhood combat helmet"
 	desc = "A hard, custom built helmet issued to Brotherhood troops."
 	icon_state = "bos_helmet"
@@ -1967,6 +1996,7 @@ TYPEINFO_DEF(/obj/item/clothing/head/helmet/ms13/drylander/headtaker)
 	default_armor = list(BLUNT = 35, PUNCTURE = 20, SLASH = 30, LASER = 30, ENERGY = 0, BOMB = 10, BIO = 0, FIRE = 25, ACID = 10)
 
 /obj/item/clothing/head/helmet/ms13/drylander/headtaker
+	ballistic_armor = /datum/ballistic_armor/helmet/leather
 	name = "\improper Drylander Headtaker hood"
 	desc = "A protective hood worn by Headtakers of the Drylander tribe. The sight alone strikes fear into the locals."
 	icon_state = "headtaker"
