@@ -864,3 +864,63 @@ term. Armor (§5) is untouched by this.
 
 **Tests after the fix:** the verification test, all 17 ballistics tests, the firing range, the rig and both raider
 tests pass. Normal build: 0 errors. 0 runtimes.
+
+### Phase 8, second pass: live fire, cavity and hydrostatic shock (2026-12-03)
+A live-fire test (`ms13_ballistics_rig/live`, `ballistics_rig_test.dm`) has real guns fire at dressed people, and it
+broke §8's guardrail: a round straight through the brain did 7 (9mm), 5 (.308) and 1 (.50) of the brain's 200, and
+bigger rounds did less. Flesh soaks a round by `stopping / (stopping + energy × v × hardness × drive)`, so what a
+layer takes levels off at `stopping / (v × hardness × drive)` however much the round carries; a heavy round's drive
+makes that smaller still. Energy alone can't separate a rifle head shot from a pistol one either: a pistol stops in
+the head and leaves everything there.
+
+The user, 2026-12-03:
+- A fat pistol out-damaging an unlucky 5.56 or .308 is fine.
+- "The .50 BMG should do more."
+- Anything beyond a pistol should do a lot of damage to a head, not hardcoded.
+- The heart shouldn't be instantly fatal; that should depend on the damage done.
+
+Two terms, both from §8's own vocabulary:
+- **Temporary cavity** replaces the width dump. Of what reaches the body, a share
+  `MS13_BULLET_CAVITY × (width² × v² − 1)` (0.053, capped at 0.35) moves with the round and splits evenly over every
+  layer it reaches. If a bone stops it, the deflecting layer takes the rest. A 9mm puts ~4% into the cavity, a
+  5.56 ~16%, a .50 ~28%.
+- **Hydrostatic shock**: an organ on a round's channel is torn by the energy it soaked × its `bullet_brittleness` ×
+  v^`MS13_BULLET_SHOCK_EXPONENT` (2), never under 1 for 1.
+  - This is §8's "brittleness, not damage multipliers": it costs the round nothing.
+  - The brain is 12 (soft, and shut in bone). Muscle (elastic) and bone (its own fracture rules) are 0. Everything
+    else is 1.
+  - A blow from a stopped round tears 1 for 1.
+  - `bullet_shock_damage` keeps the torn-beyond-energy part apart, so the conservation checks still count energy.
+
+Straight through skull and brain, and through ribs and heart (20 shots each):
+
+| Round | Brain (dies at 200) | Heart (of 30) |
+| :--- | :--- | :--- |
+| .22 | 12 | 1 |
+| 9mm | 116 | 2 |
+| .45 | 123 | 3 |
+| .44 | 160 | 24 |
+| 5.56 | 200 | 27 |
+| .308 | 200 | 27 |
+| .45-70 | 200 | 24 |
+| .50 | 200 | 30 |
+
+A brain at 200 dies and kills its owner (`set_organ_dead`). Live fire agrees: rifle head hits that cross the brain
+kill. Head hits through the face or a gap in the skull (§8: ~85% skull coverage) don't reach it.
+
+Bare chest after: the .50 deals 47 (was 36, now Severe) and still leaves with ~101; the .308 37; the 5.56 40, with
+overpenetration 48% (was 68%). The 30mm is back to Lethal (84). Energy never grows. The same 7–8 borderline armor cells
+as the first run (armor code unchanged).
+Still outside their bands:
+- .44 overpenetration 57–72% across runs (wants 75%+).
+- .45 exit ~16.5 (wants 8–16).
+- The test-only magnum rifles deal 32–38 (wants 38–52).
+
+Found, not changed:
+- A head shot aimed from 7 tiles lands on the head 0–4 times in 10 (DD's zone miss chance).
+- Advanced combat armor that stops a .50 lands a 48 blow, which is Severe and in band. Over the next 20 seconds the
+  limb's own bone and muscle react to that blow, so the live total roughly doubles. This was there before.
+- The live rig's victims shared one airless tile and choked on CO2 after about 40 people; the side chat fixed it
+  with `make_air()`.
+
+**Tests:** the verification test, all 17 ballistics tests. 0 runtimes.

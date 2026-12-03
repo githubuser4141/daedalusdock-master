@@ -59,11 +59,11 @@
 	var/brute_before = victim.getBruteLoss()
 	var/organ_before = 0
 	for(var/obj/item/organ/organ as anything in victim.organs)
-		organ_before += organ.damage
+		organ_before += organ.damage - organ.bullet_shock_damage
 	result = bullet.penetrating_hit(victim, BODY_ZONE_CHEST, FALSE)
 	var/organ_after = 0
 	for(var/obj/item/organ/organ as anything in victim.organs)
-		organ_after += organ.damage
+		organ_after += organ.damage - organ.bullet_shock_damage
 	var/body_taken = (victim.getBruteLoss() - brute_before) + (organ_after - organ_before)
 	var/leftover = result == BULLET_ACT_FORCE_PIERCE ? bullet.damage : 0
 	TEST_ASSERT(body_taken > 0, "The body took no damage.")

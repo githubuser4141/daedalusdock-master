@@ -20,6 +20,8 @@ TYPEINFO_DEF(/obj/item/organ/muscle)
 	organ_flags = ORGAN_EDIBLE
 	ms13_tissue = TRUE
 	maxHealth = MS13_MUSCLE_MAX_HEALTH
+	// Elastic: stretches around a cavity.
+	bullet_brittleness = 0
 	relative_size = MS13_MUSCLE_RELATIVE_SIZE
 	low_threshold_passed = span_info("A dull ache settles into the muscle...")
 	high_threshold_passed = span_warning("The muscle burns and spasms, weaker than it should be.")

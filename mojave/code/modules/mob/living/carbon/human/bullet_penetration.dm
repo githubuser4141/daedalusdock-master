@@ -20,6 +20,12 @@
 	var/bullet_vital = FALSE
 	/// The organ type this one sits inside (the brain in the skull). A round reaches it only where that shell is.
 	var/bullet_behind
+	/// Integrity a round's channel tears from it per point of energy it soaks, like a plate's brittleness, times
+	/// hydrostatic shock (MS13_BULLET_SHOCK_EXPONENT); never under 1 for 1. It costs the round nothing more. 0 for
+	/// tissue the cavity doesn't burst. Blows from stopped rounds tear 1 for 1.
+	var/bullet_brittleness = 1
+	/// Of its damage, what rounds tore beyond the energy they put in. Not energy, so conservation checks leave it out.
+	var/tmp/bullet_shock_damage = 0
 
 /// TRUE when this sits inside a shell (bullet_behind) that isn't among `path`: no round or splash reaches it there.
 /obj/item/organ/proc/bullet_shielded(list/path)
@@ -56,6 +62,8 @@ TYPEINFO_DEF(/obj/item/organ/brain)
 	bullet_depth = BULLET_DEPTH_INNER
 	bullet_vital = TRUE
 	bullet_behind = /obj/item/organ/bone/head
+	// Soft, and shut in bone with nowhere for a cavity to go.
+	bullet_brittleness = 12
 
 TYPEINFO_DEF(/obj/item/organ/eyes)
 	default_armor = list(BLUNT = 10, PUNCTURE = 10, SLASH = 5, LASER = 10, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 10, ACID = 10)
@@ -171,27 +179,29 @@ TYPEINFO_DEF(/obj/item/organ/kidneys)
 	shuffle_inplace(crossed) // Organs at the same depth come in any order.
 	sortTim(crossed, GLOBAL_PROC_REF(cmp_organ_bullet_depth))
 
-	// Wider rounds (bullet_width > 1) dump a modest share of their energy budget simply by passing through flesh.
-	// Every point dumped is deducted from `remaining` to conserve total energy.
+	var/list/path = list(hit_part) + crossed
 	var/width = max(P.bullet_width, 0.5)
 	// Weight over frontal area keeps a round boring on; a light, fast one yaws and gives up sooner.
 	var/drive = (P.bullet_mass / width ** 2 / MS13_BULLET_TISSUE_DENSITY_REFERENCE / P.get_destabilisation_factor()) ** MS13_BULLET_TISSUE_DENSITY_EXPONENT
-	if(width > 1 && remaining > 0)
-		var/pass_dump = remaining * clamp((width - 1) * 0.4, 0, 0.35)
-		remaining -= pass_dump
-		wound += soak_bullet(hit_part, pass_dump, organ_damage)
+	// The temporary cavity, by frontal area and speed, split evenly over everything the round reaches.
+	var/cavity = remaining * clamp(MS13_BULLET_CAVITY * (width ** 2 * P.get_velocity() ** 2 - 1), 0, MS13_BULLET_CAVITY_MAX)
+	remaining -= cavity
 
 	var/atom/deepest = hit_part
-	for(var/atom/layer as anything in list(hit_part) + crossed)
+	for(var/i in 1 to length(path))
+		var/atom/layer = path[i]
 		var/obj/item/organ/organ = isorgan(layer) ? layer : null
 		var/stopping = (organ ? organ.get_bullet_soak_power(P) : ms13_armor_stopping_power(hit_part.soft_tissue_armor, P)) * body_depth
 		var/share = stopping / max(stopping + remaining * P.get_velocity() * P.get_own_hardness_ratio() * drive, 1)
 		deepest = layer
+		var/cavity_here = cavity / (length(path) - i + 1)
+		cavity -= cavity_here
+		wound += soak_bullet(layer, cavity_here, organ_damage)
 		var/is_bone = istype(organ, /obj/item/organ/bone)
 		// A bone now and then turns aside a round it would have soaked most of anyway, sparing what's behind it. A
 		// heavy round is harder to throw off.
 		if(is_bone && prob(100 * share ** MS13_BULLET_BONE_DEFLECT_EXPONENT * P.get_destabilisation_factor()))
-			wound += soak_bullet(layer, remaining, organ_damage)
+			wound += soak_bullet(layer, remaining + cavity, organ_damage)
 			remaining = 0
 			break
 		var/soaked = remaining * share
@@ -305,11 +315,11 @@ TYPEINFO_DEF(/obj/item/organ/kidneys)
 	if(!landed || !part || diverted <= 0)
 		return
 	for(var/obj/item/organ/O as anything in organ_damage)
-		apply_bullet_organ_damage(part, O, organ_damage[O], organ_damage, P.firer, torso_half)
+		apply_bullet_organ_damage(part, O, organ_damage[O], organ_damage, P.firer, torso_half, P.sharpness ? P.get_velocity() ** MS13_BULLET_SHOCK_EXPONENT : 0)
 
 /// Some of an organ's damage bursts out into organs near it that weren't on the round's path, taken out of that
-/// organ's own, never added to it.
-/mob/living/carbon/human/proc/apply_bullet_organ_damage(obj/item/bodypart/hit_part, obj/item/organ/struck, amount, list/on_path, atom/firer, torso_half)
+/// organ's own, never added to it. A round's channel (`shock`, 0 for a blow) tears each by its brittleness times that.
+/mob/living/carbon/human/proc/apply_bullet_organ_damage(obj/item/bodypart/hit_part, obj/item/organ/struck, amount, list/on_path, atom/firer, torso_half, shock)
 	var/left = amount
 	for(var/obj/item/organ/O in hit_part.contained_organs)
 		if((O.bullet_torso_zone && O.bullet_torso_zone != torso_half) || (O in on_path) || O.bullet_shielded(on_path) || (O.organ_flags & ORGAN_DEAD) || O.cosmetic_only || !prob(O.bullet_hit_chance * MS13_BULLET_SPLASH_CHANCE_MULT))
@@ -317,11 +327,17 @@ TYPEINFO_DEF(/obj/item/organ/kidneys)
 		var/splash = min(left, amount * MS13_BULLET_SPLASH_SHARE)
 		if(splash <= 0)
 			break
-		O.tear(splash)
+		O.bullet_tear(splash, shock)
 		left -= splash
 		if(firer)
 			log_combat(firer, src, "bullet splash hit [O]", addition = "[round(splash, 0.1)] damage")
-	struck.tear(left)
+	struck.bullet_tear(left, shock)
+
+/// Tears it by `energy` a round put in, times its brittleness and `shock` for a round's channel.
+/obj/item/organ/proc/bullet_tear(energy, shock)
+	var/before = damage
+	tear(energy * max(bullet_brittleness * shock, 1))
+	bullet_shock_damage += max(damage - before - energy, 0)
 
 #ifdef UNIT_TESTS
 /// A simple bullet lands on a body like a blow: it hurts, it stays in, and it never takes the path through.
@@ -351,10 +367,11 @@ TYPEINFO_DEF(/obj/item/organ/kidneys)
 	for(var/zone in armor.coverage)
 		armor.coverage[zone] = 100
 
+/// The energy a body took: limb damage, and organ damage less what shock tore beyond it.
 /datum/unit_test/proc/total_body_damage(mob/living/carbon/human/H)
 	. = H.getBruteLoss()
 	for(var/obj/item/organ/O as anything in H.organs)
-		. += O.damage
+		. += max(O.damage - O.bullet_shock_damage, 0)
 
 /// Power armor takes what it stops on the plate; only a vehicle-grade round still hurts the wearer.
 /datum/unit_test/ms13_power_armor_stops_rounds

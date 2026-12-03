@@ -252,6 +252,14 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 #define MS13_BULLET_TISSUE_DENSITY_EXPONENT 0.5
 /// The weight-over-area-and-yaw a round drives through flesh at par: about a 5.56's.
 #define MS13_BULLET_TISSUE_DENSITY_REFERENCE 0.53
+/// A round's temporary cavity: of what reaches a body, it dumps this times (bullet_width squared x velocity squared - 1)
+/// into everything on its path, so a wide or fast round tears more than its channel. A 9mm dumps ~4%, a 5.56 ~16%,
+/// a .50 ~28%.
+#define MS13_BULLET_CAVITY 0.053
+#define MS13_BULLET_CAVITY_MAX 0.35
+/// Hydrostatic shock: an organ a round's channel crosses is torn by what it soaks, times its bullet_brittleness, times
+/// the round's velocity to this power. A pistol (~1.1) barely adds to it, a rifle (~1.7-2) doubles to quadruples it.
+#define MS13_BULLET_SHOCK_EXPONENT 2
 /// How deep an organ sits, for the order a round crosses them in (bullet_penetration.dm).
 #define BULLET_DEPTH_OUTER 1
 #define BULLET_DEPTH_MIDDLE 2

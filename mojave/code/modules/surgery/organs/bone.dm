@@ -28,6 +28,8 @@ TYPEINFO_DEF(/obj/item/organ/bone)
 	var/bridging_break = FALSE
 	bullet_hit_chance = 35
 	bullet_depth = BULLET_DEPTH_MIDDLE
+	// Breaks by its own fracture rules, not by a cavity.
+	bullet_brittleness = 0
 
 /obj/item/organ/bone/l_arm
 	name = "left arm bone"
