@@ -407,4 +407,175 @@
 		Fail("Damage leaked across indestructible wall into canary lane: [cm["total"]] damage!")
 	if(mobs_tested < 30)
 		Fail("Expected at least 30 mobs tested, got [mobs_tested].")
+
+/// A person that notes what each round did to it: hits, rounds its armor stopped, and energy carried on out.
+/mob/living/carbon/human/consistent/ballistics_dummy
+	var/tmp/rig_hits = 0
+	var/tmp/rig_stops = 0
+	var/tmp/rig_carried = 0
+	var/tmp/rig_head_hits = 0
+
+/mob/living/carbon/human/consistent/ballistics_dummy/get_bullet_transfer_fraction(obj/projectile/P, def_zone)
+	var/energy = P.damage
+	. = ..()
+	rig_hits++
+	rig_head_hits += deprecise_zone(def_zone) == BODY_ZONE_HEAD
+	rig_carried += energy * (1 - .)
+
+/mob/living/carbon/human/consistent/ballistics_dummy/stop_bullet_with_armor(obj/projectile/P, obj/item/bodypart/part, zone)
+	. = ..()
+	if(.)
+		rig_stops++
+
+/**
+ * Real guns, picked up, wielded and fired by a person at people dressed in real outfits, facing the shooter, 7 tiles
+ * off, 10 shots a cell, chest and head. Writes data/ballistics_live_report.md.
+ */
+/datum/unit_test/ms13_ballistics_rig/live
+	name = "BULLETS: Live Fire From Real Guns At Dressed People"
+
+/datum/unit_test/ms13_ballistics_rig/live/proc/dress(mob/living/carbon/human/H, list/outfit)
+	for(var/path in outfit)
+		var/obj/item/clothing/C = new path(get_turf(H))
+		var/slot = ispath(path, /obj/item/clothing/under) ? ITEM_SLOT_ICLOTHING : ispath(path, /obj/item/clothing/head) ? ITEM_SLOT_HEAD : ITEM_SLOT_OCLOTHING
+		H.equip_to_slot_if_possible(C, slot, TRUE, TRUE, bypass_equip_delay_self = TRUE)
+
+/// Fires one shot from a fresh `gun_type` and flies everything it put out. Returns how many projectiles left the gun.
+/datum/unit_test/ms13_ballistics_rig/live/proc/shoot(gun_type, mob/living/carbon/human/shooter, atom/target)
+	var/obj/item/gun/ballistic/gun = new gun_type(get_turf(shooter))
+	if(!gun.chambered)
+		gun.chamber_round()
+	shooter.put_in_hands(gun, forced = TRUE)
+	gun.wield(shooter)
+	shooter.gun_recoil = 0
+	gun.try_fire_gun(target, shooter, FALSE, null)
+	var/list/flying = list()
+	for(var/obj/projectile/P in range(1, shooter))
+		flying += P
+	for(var/obj/projectile/P as anything in flying)
+		var/steps = 0
+		while(!QDELETED(P) && steps++ < 80)
+			P.pixel_move(1)
+		if(!QDELETED(P))
+			qdel(P)
+	qdel(gun)
+	return length(flying)
+
+/datum/unit_test/ms13_ballistics_rig/live/Run()
+	var/z = run_loc_floor_bottom_left.z
+	var/base_x = 15
+	var/lane_y = 30
+	build_lane(base_x, lane_y, 12, z)
+	var/turf/origin = locate(base_x, lane_y, z)
+	var/turf/spot = locate(base_x + 7, lane_y, z)
+	var/mob/living/carbon/human/consistent/shooter = allocate(/mob/living/carbon/human/consistent, origin)
+	shooter.setDir(EAST)
+	shooter.set_combat_mode(TRUE)
+
+	var/list/guns = list(
+		".22 pistol" = /obj/item/gun/ballistic/automatic/pistol/ms13/pistol22,
+		"9mm pistol" = /obj/item/gun/ballistic/automatic/pistol/ms13/m9mm,
+		".45 pistol" = /obj/item/gun/ballistic/automatic/pistol/ms13/pistol45,
+		".44 revolver" = /obj/item/gun/ballistic/revolver/ms13/rev44,
+		"12g buckshot" = /obj/item/gun/ballistic/shotgun/ms13/huntingshot,
+		"5.56 service" = /obj/item/gun/ballistic/automatic/ms13/semi/service,
+		".308 hunting" = /obj/item/gun/ballistic/rifle/ms13/hunting,
+		".45-70 revolver" = /obj/item/gun/ballistic/revolver/ms13/huntingrev,
+		".50 AMR" = /obj/item/gun/ballistic/rifle/ms13/hunting/scoped/amr,
+	)
+	var/clothes = list(/obj/item/clothing/under/ms13/wasteland/pants, /obj/item/clothing/suit/toggle/ms13/wjacket)
+	var/list/outfits = list(
+		"Naked" = list(),
+		"Clothes" = clothes,
+		"Raider kevlar" = list(/obj/item/clothing/suit/ms13/raider/kevlar),
+		"Leather" = list(/obj/item/clothing/suit/armor/ms13/leatherarmor),
+		"Leather mk2" = list(/obj/item/clothing/suit/armor/ms13/leatherarmor/reinforced),
+		"NCR vest" = list(/obj/item/clothing/suit/armor/ms13/ncr),
+		"NCR mantle" = list(/obj/item/clothing/suit/armor/ms13/ncr/mantle),
+		"Military kevlar" = list(/obj/item/clothing/suit/armor/ms13/vest/military),
+		"Metal" = list(/obj/item/clothing/suit/armor/ms13/metal),
+		"Heavy metal" = list(/obj/item/clothing/suit/armor/ms13/metal/heavy),
+		"Combat" = list(/obj/item/clothing/suit/armor/ms13/combat),
+		"Adv combat" = list(/obj/item/clothing/suit/armor/ms13/combat/advanced),
+		"Riot" = list(/obj/item/clothing/suit/armor/ms13/eliteriot),
+		"PA Utility" = list(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/utility),
+		"PA T-45" = list(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/t45),
+		"PA T-51" = list(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/t51),
+		"PA Enclave" = list(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/advanced),
+	)
+	var/list/headgear = list(
+		"Bare head" = list(),
+		"Army helmet" = list(/obj/item/clothing/head/helmet/ms13/army),
+		"Metal helmet" = list(/obj/item/clothing/head/helmet/ms13/metal),
+		"Combat helmet" = list(/obj/item/clothing/head/helmet/ms13/combat),
+		"Riot helmet" = list(/obj/item/clothing/head/helmet/ms13/eliteriot),
+		"PA T-51" = list(/obj/item/clothing/suit/space/hardsuit/ms13/power_armor/t51),
+	)
+
+	var/shots = 10
+	var/list/report = list(
+		"# Live Fire Report",
+		"",
+		"Real guns, fresh and loaded, wielded by a person (all SPECIAL 5) and fired at a person 7 tiles off facing them.",
+		"[shots] shots a cell, each into a fresh person. Cell: `wound score (its biggest parts), damage, stopped by armor/got out the back/hits`.",
+		"Wound score is get_wound_score() 20s after the hit, averaged over hits: 0 unhurt, 100 dead (wound_score.dm).",
+		"Damage is limb brute plus organ damage; stopped = the armor held; got out = carried energy on past them.",
+		"",
+	)
+	var/list/never_fired = list()
+	for(var/aim in list(BODY_ZONE_CHEST, BODY_ZONE_HEAD))
+		var/list/rows = aim == BODY_ZONE_CHEST ? outfits : headgear
+		report += "## Aimed at the [aim]"
+		var/header = "| Wearing |"
+		var/sep = "| :--- |"
+		for(var/gun_name in guns)
+			header += " [gun_name] |"
+			sep += " :---: |"
+		report += header
+		report += sep
+		shooter.zone_selected = aim
+		for(var/row_name in rows)
+			var/row = "| **[row_name]** |"
+			for(var/gun_name in guns)
+				var/damage = 0
+				var/hit_shots = 0
+				var/stops = 0
+				var/exits = 0
+				var/list/score_sums = list()
+				var/fired = 0
+				var/head_hits = 0
+				var/brain = 0
+				for(var/i in 1 to shots)
+					// The lane never zones, so its air never mixes: give each victim fresh air, not the last one's breath.
+					spot.make_air()
+					var/mob/living/carbon/human/consistent/ballistics_dummy/victim = new(spot)
+					victim.setDir(WEST)
+					dress(victim, rows[row_name])
+					fired += shoot(guns[gun_name], shooter, victim)
+					var/list/m = measure_human(victim, check_survival = TRUE)
+					if(victim.rig_hits)
+						hit_shots++
+						damage += m["total"]
+						var/list/score = victim.get_wound_score()
+						for(var/part in score)
+							score_sums[part] += score[part]
+						stops += victim.rig_stops ? 1 : 0
+						exits += victim.rig_carried > 0 ? 1 : 0
+					head_hits += victim.rig_head_hits ? 1 : 0
+					var/obj/item/organ/brain/B = victim.getorganslot(ORGAN_SLOT_BRAIN)
+					brain += B?.damage
+					qdel(victim)
+				if(!fired)
+					never_fired |= gun_name
+				for(var/part in score_sums)
+					score_sums[part] = round(score_sums[part] / max(hit_shots, 1))
+				row += " [hit_shots ? "[shooter.wound_score_text(score_sums, 2)], [round(damage / hit_shots, 1)]" : "-"], [stops]/[exits]/[hit_shots][aim == BODY_ZONE_HEAD ? ", [head_hits] on head, brain [round(brain / max(head_hits, 1), 1)]" : ""] |"
+			report += row
+		report += ""
+
+	var/out_path = "data/ballistics_live_report.md"
+	fdel(out_path)
+	text2file(jointext(report, "\n"), out_path)
+	if(length(never_fired))
+		Fail("Never got a shot off with: [english_list(never_fired)].")
 #endif
