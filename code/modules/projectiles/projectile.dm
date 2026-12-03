@@ -502,6 +502,7 @@
 			distance_mult = G.accuracy_falloff
 
 		def_zone = can_miss_zone ? get_zone_with_miss_chance(aimed_def_zone, target, clamp(distance * distance_mult, 0, 100), TRUE) : aimed_def_zone
+		def_zone = stray_zone(target, def_zone) //MOJAVE EDIT: NPC strays stay on the torso, mojave/code/modules/projectiles/projectile.dm
 	else
 		def_zone = aimed_def_zone
 
