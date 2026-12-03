@@ -154,7 +154,8 @@ GLOBAL_REAL_VAR(wall_overlays_cache) = list()
 				smoothed_stripe.color = stripe_color
 				new_overlays += smoothed_stripe
 
-			if(neighbor_stripe)
+			// MOJAVE EDIT: only carries a wall's own stripe on; unstriped walls drew it plain white.
+			if(neighbor_stripe && stripe_icon)
 				var/image/neighb_stripe_overlay = image('icons/turf/walls/neighbor_stripe.dmi', "stripe-[neighbor_stripe]")
 				neighb_stripe_overlay.appearance_flags = RESET_COLOR
 				neighb_stripe_overlay.color = stripe_color
