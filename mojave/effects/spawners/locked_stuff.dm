@@ -8,6 +8,12 @@
 	spawn_loot_split = FALSE
 	spawn_loot_chance = 40
 
+// Guaranteed ones are deliberate (safes), so only the chance rolls skip faction bases.
+/obj/effect/spawner/random/ms13/locked/spawn_loot(lootcount_override)
+	if(spawn_loot_chance < 100 && in_faction_base(src))
+		return
+	return ..()
+
 /obj/effect/spawner/random/ms13/locked/beginner
 	name = "DO NOT USE ME - Mojave Sun beginner locks"
 	loot = list(

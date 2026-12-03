@@ -19,6 +19,8 @@
 	var/dissipation_rate = 1 // higher numbers = quicker dissipation, 0.05 is neutral //default indoor rate 2 is outdoors//generic
 	/// Whether buildings here get a random power setup at round start (house_power.dm).
 	var/house_power = TRUE
+	/// A faction's home: no random roundstart locks here.
+	var/faction_base = FALSE
 
 /area/ms13/admeme
 	house_power = FALSE
@@ -119,6 +121,7 @@
 // SnowCrest Town //
 
 /area/ms13/snowcrest
+	faction_base = TRUE
 	name = "Snowcrest"
 	icon_state = "snowcrest"
 	requires_power = FALSE
@@ -232,6 +235,7 @@
 // Mammoth Areas //
 
 /area/ms13/ncr
+	faction_base = TRUE
 	house_power = FALSE
 	name = "NCR Mainbase"
 	icon_state = "NCR"
@@ -246,10 +250,12 @@
 	area_lighting = AREA_LIGHTING_DYNAMIC
 
 /area/ms13/underground/bos
+	faction_base = TRUE
 	name = "BoS"
 	icon_state = "brotherhood"
 
 /area/ms13/raiders
+	faction_base = TRUE
 	house_power = FALSE
 	name = "Raider stronghold"
 	icon_state = "raiders"
@@ -288,6 +294,7 @@
 	flags_1 = NONE
 
 /area/ms13/legioncamp
+	faction_base = TRUE
 	house_power = FALSE
 	name = "Legion Camp"
 	icon_state = "legioncamp"
@@ -302,6 +309,7 @@
 
 
 /area/ms13/drylanders
+	faction_base = TRUE
 	house_power = FALSE
 	name = "Drylander Camp"
 	icon_state = "drylanders"
@@ -315,6 +323,7 @@
 	area_lighting = AREA_LIGHTING_DYNAMIC
 
 /area/ms13/goldman
+	faction_base = TRUE
 	house_power = FALSE
 	name = "Goldman Outpost"
 	icon_state = "goldman_outpost"
@@ -333,6 +342,7 @@
 	area_lighting = AREA_LIGHTING_DYNAMIC
 
 /area/ms13/water_baron
+	faction_base = TRUE
 	house_power = FALSE
 	name = "The Barony"
 	icon_state = "barony"
@@ -446,3 +456,7 @@
 
 /area/ms13/town/no_house_power
 	house_power = FALSE
+
+/proc/in_faction_base(atom/thing)
+	var/area/ms13/here = get_area(thing)
+	return istype(here) && here.faction_base

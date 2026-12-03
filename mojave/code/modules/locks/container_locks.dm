@@ -27,7 +27,7 @@ GLOBAL_LIST_EMPTY(pending_locked_containers)
 		assign_container_lock_group()
 
 /obj/structure/closet/proc/roll_for_roundstart_container_lock()
-	if(!(ms13_flags_1 & LOCKABLE_1))
+	if(!(ms13_flags_1 & LOCKABLE_1) || in_faction_base(src))
 		return
 	if(!prob(CONTAINER_ROUNDSTART_LOCK_CHANCE))
 		return
@@ -74,3 +74,7 @@ GLOBAL_LIST_EMPTY(pending_locked_containers)
 #undef CONTAINER_GROUP_CHANCE
 #undef CONTAINER_GROUP_RADIUS
 #undef CONTAINER_GROUP_MAX_SIZE
+
+#ifdef UNIT_TESTS
+#include "faction_locks_unit_test.dm"
+#endif

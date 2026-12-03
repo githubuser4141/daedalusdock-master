@@ -69,7 +69,7 @@ TYPEINFO_DEF(/obj/machinery/door/unpowered/ms13)
 /// or inside another structure's storage, and those need to already exist.
 #define DOOR_ROUNDSTART_LOCK_CHANCE 20
 /obj/machinery/door/unpowered/ms13/proc/roll_for_roundstart_lock()
-	if(!(ms13_flags_1 & LOCKABLE_1))
+	if(!(ms13_flags_1 & LOCKABLE_1) || in_faction_base(src))
 		return
 	if(!prob(DOOR_ROUNDSTART_LOCK_CHANCE))
 		return
