@@ -670,7 +670,11 @@ TYPEINFO_DEF(/obj/projectile)
 	damage -= amount
 	var/taken = amount * clamp(target.bullet_damage_ratio, 0, 1)
 	if(taken > 0 && target.uses_integrity && !QDELETED(target))
+		// Its stopping power already set the share; its armor mustn't cut it again.
+		target.resolving_bullet_hit = TRUE
 		target.take_damage(taken, damage_type, armor_flag, FALSE, turn(dir, 180), armor_penetration)
+		if(!QDELETED(target))
+			target.resolving_bullet_hit = FALSE
 
 /**
  * Shallow and head-on hits on hitbox atoms (walls, structures, machinery). A glancing hit on something the

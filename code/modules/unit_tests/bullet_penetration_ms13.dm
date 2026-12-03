@@ -83,3 +83,8 @@
 	before = plate.get_integrity()
 	TEST_ASSERT_EQUAL(heavy.penetrating_hit(plate, null, FALSE), BULLET_ACT_FORCE_PIERCE, "A .50 BMG did not get through light armor.")
 	TEST_ASSERT(before - plate.get_integrity() > pistol_taken, "A .45 that bounced off light armor hurt it as much as a .50 BMG that went through.")
+
+	// What a glancing or breaking round leaves in a barrier isn't cut again by its armor.
+	before = plate.get_integrity()
+	pistol.bullet_barrier_damage(plate, 10)
+	TEST_ASSERT(abs(before - plate.get_integrity() - 10 * plate.bullet_damage_ratio) < 0.01, "Armor cut the [before - plate.get_integrity()] of [10 * plate.bullet_damage_ratio] a round left in a plate it broke up on.")
