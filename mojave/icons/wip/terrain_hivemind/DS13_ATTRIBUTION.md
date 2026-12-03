@@ -8,6 +8,10 @@ unless otherwise indicated. These files are unmodified.
 - `ds13_tripod.dmi` from `deadspace/icons/necromorphs/tripod.dmi`
 - `ds13_exploder.dmi` from `deadspace/icons/necromorphs/exploder/exploder.dmi`
 - `ds13_hunter.dmi` from `deadspace/icons/necromorphs/hunter.dmi`
+- `ds13_brute.dmi` from `deadspace/icons/necromorphs/brute.dmi` (revision `4c8813536f72a1e2efafb661b62821bb62a5a514`)
+- `ds13_corruption64.dmi` from `deadspace/icons/effects/corruption64.dmi` (same revision)
+- `ds13_corruption48x48.dmi` from `deadspace/icons/effects/corruption48x48.dmi` (same revision)
+- `ds13_lurker_malo.dmi` from `deadspace/icons/necromorphs/lurker/lurker_malo.dmi` (same revision)
 
 `marker_giant.dmi` came from the same project's `deadspace/icons/obj/marker_giant.dmi` on `master`, last changed
 in revision `d4281eb4ede2ea424ba763d31277e94d00a787b4` (blob `e34f019fca3d316c3f538f47be2a15f6260a9849`), under

@@ -793,15 +793,15 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	trap_icon_state = "snare"
 	turret_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption_structures.dmi'
 	turret_icon_state = "cyst-full"
-	spawner_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption_structures.dmi'
+	spawner_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption64.dmi'
 	spawner_icon_state = "nest"
-	converter_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption_structures.dmi'
-	converter_icon_state = "nest"
+	converter_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption48x48.dmi'
+	converter_icon_state = "whole"
 	unit_appearances = list(
 		MS13_HIVE_ROLE_SCOUT = list("name" = "necromorph swarmer", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_swarmer.dmi', "state" = "swarmer1"),
 		MS13_HIVE_ROLE_SOLDIER = list("name" = "necromorph slasher", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_slasher.dmi', "state" = "preview", "pixel_x" = -8, "pixel_y" = -8),
-		MS13_HIVE_ROLE_RANGED = list("name" = "necromorph lurker", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_lurker.dmi', "state" = "preview", "pixel_x" = -16, "pixel_y" = -8),
-		MS13_HIVE_ROLE_HEAVY = list("name" = "necromorph brute", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_necromorphs_64.dmi', "state" = "brute", "pixel_x" = -16, "pixel_y" = -16),
+		MS13_HIVE_ROLE_RANGED = list("name" = "necromorph lurker", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_lurker_malo.dmi', "state" = "example", "pixel_x" = -19, "pixel_y" = -8),
+		MS13_HIVE_ROLE_HEAVY = list("name" = "necromorph brute", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_brute.dmi', "state" = "preview", "pixel_x" = -16, "pixel_y" = -16),
 		MS13_HIVE_ROLE_INFECTOR = list("name" = "necromorph infector", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_infector.dmi', "state" = "preview", "pixel_x" = -8, "pixel_y" = -8),
 	)
 	ranged_projectile_type = /obj/projectile/ms13_hivemind/necromorph
@@ -1175,6 +1175,10 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	shot.fire()
 	COOLDOWN_START(src, fire_cooldown, 2 SECONDS)
 
+/obj/structure/ms13_hivemind/special/proc/center_large_icon()
+	pixel_x = (world.icon_size - get_icon_width()) / 2
+	pixel_y = (world.icon_size - get_icon_height()) / 2
+
 /obj/structure/ms13_hivemind/special/spawner
 	name = "hivemind unit generator"
 	density = FALSE
@@ -1188,6 +1192,7 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	name = "[network.name] unit generator"
 	icon = network.spawner_icon
 	icon_state = network.spawner_icon_state
+	center_large_icon()
 	COOLDOWN_START(src, spawn_cooldown, network.unit_spawn_delay)
 	START_PROCESSING(SSobj, src)
 
@@ -1230,6 +1235,7 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	desc = network.converter_desc
 	icon = network.converter_icon
 	icon_state = network.converter_icon_state
+	center_large_icon()
 	START_PROCESSING(SSobj, src)
 
 /obj/structure/ms13_hivemind/special/converter/Destroy()
