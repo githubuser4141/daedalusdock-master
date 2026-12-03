@@ -446,8 +446,9 @@ GLOBAL_LIST_EMPTY(ms13_wildlife)
 		retreating = FALSE
 	var/mob/living/attacker = aggressor_ref?.resolve()
 	// It knows where the hurt came from: a line of sight, not view(), which loses an attacker standing in the dark.
-	if(can_hunt(attacker) && can_see(animal, attacker, 7))
-		if(retreating || combat_strength(animal, TRUE) < combat_strength(attacker, TRUE))
+	// Beyond normal melee awareness (7 tiles), a sniped animal still reacts by fleeing away from the shooter.
+	if(can_hunt(attacker) && ms13_can_see(animal, attacker, 12))
+		if(retreating || get_dist(animal, attacker) > 7 || combat_strength(animal, TRUE) < combat_strength(attacker, TRUE))
 			if(job == "escape" && target && get_dist(target, attacker) > get_dist(animal, attacker))
 				return
 			if(choose_patrol(TRUE, get_turf(attacker)))

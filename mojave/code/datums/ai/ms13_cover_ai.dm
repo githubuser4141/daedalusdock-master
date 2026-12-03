@@ -57,10 +57,9 @@
 /**
  * Picks somewhere near seeker that threat has a worse shot into.
  *
- * Candidates are not "every turf in range" - that would be over a hundred line-walks per decision. They're
- * the open tiles immediately around nearby dense objects. Shot quality then proves whether the object is
- * actually between the candidate and the threat. Considering all sides is what allows lateral movement;
- * selecting only the geometrical far side made every cover decision a backwards step.
+ * Candidates are open tiles in range that sit beside a dense wall or object (or any clear tile if we currently
+ * lack a firing angle). Shot quality then proves whether the obstacle is actually between the candidate and the
+ * threat. Considering all sides allows lateral movement, wall-corner peeking, and a 1-tile step back into cover.
  */
 /proc/ms13_find_cover_turf(mob/living/seeker, atom/threat, radius = 5)
 	var/turf/seeker_turf = get_turf(seeker)
@@ -71,55 +70,66 @@
 	var/current_quality = ms13_shot_quality(threat_turf, seeker_turf)
 	var/needs_firing_angle = ms13_shot_quality(seeker_turf, threat_turf, ignore_braced = TRUE) < MS13_AI_MIN_RETURN_FIRE
 	var/current_threat_distance = get_dist_manhattan(seeker_turf, threat_turf)
+	var/max_engage_distance = max(MS13_AI_ENGAGE_RANGE, get_dist(seeker_turf, threat_turf))
 	var/threat_x = SIGN(threat_turf.x - seeker_turf.x)
 	var/threat_y = SIGN(threat_turf.y - seeker_turf.y)
 	/// Candidate turf -> estimated score, path-checked best first below.
 	var/list/candidates = list()
-	var/list/checked_turfs = list()
 
-	for(var/obj/obstacle in range(radius, seeker))
-		if(!obstacle.density)
+	for(var/turf/candidate in orange(radius, seeker_turf))
+		if(candidate.density)
 			continue
-		for(var/turf/candidate in orange(1, obstacle))
-			if(candidate in checked_turfs)
-				continue
-			checked_turfs += candidate
-			if(candidate.density || candidate == seeker_turf || get_dist(seeker_turf, candidate) > radius)
-				continue
 
-			var/threat_distance = get_dist_manhattan(candidate, threat_turf)
-			var/forward_progress = ((candidate.x - seeker_turf.x) * threat_x) + ((candidate.y - seeker_turf.y) * threat_y)
-			// A Chebyshev-distance check still admitted diagonal retreat: moving one axis toward the target
-			// and the other several tiles away can leave get_dist() unchanged. Require the destination to
-			// be genuinely lateral/forward as well as no farther away in Manhattan distance.
-			if(forward_progress < 0 || threat_distance > current_threat_distance || get_dist(candidate, threat_turf) > MS13_AI_ENGAGE_RANGE)
-				continue
-			if(ms13_shot_quality(candidate, threat_turf, ignore_braced = TRUE) < MS13_AI_MIN_RETURN_FIRE)
-				continue
+		var/threat_distance = get_dist_manhattan(candidate, threat_turf)
+		var/forward_progress = ((candidate.x - seeker_turf.x) * threat_x) + ((candidate.y - seeker_turf.y) * threat_y)
+		// Allow stepping up to 1 tile back to duck behind adjacent cover, while still preventing full-scale retreat.
+		if(forward_progress < -1 || threat_distance > current_threat_distance + 1 || get_dist(candidate, threat_turf) > max_engage_distance)
+			continue
 
-			var/blocked = FALSE
-			for(var/atom/movable/thing in candidate)
-				if(thing.density && thing != seeker)
-					blocked = TRUE
+		var/blocked = FALSE
+		for(var/atom/movable/thing in candidate)
+			if(thing.density && thing != seeker)
+				blocked = TRUE
+				break
+		if(blocked)
+			continue
+
+		if(!needs_firing_angle)
+			var/has_adjacent_cover = FALSE
+			for(var/turf/neighbor in orange(1, candidate))
+				if(neighbor.density)
+					has_adjacent_cover = TRUE
 					break
-			if(blocked)
+				for(var/obj/obstacle in neighbor)
+					if(obstacle.density)
+						has_adjacent_cover = TRUE
+						break
+				if(has_adjacent_cover)
+					break
+			if(!has_adjacent_cover)
 				continue
 
-			var/candidate_quality = ms13_shot_quality(threat_turf, candidate)
-			// If our own shot is blocked, a usable firing angle is worth moving for even
-			// when it is not better defensive cover. Otherwise we shoot the obstacle forever.
-			if(!needs_firing_angle && candidate_quality > current_quality - MS13_AI_COVER_IMPROVEMENT)
-				continue
+		if(ms13_shot_quality(candidate, threat_turf, ignore_braced = TRUE) < MS13_AI_MIN_RETURN_FIRE)
+			continue
 
-			// Once a tile is meaningfully protected, prefer the shortest route: estimated by distance here.
-			candidates[candidate] = get_dist(seeker_turf, candidate) + candidate_quality
+		var/candidate_quality = ms13_shot_quality(threat_turf, candidate)
+		// If our own shot is blocked, a usable firing angle is worth moving for even
+		// when it is not better defensive cover. Otherwise we shoot the obstacle forever.
+		if(!needs_firing_angle && candidate_quality > current_quality - MS13_AI_COVER_IMPROVEMENT)
+			continue
+
+		// Once a tile is meaningfully protected, prefer the shortest route: estimated by distance here.
+		candidates[candidate] = get_dist(seeker_turf, candidate) + candidate_quality
 
 	// Prove the route before committing. Handing an unreachable destination to the movement behavior made it
 	// spend twenty failed attempts pressed against the first obstruction before it could think again. Checking
 	// best-estimate first and stopping at the first reachable one takes one path search, not one per candidate.
-	// ponytail: the first reachable candidate by estimate, not by true path length; a detour can beat it.
+	// ponytail: checks at most the top 5 candidates by estimate (not true path length) to cap sync JPS cost per tick.
 	sortTim(candidates, GLOBAL_PROC_REF(cmp_numeric_asc), associative = TRUE)
+	var/path_checks = 0
 	for(var/turf/candidate as anything in candidates)
+		if(++path_checks > 5)
+			break
 		var/list/path = SSpathfinder.jps_pathfind_now(
 			seeker,
 			candidate,
@@ -205,15 +215,17 @@
 /datum/ai_behavior/ms13_move_to_turf/perform(delta_time, datum/ai_controller/controller, cover_key, target_key)
 	. = ..()
 	var/mob/living/basic/pawn = controller.pawn
+	if(!istype(pawn))
+		return BEHAVIOR_PERFORM_FAILURE
 	var/atom/target = target_key && controller.blackboard[target_key]
-	if(target && ms13_can_see(pawn, target, MS13_AI_SIGHT_RANGE))
+	if(!QDELETED(target) && ms13_can_see(pawn, target, MS13_AI_SIGHT_RANGE))
 		pawn.RangedAttack(target)
 	// Going to look at a last known spot blocks planning, so it can't notice the enemy coming back into view by
 	// itself: it walked on into them and shoved them about instead of shooting. Seeing one ends the walk.
 	if(!target_key)
 		var/datum/targeting_strategy/targeting = GET_TARGETING_STRATEGY(controller.blackboard[BB_TARGETING_STRATEGY])
-		for(var/mob/living/candidate in view(MS13_AI_SIGHT_RANGE, pawn))
-			if(candidate != pawn && targeting?.can_attack(pawn, candidate, MS13_AI_SIGHT_RANGE))
+		for(var/mob/living/candidate in range(MS13_AI_SIGHT_RANGE, pawn))
+			if(candidate != pawn && ms13_can_see(pawn, candidate, MS13_AI_SIGHT_RANGE) && targeting?.can_attack(pawn, candidate, MS13_AI_SIGHT_RANGE))
 				controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, candidate)
 				return BEHAVIOR_PERFORM_COOLDOWN | BEHAVIOR_PERFORM_SUCCESS
 	if(get_dist(pawn, controller.current_movement_target) <= required_distance)

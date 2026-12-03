@@ -279,7 +279,7 @@
 		// MOJAVE EDIT: a diagonal's subscan (no parent) is held to the steps its diagonal has left, and no scan goes on
 		// once the goal is out of reach of the steps left, as nothing further along can get there either. Unbounded,
 		// scans ran to the first obstacle, which on open ground is the map edge.
-		if(JPS_OUT_OF_REACH(current_turf, (parent_node ? max_steps - parent_node.number_tiles : budget) - steps_taken))
+		if(max_steps && JPS_OUT_OF_REACH(current_turf, (parent_node ? max_steps - parent_node.number_tiles : budget) - steps_taken))
 			return
 
 		if(found_turfs[current_turf]) // already visited, essentially in the closed list
@@ -340,8 +340,8 @@
 			unwind_path(final_node)
 			return
 
-		var/budget = max_steps - (parent_node.number_tiles + steps_taken)
-		if(JPS_OUT_OF_REACH(current_turf, budget))
+		var/budget = max_steps ? max_steps - (parent_node.number_tiles + steps_taken) : 0
+		if(max_steps && JPS_OUT_OF_REACH(current_turf, budget))
 			return
 
 		if(found_turfs[current_turf]) // already visited, essentially in the closed list

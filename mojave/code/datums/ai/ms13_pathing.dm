@@ -13,7 +13,12 @@
 /datum/move_loop/has_target/jps/recalculate_path()
 	if(world.time < no_path_until && no_path_to == get_turf(target) && no_path_from == get_turf(moving))
 		return
-	return ..()
+	var/was_ready = COOLDOWN_FINISHED(src, repath_cooldown)
+	. = ..()
+	// start() failing synchronously (e.g. target past max_path_length or on another Z-level) never invokes
+	// on_finish_pathing(), so trigger the same backoff and fixed-turf cancel here unless we're already on target.
+	if(was_ready && !is_pathing && get_turf(moving) != get_turf(target))
+		on_finish_pathing(null)
 
 /datum/move_loop/has_target/jps/on_finish_pathing(list/path)
 	. = ..()
@@ -77,6 +82,9 @@
 		return Fail("JPS found no way round the wall within [fewest_moves + 2] moves.")
 	if(length(SSpathfinder.jps_pathfind_now(walker, goal, fewest_moves - 1, 0)))
 		return Fail("JPS returned a route longer than its budget.")
+	path = SSpathfinder.jps_pathfind_now(walker, goal, 0, 0)
+	if(!length(path) || path[length(path)] != goal)
+		return Fail("JPS with max_steps = 0 (unbounded) failed to find a valid route.")
 
 	allocate(/obj/structure/ms13_path_test_wall, locate(corner.x + 2, corner.y + height - 1, corner.z))
 	if(length(SSpathfinder.astar_pathfind_now(walker, goal, max_steps = 30, mintargetdist = 0, use_diagonals = FALSE)) || length(SSpathfinder.jps_pathfind_now(walker, goal, 30, 0)))
