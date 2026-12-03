@@ -183,7 +183,14 @@ TYPEINFO_DEF(/obj/item/organ/bone/head)
 /obj/item/bodypart/receive_damage(brute = 0, burn = 0, blocked = 0, updating_health = TRUE, required_status = null, sharpness = NONE, modifiers = DEFAULT_DAMAGE_FLAGS, obj/item/weapon_used = null)
 	if(owner?.resolving_bullet_hit && sharpness)
 		modifiers &= ~DAMAGE_CAN_FRACTURE
-	return ..(brute, burn, blocked, updating_health, required_status, sharpness, modifiers, weapon_used)
+	// With its bone and muscle both destroyed, nothing holds the limb on: the next real blow takes it off.
+	var/obj/item/organ/bone/B = get_bone_organ()
+	var/obj/item/organ/muscle/M = locate() in contained_organs
+	var/mangled = brute >= DROPLIMB_MINIMUM_DAMAGE && B && M && (B.organ_flags & M.organ_flags & ORGAN_DEAD)
+	. = ..(brute, burn, blocked, updating_health, required_status, sharpness, modifiers, weapon_used)
+	// Next tick, so a round still working through the limb doesn't lose it mid-hit.
+	if(mangled && owner)
+		addtimer(CALLBACK(src, PROC_REF(dismember), (sharpness & SHARP_EDGED) ? DROPLIMB_EDGE : DROPLIMB_BLUNT), 0)
 
 /obj/item/organ/bone/Insert(mob/living/carbon/reciever, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
@@ -214,3 +221,28 @@ TYPEINFO_DEF(/obj/item/organ/bone/head)
 				span_userdanger("Your mangled [limb_name] tears away as you're dragged across the ground!"),
 			)
 			return
+
+#ifdef UNIT_TESTS
+/datum/unit_test/ms13_mangled_limb_tears_off
+	name = "TISSUE: A Limb With Bone And Muscle Destroyed Comes Off"
+
+/datum/unit_test/ms13_mangled_limb_tears_off/Run()
+	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/bodypart/arm = H.get_bodypart(BODY_ZONE_L_ARM)
+	var/obj/item/organ/bone/B = arm.get_bone_organ()
+	var/obj/item/organ/muscle/M = locate() in arm.contained_organs
+	B.applyOrganDamage(B.maxHealth)
+	arm.receive_damage(DROPLIMB_MINIMUM_DAMAGE)
+	sleep(1)
+	if(arm.owner != H)
+		return Fail("An arm came off with only its bone destroyed.")
+	M.applyOrganDamage(M.maxHealth)
+	arm.receive_damage(DROPLIMB_MINIMUM_DAMAGE - 1)
+	sleep(1)
+	if(arm.owner != H)
+		return Fail("A graze took off a mangled arm.")
+	arm.receive_damage(DROPLIMB_MINIMUM_DAMAGE)
+	sleep(1)
+	if(arm.owner == H)
+		return Fail("A blow to an arm with its bone and muscle destroyed left it on.")
+#endif
