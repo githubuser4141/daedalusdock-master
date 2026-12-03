@@ -380,6 +380,9 @@ GLOBAL_LIST_INIT(bulletTipHardness, list(
 /// stopping power: damage scales by (power / stopping) to this power. 2 = a round with half the power needed
 /// does a quarter of the damage.
 #define MS13_BULLET_FLATTEN_FALLOFF 2
+/// The other side of that: a round that gets through leaves a hole its own size, so the less of it a barrier
+/// stopped, the less of that it takes as damage: by the stopped share to this power.
+#define MS13_BULLET_HOLE_FALLOFF 0.5
 /// Share of what a creature's hide stops that still reaches it as a blow: mid-range of the worn-armor materials'
 /// blunt_transfer (ballistic_armor.dm).
 #define MS13_BULLET_HIDE_BLUNT 0.3
@@ -566,12 +569,15 @@ TYPEINFO_DEF(/obj/projectile)
 
 /**
  * Share (0-1) of what this atom stopped of P that it takes as damage. A round that fell short of getting
- * through flattened against it, and did less the further short it fell.
+ * through flattened against it, and did less the further short it fell; one that got through did less the
+ * cleaner it went.
  */
 /atom/proc/get_bullet_damage_share(obj/projectile/P, stop_fraction)
 	. = clamp(bullet_damage_ratio, 0, 1)
 	if(stop_fraction >= 1)
 		. *= min(P.get_penetration_power() / max(get_bullet_stopping_power(P), 1), 1) ** MS13_BULLET_FLATTEN_FALLOFF
+	else
+		. *= max(stop_fraction, 0) ** MS13_BULLET_HOLE_FALLOFF
 
 /// Share of P a creature's own hide or plating (its armor) stops before the round reaches flesh. 1 or more: it never does.
 /mob/living/proc/get_bullet_hide_stop(obj/projectile/P)
@@ -664,11 +670,11 @@ TYPEINFO_DEF(/obj/projectile)
 		return def_zone
 	return prob(aimed_def_zone == BODY_ZONE_PRECISE_GROIN ? MS13_BALLISTIC_LOWER_TORSO_AIMED : MS13_BALLISTIC_LOWER_TORSO_STRAY) ? BODY_ZONE_PRECISE_GROIN : BODY_ZONE_CHEST
 
-/// target stops `amount` of this round's damage and takes its bullet_damage_ratio share of that.
+/// target stops `amount` of this round's damage and takes its share of that, as for a round it stopped.
 /obj/projectile/proc/bullet_barrier_damage(atom/target, amount)
 	amount = clamp(amount, 0, damage)
+	var/taken = amount * target.get_bullet_damage_share(src, 1)
 	damage -= amount
-	var/taken = amount * clamp(target.bullet_damage_ratio, 0, 1)
 	if(taken > 0 && target.uses_integrity && !QDELETED(target))
 		// Its stopping power already set the share; its armor mustn't cut it again.
 		target.resolving_bullet_hit = TRUE
@@ -823,7 +829,7 @@ TYPEINFO_DEF(/obj/projectile/bullet/shrapnel)
 	density = TRUE
 	anchored = TRUE
 	uses_integrity = TRUE
-	max_integrity = 5
+	max_integrity = 1 // Anything a round leaves in it breaks it.
 	armor = list(BLUNT = 0, PUNCTURE = 5, SLASH = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 /datum/unit_test/ms13_bullet_math_bugs

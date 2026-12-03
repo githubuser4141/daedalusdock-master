@@ -84,7 +84,14 @@
 	TEST_ASSERT_EQUAL(heavy.penetrating_hit(plate, null, FALSE), BULLET_ACT_FORCE_PIERCE, "A .50 BMG did not get through light armor.")
 	TEST_ASSERT(before - plate.get_integrity() > pistol_taken, "A .45 that bounced off light armor hurt it as much as a .50 BMG that went through.")
 
-	// What a glancing or breaking round leaves in a barrier isn't cut again by its armor.
+	// What a glancing or breaking round leaves in a barrier isn't cut again by its armor, only by how far short it fell.
+	var/obj/projectile/bullet/ms13/a556/rifle = ALLOCATE_BOTTOM_LEFT()
+	plate.repair_damage(plate.max_integrity)
+	var/expected = 10 * plate.get_bullet_damage_share(rifle, 1)
+	TEST_ASSERT(expected > 0 && expected < 10 * plate.bullet_damage_ratio, "A 5.56 just short of light armor did [expected] of 10 to it.")
 	before = plate.get_integrity()
-	pistol.bullet_barrier_damage(plate, 10)
-	TEST_ASSERT(abs(before - plate.get_integrity() - 10 * plate.bullet_damage_ratio) < 0.01, "Armor cut the [before - plate.get_integrity()] of [10 * plate.bullet_damage_ratio] a round left in a plate it broke up on.")
+	rifle.bullet_barrier_damage(plate, 10)
+	TEST_ASSERT(abs(before - plate.get_integrity() - expected) < 0.01, "Armor cut the [before - plate.get_integrity()] of [expected] a round left in a plate it broke up on.")
+
+	// A round that punches clean through leaves a smaller hole than one that barely made it.
+	TEST_ASSERT(plate.get_bullet_damage_share(heavy, 0.1) < plate.get_bullet_damage_share(heavy, 0.9), "A round clean through a plate did as much to it as one that barely got through.")
