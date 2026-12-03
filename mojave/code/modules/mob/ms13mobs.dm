@@ -380,38 +380,40 @@
 		src.create_storage(type = /datum/storage/backpack)
 		add_overlay("[icon_state]_bagged")
 
-#warn check bug
-
 /mob/living/simple_animal/hostile/ms13/attackby(obj/item/O, mob/user, params)
 	. = ..()
-	if(O == /obj/item/melee/baton)
-		Stun(70 -  melee_damage_upper)
+	if(.)
+		return
+	if(istype(O, /obj/item/melee/baton))
+		Stun(70 - melee_damage_upper)
+		return TRUE
 	if(is_type_in_list(O, food_type))
-		user.visible_message("<span class='notice'>[user] hand-feeds [O] to [src].</span>", "<span class='notice'>You hand-feed [O] to [src].</span>")
-		qdel(O)
-		if(do_after(user, src, 3 SECONDS))
-			if (prob(tame_chance)) //note: lack of feedback message is deliberate, keep them guessing!
-				tame = TRUE
-				tamed(user)
-			else
-				tame_chance += bonus_tame_chance
-	if(stat == CONSCIOUS && tame)
-		if(is_type_in_list(O, food_type))
-			if(hunger <= maxhunger)
+		if(!tame)
+			user.visible_message("<span class='notice'>[user] starts hand-feeding [O] to [src].</span>", "<span class='notice'>You start hand-feeding [O] to [src].</span>")
+			if(do_after(user, src, 3 SECONDS) && !QDELETED(O))
+				qdel(O)
+				if(prob(tame_chance)) //note: lack of feedback message is deliberate, keep them guessing!
+					tame = TRUE
+					tamed(user)
+				else
+					tame_chance += bonus_tame_chance
+			return TRUE
+		if(stat == CONSCIOUS)
+			if(hunger < maxhunger)
 				user.visible_message("<span class='notice'>[user] hand-feeds the [O] to [src].</span>", "<span class='notice'>You hand-feed [O] to [src].</span>")
 				hunger += 20
 				if(is_young)
 					visible_message("<span class='alertalien'>[src] adorably chews the [O].</span>")
-					qdel(O)
-				if(!has_young && !is_young && breedable == TRUE && hunger >= 150 && prob(30))
+				else if(!has_young && breedable == TRUE && hunger >= 150 && prob(30))
 					has_young = 1
 					visible_message("<span class='alertalien'>[src] hungrily consumes the [O].</span>")
-					qdel(O)
 				else
 					visible_message("<span class='alertalien'>[src] absently munches the [O].</span>")
-					qdel(O)
-			else if(hunger >= maxhunger)
+				qdel(O)
+			else
 				user.visible_message("<span class='notice'>The [src] rejects the [O] they dont seem to be hungry right now.</span>")
+			return TRUE
+	if(stat == CONSCIOUS && tame)
 		/*if(baggable == TRUE)
 			if(istype(O, /obj/item/storage/ms13/sack) && !bagged)
 				if(tame && do_after(user, src, 55))
@@ -580,8 +582,6 @@
 		src.create_storage(type = /datum/storage/backpack)
 		add_overlay("[icon_state]_bagged")
 
-#warn check for bug
-
 /mob/living/simple_animal/hostile/retaliate/ms13/Retaliate()
 	..()
 	src.visible_message("<span class='danger'>The [src] starts kicking off!</span>")
@@ -590,34 +590,36 @@
 	. = ..()
 	if(.)
 		return
-	if(O == /obj/item/melee/baton)
-		Stun(70 -  melee_damage_upper)
+	if(istype(O, /obj/item/melee/baton))
+		Stun(70 - melee_damage_upper)
+		return TRUE
 	if(is_type_in_list(O, food_type))
-		user.visible_message("<span class='notice'>[user] hand-feeds [O] to [src].</span>", "<span class='notice'>You hand-feed [O] to [src].</span>")
-		qdel(O)
-		if(do_after(user, src, 3 SECONDS))
-			if (prob(tame_chance)) //note: lack of feedback message is deliberate, keep them guessing!
-				tame = TRUE
-				tamed(user)
-			else
-				tame_chance += bonus_tame_chance
-	if(stat == CONSCIOUS && tame)
-		if(is_type_in_list(O, food_type))
-			if(hunger <= maxhunger)
+		if(!tame)
+			user.visible_message("<span class='notice'>[user] starts hand-feeding [O] to [src].</span>", "<span class='notice'>You start hand-feeding [O] to [src].</span>")
+			if(do_after(user, src, 3 SECONDS) && !QDELETED(O))
+				qdel(O)
+				if(prob(tame_chance)) //note: lack of feedback message is deliberate, keep them guessing!
+					tame = TRUE
+					tamed(user)
+				else
+					tame_chance += bonus_tame_chance
+			return TRUE
+		if(stat == CONSCIOUS)
+			if(hunger < maxhunger)
 				user.visible_message("<span class='notice'>[user] hand-feeds the [O] to [src].</span>", "<span class='notice'>You hand-feed [O] to [src].</span>")
 				hunger += 20
 				if(is_young)
 					visible_message("<span class='alertalien'>[src] adorably chews the [O].</span>")
-					qdel(O)
-				if(!has_young && !is_young && breedable == TRUE && hunger >= 150 && prob(30))
+				else if(!has_young && breedable == TRUE && hunger >= 150 && prob(30))
 					has_young = 1
 					visible_message("<span class='alertalien'>[src] hungrily consumes the [O].</span>")
-					qdel(O)
 				else
 					visible_message("<span class='alertalien'>[src] absently munches the [O].</span>")
-					qdel(O)
-			else if(hunger >= maxhunger)
+				qdel(O)
+			else
 				user.visible_message("<span class='notice'>The [src] rejects the [O] they dont seem to be hungry right now.</span>")
+			return TRUE
+	if(stat == CONSCIOUS && tame)
 		/*if(baggable == TRUE)
 			if(istype(O, /obj/item/storage/ms13/sack) && !bagged)
 				if(tame && do_after(user, src, 55))
