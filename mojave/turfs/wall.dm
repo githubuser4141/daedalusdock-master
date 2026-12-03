@@ -15,6 +15,8 @@ TYPEINFO_DEF(/turf/closed/wall/ms13)
 	icon_state = "wall-0"
 	base_icon_state = "wall"
 	smoothing_flags = SMOOTH_BITMASK
+	// DD's jen light masks are cut for its own 3/4 walls; on these they leave dark bands.
+	lighting_uses_jen = FALSE
 	// AI EDIT: the whole tile is clickable, not just opaque icon pixels - walls were falling out of the
 	// right-click menu so they could not be VV'd despite being shootable.
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
