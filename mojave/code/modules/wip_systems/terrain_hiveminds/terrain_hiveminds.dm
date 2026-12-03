@@ -64,6 +64,8 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	var/units_haul_corpses = FALSE
 	var/base_units_convert_corpses = FALSE
 	var/elite_units_convert_corpses = FALSE
+	/// `<body>-<n>` drawn over and `<body>-<n>_back` behind a host (body = `human` or an ms13animals.dmi state); corpse-born units wear their host plus one.
+	var/icon/host_graft_icon
 	var/converter_unit_enabled = TRUE
 	var/converter_unit_cost = 60
 	var/converter_unit_threshold = 24
@@ -561,6 +563,8 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	var/turf/spawn_turf = get_turf(corpse)
 	if(persistent_unit_corpses && !get_unit_spawn_turf(spawn_turf))
 		return FALSE
+	var/mutable_appearance/host_look = get_host_look(corpse)
+	var/host_name = corpse.name
 	var/completion_message = living_host ? living_conversion_message : corpse_conversion_message
 	corpse.visible_message(span_warning("[corpse] [completion_message]."))
 	play_corpse_conversion_effect(corpse, spawn_turf)
@@ -579,13 +583,53 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 			corpse.death()
 	else
 		qdel(corpse)
-	if(length(units) < max_units && birth_type && spawn_unit(birth_type, spawn_turf))
+	var/mob/living/simple_animal/hostile/ms13/terrain_hivemind/born = length(units) < max_units && birth_type && spawn_unit(birth_type, spawn_turf)
+	if(born)
+		if(host_look)
+			born.wear_host(host_look, host_name)
 		if(persistent_unit_corpses)
 			resources -= get_unit_cost(birth_type)
 		grown_from_corpses++
 		return TRUE
 	resources = min(max_resources, resources + corpse_recycling_value)
 	return TRUE
+
+/// The corpse standing up, tinted, with a graft for its body plan; null when no graft fits it.
+/datum/ms13_terrain_hivemind/proc/get_host_look(mob/living/corpse)
+	if(!host_graft_icon)
+		return
+	var/body
+	if(ishuman(corpse))
+		body = "human"
+	else if(initial(corpse.icon) == 'mojave/icons/mob/ms13animals.dmi')
+		body = initial(corpse.icon_state)
+	var/list/graft_states = icon_states(host_graft_icon)
+	var/list/options = list()
+	for(var/variant in 1 to 9)
+		if("[body]-[variant]" in graft_states)
+			options += "[body]-[variant]"
+	if(!length(options))
+		return
+	var/graft_state = pick(options)
+	var/mutable_appearance/look = new(corpse)
+	if(body != "human")
+		look.icon_state = body
+	look.transform = matrix()
+	look.pixel_x = 0
+	look.pixel_y = 0
+	look.layer = FLOAT_LAYER
+	look.plane = FLOAT_PLANE
+	look.color = "#c8968c"
+	for(var/layer_state in list(graft_state, "[graft_state]_back"))
+		var/mutable_appearance/graft = mutable_appearance(host_graft_icon, layer_state)
+		graft.pixel_x = -16
+		graft.pixel_y = -16
+		graft.appearance_flags = RESET_COLOR
+		if(layer_state == graft_state)
+			look.overlays += graft
+		else
+			look.underlays += graft
+	return look
 
 /datum/ms13_terrain_hivemind/proc/play_corpse_conversion_effect(mob/living/corpse, turf/where)
 	switch(corpse_conversion_effect)
@@ -797,6 +841,7 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	spawner_icon_state = "nest"
 	converter_icon = 'mojave/icons/wip/terrain_hivemind/ds13_corruption48x48.dmi'
 	converter_icon_state = "whole"
+	host_graft_icon = 'mojave/icons/wip/terrain_hivemind/necro_grafts.dmi'
 	unit_appearances = list(
 		MS13_HIVE_ROLE_SCOUT = list("name" = "necromorph swarmer", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_swarmer.dmi', "state" = "swarmer1"),
 		MS13_HIVE_ROLE_SOLDIER = list("name" = "necromorph slasher", "icon" = 'mojave/icons/wip/terrain_hivemind/ds13_slasher.dmi', "state" = "preview", "pixel_x" = -8, "pixel_y" = -8),
@@ -1303,6 +1348,8 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	var/roam_retarget_delay = 15 SECONDS
 	var/turf/roam_target
 	var/datum/weakref/corpse_target_ref
+	/// The corpse this unit grew from, worn instead of the role sprite.
+	var/mutable_appearance/host_look
 	var/corpse_grab_attempts = 0
 	var/corpse_route_failures = 0
 	COOLDOWN_DECLARE(roam_retarget_cooldown)
@@ -1450,6 +1497,19 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 		network.units -= src
 	network = null
 	return ..()
+
+/mob/living/simple_animal/hostile/ms13/terrain_hivemind/proc/wear_host(mutable_appearance/look, host_name)
+	host_look = look
+	icon = null
+	pixel_x = 0
+	pixel_y = 0
+	name = "necromorph [host_name]"
+	update_appearance(UPDATE_OVERLAYS)
+
+/mob/living/simple_animal/hostile/ms13/terrain_hivemind/update_overlays()
+	. = ..()
+	if(host_look)
+		. += host_look
 
 /mob/living/simple_animal/hostile/ms13/terrain_hivemind/death(gibbed, cause_of_death = "Unknown")
 	if(stat == DEAD)

@@ -1250,3 +1250,31 @@
 		if(get_turf(unit) == goal)
 			return
 	Fail("A unit didn't walk an 83 step route: it got to [unit.x],[unit.y].")
+
+/datum/unit_test/ms13_necromorph_host_grafts
+	name = "MOJAVE SUN: Necromorphs Wear Their Hosts"
+
+/datum/unit_test/ms13_necromorph_host_grafts/Run()
+	var/turf/origin = locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y + 3, run_loc_floor_bottom_left.z)
+	var/datum/ms13_terrain_hivemind/necromorph/network = new
+	allocated += network
+	network.active = TRUE
+	network.resources = 500
+	var/mob/living/carbon/human/consistent/human = allocate(/mob/living/carbon/human/consistent, get_step(origin, EAST))
+	var/mutable_appearance/human_look = network.get_host_look(human)
+	TEST_ASSERT(human_look && length(human_look.overlays) && length(human_look.underlays), "A human host gets no grafted look in front of and behind it.")
+	var/mob/living/basic/ms13/hostile_animal/wolf/wolf = allocate(/mob/living/basic/ms13/hostile_animal/wolf, origin)
+	var/wolf_name = wolf.name
+	wolf.death()
+	TEST_ASSERT(!QDELETED(wolf), "A dead wolf leaves no corpse to convert.")
+	var/list/before = network.units.Copy()
+	TEST_ASSERT(network.advance_corpse_conversion(wolf, network, 1, 1), "A wolf corpse was not converted.")
+	var/list/born = network.units - before
+	TEST_ASSERT_EQUAL(length(born), 1, "Converting a wolf did not grow exactly one unit.")
+	var/mob/living/simple_animal/hostile/ms13/terrain_hivemind/unit = born[1]
+	allocated += unit
+	TEST_ASSERT(unit.host_look && !unit.icon && unit.host_look.icon_state == "wolf", "The unit grown from a wolf does not wear the wolf.")
+	TEST_ASSERT_EQUAL(unit.name, "necromorph [wolf_name]", "The unit grown from a wolf is not named after it.")
+	var/datum/ms13_terrain_hivemind/xenomorph/other = new
+	allocated += other
+	TEST_ASSERT_NULL(other.get_host_look(human), "A hive without grafts dresses units as their hosts.")
