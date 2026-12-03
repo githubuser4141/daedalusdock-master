@@ -729,7 +729,7 @@ TYPEINFO_DEF(/obj/machinery/door/unpowered/ms13/seethrough/fence/wire/barb)
 // Sand bags
 
 TYPEINFO_DEF(/obj/structure/ms13/sandbag)
-	default_armor = list(BLUNT = 70, PUNCTURE = 80, SLASH = 70, LASER = 80, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 40, ACID = 100)
+	default_armor = list(BLUNT = 70, PUNCTURE = 70, SLASH = 70, LASER = 80, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 40, ACID = 100)
 
 /obj/structure/ms13/sandbag
 	name = "sandbag"

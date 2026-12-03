@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MS13 / DaedalusDock — Ballistics &amp; Armor Tuning Sandbox</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161922;
+    --panel2: #1c202c;
+    --border: #2a3040;
+    --text: #e4e8f0;
+    --muted: #8b95a8;
+    --accent: #58a6ff;
+    --accent-dim: #1f3b64;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+    --bad-bg: rgba(248, 81, 73, 0.16);
+    --warn-bg: rgba(210, 153, 34, 0.15);
+    --mod: #a371f7;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13px; }
+  .app { display: grid; grid-template-columns: 370px 1fr; height: 100vh; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  .sb-head { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .sb-head h1 { margin: 0 0 4px; font-size: 15px; letter-spacing: 0.2px; }
+  .sb-head .sub { font-size: 11px; color: var(--muted); }
+  .sb-actions { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--panel2); }
+  button, select, input[type="number"], input[type="text"] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; font-family: inherit; font-size: 12px;
+  }
+  button { padding: 5px 9px; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  button:hover { border-color: var(--accent); background: #1a2130; }
+  button.primary { background: var(--accent-dim); border-color: var(--accent); color: #dbeafe; font-weight: 600; }
+  button.primary:hover { background: #264c82; }
+  button.danger { border-color: #6b2626; color: #fca5a5; }
+  button.danger:hover { background: #3b1719; border-color: var(--bad); }
+
+  .mode-bar { padding: 9px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+  .mode-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mode-row label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .mode-row input[type="number"] { width: 72px; padding: 3px 6px; font-family: var(--mono); }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--border); }
+  .tab { flex: 1; padding: 8px 6px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); background: var(--panel2); font-weight: 600; }
+
+  .sb-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+  .entity-picker { display: flex; gap: 6px; margin-bottom: 10px; }
+  .entity-picker select { flex: 1; padding: 5px 7px; }
+
+  .ctrl { margin-bottom: 11px; padding: 8px 9px; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; }
+  .ctrl.modified { border-color: var(--mod); box-shadow: inset 2px 0 0 var(--mod); }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+  .ctrl-name { font-weight: 600; font-size: 12px; }
+  .ctrl-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); word-break: break-all; margin-bottom: 5px; }
+  .badge-proc { display: inline-block; padding: 1px 4px; border-radius: 3px; background: rgba(210, 153, 34, 0.2); color: #f0c36d; font-size: 9.5px; font-family: var(--mono); margin-left: 4px; }
+  .ctrl-inputs { display: flex; align-items: center; gap: 8px; }
+  .ctrl-inputs input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .ctrl-inputs input[type="number"] { width: 68px; padding: 3px 5px; font-family: var(--mono); text-align: right; }
+  .ctrl-def { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+
+  /* Main Panel */
+  .main { overflow-y: auto; padding: 16px 20px 40px; }
+  .summary-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill { padding: 6px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); font-size: 12px; }
+  .pill strong { font-family: var(--mono); }
+  .pill.bad { border-color: var(--bad); background: var(--bad-bg); color: #ffb4ae; }
+  .pill.good { border-color: var(--good); color: #8be99c; }
+  .pill.mod { border-color: var(--mod); color: #d2b6ff; }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+  .card-head { padding: 10px 14px; background: var(--panel2); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .card-head h2 { margin: 0; font-size: 13.5px; }
+  .card-head .hint { font-size: 11px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid rgba(42, 48, 64, 0.5); text-align: center; white-space: nowrap; }
+  th { background: #13161f; color: #b9c3d4; font-weight: 600; position: sticky; top: 0; }
+  td:first-child, th:first-child { text-align: left; font-family: var(--sans); font-weight: 600; background: #141822; position: sticky; left: 0; z-index: 1; }
+  td.clickable { cursor: pointer; }
+  td.clickable:hover { outline: 1px solid var(--accent); background: rgba(88, 166, 255, 0.12); }
+  td.selected { outline: 2px solid var(--accent); background: rgba(88, 166, 255, 0.18) !important; }
+  td.bug { background: var(--bad-bg) !important; color: #ffb4ae; }
+  td.bug::after { content: " !"; color: var(--bad); font-weight: 700; }
+  .subval { display: block; font-size: 10px; color: var(--muted); }
+  .st-DEAD { color: #ff7b72; font-weight: 700; }
+  .st-CRIT { color: #ffa657; font-weight: 700; }
+  .st-WOUNDED { color: #e3b341; }
+  .st-ALIVE { color: #7ee787; }
+
+  /* Inspector */
+  .inspector { padding: 12px 14px; }
+  .insp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .stat-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+  .stat-box .k { font-size: 10.5px; color: var(--muted); }
+  .stat-box .v { font-size: 15px; font-family: var(--mono); font-weight: 700; margin-top: 2px; }
+  .warn-list { margin: 8px 0 0; padding: 0 0 0 18px; color: #ffb4ae; font-size: 12px; }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 99; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; width: min(820px, 92vw); max-height: 85vh; display: flex; flex-direction: column; }
+  .modal-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-head h3 { margin: 0; font-size: 14px; }
+  .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+  .modal textarea { width: 100%; height: 420px; background: var(--bg); color: #c9d1d9; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12px; resize: vertical; }
+  .modal-foot { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <h1>MS13 Ballistics Sandbox</h1>
+      <div class="sub">1:1 port of <code>bullet_math.dm</code>, <code>bullet_penetration.dm</code> &amp; <code>human_armor.dm</code></div>
+    </div>
+    <div class="sb-actions">
+      <button class="primary" id="btnExportDM">Export Modified DM</button>
+      <button id="btnSaveJSON">Save JSON</button>
+      <button id="btnLoadJSON">Load JSON</button>
+      <button class="danger" id="btnReset">Reset Defaults</button>
+      <input type="file" id="fileInput" accept=".json" style="display:none" />
+    </div>
+    <div class="mode-bar">
+      <div class="mode-row">
+        <label><input type="radio" name="simMode" value="avg" checked /> Average (50 shots)</label>
+        <label><input type="radio" name="simMode" value="single" /> Single Shot (RNG)</label>
+      </div>
+      <div class="mode-row">
+        <label>Seed: <input type="number" id="seedInput" value="1337" step="1" /></label>
+        <button id="btnReroll">Reroll Seed</button>
+        <label title="Check whether bone shatter splinters are included (bone.dm:127)"><input type="checkbox" id="chkBoneSplinter" checked /> Bone Splinter</label>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-tab="globals">Global Formulas</div>
+      <div class="tab" data-tab="entities">Entity Stats</div>
+    </div>
+    <div class="sb-body" id="sidebarBody"></div>
+  </aside>
+
+  <main class="main">
+    <div class="summary-strip" id="summaryStrip"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>1. Direct Shots (8 tiles) — All Armor Tiers</h2>
+        <span class="hint">Click any cell to inspect organ breakdown below &bull; Red = sanity violation</span>
+      </div>
+      <div class="table-wrap" id="tblDirect"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>2. Internal Organ &amp; Energy Breakdown</h2>
+        <span class="hint" id="inspTitle">Click any cell in Table 1</span>
+      </div>
+      <div class="inspector" id="inspBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>3. Behind Cover / Barriers (8 tiles, Unarmored Target)</h2>
+        <span class="hint">Guaranteed barrier intercept (projectile_passchance = 0)</span>
+      </div>
+      <div class="table-wrap" id="tblBarriers"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>4. Behind Walls (8 tiles, Unarmored Target)</h2>
+        <span class="hint">Wood (10) &bull; Brick (25) &bull; Reinf Metal (75)</span>
+      </div>
+      <div class="table-wrap" id="tblWalls"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>5. Behind Another Human (8 tiles, Rear Target Unarmored)</h2>
+        <span class="hint">Format: rear_dmg (front_dmg)</span>
+      </div>
+      <div class="table-wrap" id="tblHumanShield"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>6. Long Range (30 tiles) — Reduced Setup</h2>
+        <span class="hint">Note: speedLossPerTile is unwired in live DM by default</span>
+      </div>
+      <div class="table-wrap" id="tblLongRange"></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Export Modified DM</h3>
+      <button id="btnCloseModal">Close</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="exportText" readonly></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="primary" id="btnCopyExport">Copy to Clipboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+// ============================================================================
+// 1. EXACT EXTRACTED LIVE DM BASELINE (IMMUTABLE)
+//    Every value below is extracted verbatim from the repository's .dm files.
+// ============================================================================
+const TIP_HARDNESS = Object.freeze({
+  BULLET_SHARP: 1.1,
+  BULLET_ROUNDED: 0.8,
+  BULLET_ULTRASHARP: 1.4,
+  BULLET_FRAGMENTED: 0.5,
+  BULLET_FLAT: 0.7,
+});
+
+const DM_BASELINE = deepFreeze({
+  globals: {
+    MS13_BULLET_STOPPING_PER_ARMOR: {
+      value: 1.75, min: 0.25, max: 5, step: 0.05, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 372, name: "MS13_BULLET_STOPPING_PER_ARMOR",
+      desc: "Penetration power stripped per 1 point of target PUNCTURE armor."
+    },
+    MS13_BULLET_HARDNESS_BASELINE: {
+      value: 50, min: 5, max: 200, step: 5, type: "int", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 350, name: "MS13_BULLET_HARDNESS_BASELINE",
+      desc: "Reference bullet PUNCTURE rating for sqrt hardness & armor velocity gate."
+    },
+    MS13_BULLET_VELOCITY_MAX: {
+      value: 3, min: 1, max: 6, step: 0.1, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 383, name: "MS13_BULLET_VELOCITY_MAX",
+      desc: "Upper clamp on get_velocity() and ceiling of armor needed_velocity gate."
+    },
+    MS13_BULLET_DEFORM: {
+      value: 60, min: 0, max: 150, step: 5, type: "int", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 251, name: "MS13_BULLET_DEFORM",
+      desc: "Integrity lost per full share of energy soaked by tissue or barriers."
+    },
+    MS13_BULLET_ORGAN_SHARE: {
+      value: 0.65, min: 0.1, max: 1.0, step: 0.05, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 380, name: "MS13_BULLET_ORGAN_SHARE",
+      desc: "Share of organ-soaked energy dealt to the organ (rest goes to limb)."
+    },
+    MS13_BULLET_OVERPEN_MIN_REMAINING: {
+      value: 10, min: 1, max: 40, step: 1, type: "int", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 365, name: "MS13_BULLET_OVERPEN_MIN_REMAINING",
+      desc: "Below this remaining damage, a bullet stops in the deepest layer."
+    },
+    MS13_WALL_BULLET_TRANSFER_MIN: {
+      value: 0.1, min: 0.01, max: 0.5, step: 0.01, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 378, name: "MS13_WALL_BULLET_TRANSFER_MIN",
+      desc: "Minimum share of bullet energy any barrier/wall always absorbs."
+    },
+    MS13_BULLET_SPLASH_SHARE: {
+      value: 0.15, min: 0, max: 0.5, step: 0.05, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 362, name: "MS13_BULLET_SPLASH_SHARE",
+      desc: "Share of an organ's damage that splashes to nearby chest organs."
+    },
+    MS13_BULLET_SPLASH_CHANCE_MULT: {
+      value: 0.6, min: 0, max: 1.5, step: 0.05, type: "float", kind: "define",
+      file: "mojave/__DEFINES/bullet_math.dm", line: 363, name: "MS13_BULLET_SPLASH_CHANCE_MULT",
+      desc: "Multiplier on nearby organ bullet_hit_chance for splash hits."
+    },
+    ARMOR_BACKFACE_MULT: {
+      value: 0.22, min: 0, max: 0.5, step: 0.01, type: "float", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 128,
+      name: "backface multiplier (0.22)",
+      desc: "Blunt backface trauma share when worn armor stops a bullet outright."
+    },
+    ARMOR_SHED_MULT: {
+      value: 0.84, min: 0.1, max: 1.0, step: 0.02, type: "float", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 133,
+      name: "armor energy shed multiplier (0.84)",
+      desc: "Fraction of armor_share stripped from remaining energy on punch-through."
+    },
+    ARMOR_SHARE_EXPONENT: {
+      value: 1.0, min: 1.0, max: 3.0, step: 0.1, type: "float", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 131,
+      name: "armor_share curve exponent (1.0)",
+      desc: "Exponent on armor_share before shedding energy (>1 = soft armor barely scratches strong/fast rounds)."
+    },
+    ARMOR_DEFORM_MIN_RATING: {
+      value: 20, min: 0, max: 100, step: 5, type: "int", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 136,
+      name: "worn_armor hard-plate threshold (20)",
+      desc: "Minimum worn PUNCTURE rating that deforms/tumbles overpenetrating bullets."
+    },
+    ARMOR_DEFORM_MULT: {
+      value: 85, min: 0, max: 150, step: 5, type: "int", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 137,
+      name: "armor deformation multiplier (85)",
+      desc: "Base integrity loss on hard-plate punch-through (scaled by destabilisation)."
+    },
+    WIDTH_PASS_DUMP_MULT: {
+      value: 0.4, min: 0, max: 1.0, step: 0.05, type: "float", kind: "proc_const",
+      file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", line: 150,
+      name: "bullet_width pass-through dump factor (0.4)",
+      desc: "Passive pass-through energy dump per unit of (bullet_width - 1)."
+    },
+  },
+
+  bullets: [
+    {
+      id: "c22", label: ".22 LR", file: "mojave/items/guns/projectiles/pistol-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/c22",
+      damage: 30, speed: 0.9, bullet_punc: 50, tip: "BULLET_SHARP",
+      bullet_mass: 1, bullet_width: 1.0, armor_penetration: 0
+    },
+    {
+      id: "c9mm", label: "9mm", file: "mojave/items/guns/projectiles/pistol-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/c9mm",
+      damage: 40, speed: 0.9, bullet_punc: 60, tip: "BULLET_SHARP",
+      bullet_mass: 1, bullet_width: 1.2, armor_penetration: 0
+    },
+    {
+      id: "c45", label: ".45 ACP", file: "mojave/items/guns/projectiles/pistol-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/c45",
+      damage: 50, speed: 1.1, bullet_punc: 60, tip: "BULLET_ROUNDED",
+      bullet_mass: 2, bullet_width: 1.3, armor_penetration: 0
+    },
+    {
+      id: "m44", label: ".44 Mag", file: "mojave/items/guns/projectiles/revolver-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/m44",
+      damage: 50, speed: 0.8, bullet_punc: 110, tip: "BULLET_SHARP",
+      bullet_mass: 3, bullet_width: 1.3, armor_penetration: 0
+    },
+    {
+      id: "a556", label: "5.56", file: "mojave/items/guns/projectiles/rifle-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/a556",
+      damage: 50, speed: 0.5, bullet_punc: 35, tip: "BULLET_SHARP",
+      bullet_mass: 3, bullet_width: 1.05, armor_penetration: 0
+    },
+    {
+      id: "slug", label: "Slug", file: "mojave/items/guns/projectiles/shotgun-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/slug",
+      damage: 80, speed: 0.9, bullet_punc: 75, tip: "BULLET_SHARP",
+      bullet_mass: 3, bullet_width: 1.35, armor_penetration: 0
+    },
+    {
+      id: "a308", label: ".308", file: "mojave/items/guns/projectiles/rifle-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/a308",
+      damage: 80, speed: 0.6, bullet_punc: 35, tip: "BULLET_SHARP",
+      bullet_mass: 5, bullet_width: 1.15, armor_penetration: 0
+    },
+    {
+      id: "c4570", label: ".45-70", file: "mojave/items/guns/projectiles/revolver-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/c4570",
+      damage: 80, speed: 0.7, bullet_punc: 120, tip: "BULLET_SHARP",
+      bullet_mass: 4, bullet_width: 1.3, armor_penetration: 0
+    },
+    {
+      id: "a50MG", label: ".50 BMG", file: "mojave/items/guns/projectiles/rifle-proj.dm",
+      typepath: "/obj/projectile/bullet/ms13/a50MG",
+      damage: 150, speed: 0.6, bullet_punc: 150, tip: "BULLET_SHARP",
+      bullet_mass: 8, bullet_width: 1.4, armor_penetration: 0
+    },
+  ],
+
+  armors: [
+    { id: "none", label: "Unarmored", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_NONE", subarmor_typepath: null, puncture: 0, is_pa: false, subarmor_piercing: 0, tier: 0 },
+    { id: "light", label: "Light (Kit)", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_LIGHT", subarmor_typepath: "MS13_SUBARMOR_LIGHT", puncture: 10, is_pa: false, subarmor_piercing: 0, tier: 1 },
+    { id: "leather", label: "Leather", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_LEATHER", subarmor_typepath: "MS13_SUBARMOR_LEATHER", puncture: 15, is_pa: false, subarmor_piercing: 10, tier: 2 },
+    { id: "metal", label: "Metal", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_METAL", subarmor_typepath: "MS13_SUBARMOR_METAL", puncture: 25, is_pa: false, subarmor_piercing: 20, tier: 3 },
+    { id: "combat", label: "Combat", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_COMBAT", subarmor_typepath: "MS13_SUBARMOR_COMBAT", puncture: 50, is_pa: false, subarmor_piercing: 20, tier: 4 },
+    { id: "adv_combat", label: "Adv Combat", file: "mojave/__DEFINES/armor.dm", typepath: "MS13_ARMOR_COMBAT_ADV", subarmor_typepath: "MS13_SUBARMOR_COMBAT_ADV", puncture: 85, is_pa: false, subarmor_piercing: 40, tier: 5 },
+    { id: "utility_pa", label: "Utility PA", file: "mojave/code/modules/clothing/spacesuits/power_armor_parts.dm", typepath: "/obj/item/ms13/power_armor/chest/utility", subarmor_typepath: "/obj/item/ms13/power_armor/chest/utility", puncture: 0, is_pa: true, subarmor_piercing: 40, tier: 6 },
+    { id: "t45_pa", label: "T-45 PA", file: "mojave/code/modules/clothing/spacesuits/power_armor_parts.dm", typepath: "/obj/item/ms13/power_armor/chest/t45", subarmor_typepath: "/obj/item/ms13/power_armor/chest/t45", puncture: 0, is_pa: true, subarmor_piercing: 60, tier: 7 },
+    { id: "enclave_pa", label: "Enclave PA", file: "mojave/code/modules/clothing/spacesuits/power_armor_parts.dm", typepath: "/obj/item/ms13/power_armor/chest/advanced", subarmor_typepath: "/obj/item/ms13/power_armor/chest/advanced", puncture: 0, is_pa: true, subarmor_piercing: 75, tier: 8 },
+  ],
+
+  barriers: [
+    { id: "pallet", label: "Light (Pallet)", file: "mojave/structures/decorative.dm", typepath: "/obj/structure/ms13/pallet/stack", puncture: 15, bullet_damage_ratio: 1.0, tier: 1 },
+    { id: "sandbag", label: "Medium (Sandbag)", file: "mojave/structures/obstacles.dm", typepath: "/obj/structure/ms13/sandbag", puncture: 70, bullet_damage_ratio: 1.0, tier: 2 },
+    { id: "brickstack", label: "Heavy (Brickstack)", file: "mojave/structures/decorative.dm", typepath: "/obj/structure/ms13/brickstack", puncture: 40, bullet_damage_ratio: 1.0, tier: 3 },
+    { id: "concrete", label: "Reinforced (Concrete)", file: "mojave/structures/obstacles.dm", typepath: "/obj/structure/ms13/road_barrier/concrete", puncture: 75, bullet_damage_ratio: 1.0, tier: 4 },
+  ],
+
+  walls: [
+    { id: "wood", label: "Weak (Wood)", file: "mojave/turfs/wall.dm", typepath: "/turf/closed/wall/ms13/wood", puncture: 10, bullet_damage_ratio: 1.0, tier: 1 },
+    { id: "brick", label: "Medium (Brick)", file: "mojave/turfs/wall.dm", typepath: "/turf/closed/wall/ms13/brick", puncture: 25, bullet_damage_ratio: 0.7, tier: 2 },
+    { id: "reinf_metal", label: "Strong (Reinf Metal)", file: "mojave/turfs/wall.dm", typepath: "/turf/closed/wall/ms13/metal/reinforced", puncture: 75, bullet_damage_ratio: 0.2, tier: 3 },
+  ],
+
+  anatomy: {
+    chest_soft_tissue_armor: {
+      label: "Chest soft_tissue_armor", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm",
+      typepath: "/obj/item/bodypart/chest", varname: "soft_tissue_armor",
+      value: 18, min: 1, max: 60, step: 1, type: "int"
+    },
+    organs: [
+      { id: "muscle", label: "Chest Muscle", file: "mojave/code/modules/surgery/organs/muscle.dm", typepath: "/obj/item/organ/muscle", puncture: 24, hit_chance: 80, depth: 1, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "ribcage", label: "Ribcage (Bone)", file: "mojave/code/modules/surgery/organs/bone.dm", typepath: "/obj/item/organ/bone", puncture: 38, hit_chance: 35, depth: 2, maxHealth: 50, is_bone: true, is_vessel: false },
+      { id: "l_plexus", label: "Left Brachial Plexus", file: "mojave/code/modules/surgery/organs/nerve.dm", typepath: "/obj/item/organ/nerve/plexus/left", puncture: 6, hit_chance: 15, depth: 2, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "r_plexus", label: "Right Brachial Plexus", file: "mojave/code/modules/surgery/organs/nerve.dm", typepath: "/obj/item/organ/nerve/plexus/right", puncture: 6, hit_chance: 15, depth: 2, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "lungs", label: "Lungs", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", typepath: "/obj/item/organ/lungs", puncture: 10, hit_chance: 50, depth: 3, maxHealth: 50, is_bone: false, is_vessel: false },
+      { id: "heart", label: "Heart", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", typepath: "/obj/item/organ/heart", puncture: 28, hit_chance: 15, depth: 3, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "liver", label: "Liver", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", typepath: "/obj/item/organ/liver", puncture: 30, hit_chance: 15, depth: 3, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "stomach", label: "Stomach", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", typepath: "/obj/item/organ/stomach", puncture: 20, hit_chance: 15, depth: 3, maxHealth: 40, is_bone: false, is_vessel: false },
+      { id: "kidneys", label: "Kidneys", file: "mojave/code/modules/mob/living/carbon/human/bullet_penetration.dm", typepath: "/obj/item/organ/kidneys", puncture: 28, hit_chance: 8, depth: 3, maxHealth: 30, is_bone: false, is_vessel: false },
+      { id: "aorta", label: "Aorta (Vessel)", file: "mojave/code/modules/surgery/organs/vessel.dm", typepath: "/obj/item/organ/vessel/chest", puncture: 12, hit_chance: 8, depth: 3, maxHealth: 20, is_bone: false, is_vessel: true },
+      { id: "spine", label: "Spinal Cord", file: "mojave/code/modules/surgery/organs/nerve.dm", typepath: "/obj/item/organ/nerve/spine", puncture: 38, hit_chance: 14, depth: 3, maxHealth: 20, is_bone: false, is_vessel: false },
+    ],
+  },
+});
+
+function deepFreeze(obj) {
+  Object.freeze(obj);
+  for (const k of Object.keys(obj)) {
+    if (obj[k] && typeof obj[k] === "object" && !Object.isFrozen(obj[k])) deepFreeze(obj[k]);
+  }
+  return obj;
+}
+function cloneState(obj) { return JSON.parse(JSON.stringify(obj)); }
+function cleanNum(v, step) {
+  if (step >= 1) return Math.round(v);
+  const prec = Math.max(0, Math.ceil(-Math.log10(step)));
+  return Number((Math.round(v / step) * step).toFixed(prec));
+}
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+// Seeded PRNG (Mulberry32) so Fixed Seed is 100% deterministic
+function makeRng(seed) {
+  let a = (seed >>> 0) || 1;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ============================================================================
+// 2. 1:1 PORT OF DM BALLISTICS ENGINE (LOCKED DETERMINISTIC RULES)
+// ============================================================================
+function G(state, key) { return state.globals[key].value; }
+
+function createProjectile(bDef) {
+  return {
+    def: bDef,
+    damage: bDef.damage,
+    initial_damage: bDef.damage,
+    speed: bDef.speed,
+    bullet_punc: bDef.bullet_punc,
+    tip: bDef.tip,
+    bullet_mass: bDef.bullet_mass,
+    bullet_width: bDef.bullet_width,
+    armor_penetration: bDef.armor_penetration,
+    integrity: 100,
+    max_integrity: 100,
+  };
+}
+
+function getVelocity(state, P) {
+  return clamp(1.0 / Math.max(P.speed, 0.1), 0.3, G(state, "MS13_BULLET_VELOCITY_MAX"));
+}
+
+function getOwnHardnessRatio(state, P) {
+  const tipH = TIP_HARDNESS[P.tip] || 1.0;
+  const base = Math.max(1, G(state, "MS13_BULLET_HARDNESS_BASELINE"));
+  const ratingH = clamp(Math.sqrt(P.bullet_punc / base), 0.5, 2.7);
+  const intRatio = P.integrity / P.max_integrity;
+  return clamp(tipH * ratingH * intRatio, 0.5, 2.7);
+}
+
+function getPenetrationPower(state, P) {
+  return P.damage * getVelocity(state, P) * getOwnHardnessRatio(state, P);
+}
+
+function getDestabilisationFactor(state, P) {
+  return clamp(getVelocity(state, P) / Math.max(P.bullet_mass, 1), 0.15, 1.5);
+}
+
+function armorStoppingPower(state, rating, P) {
+  rating = Math.max(rating, 0);
+  let stop = rating * G(state, "MS13_BULLET_STOPPING_PER_ARMOR");
+  if (!P || !rating) return stop;
+  const base = Math.max(1, G(state, "MS13_BULLET_HARDNESS_BASELINE"));
+  const neededVel = G(state, "MS13_BULLET_VELOCITY_MAX") * rating / (rating + base);
+  const vel = getVelocity(state, P);
+  if (vel < neededVel) {
+    stop *= Math.pow(neededVel / vel, 2);
+  }
+  return stop;
+}
+
+function hitBarrier(state, P, barrier) {
+  if (P.damage <= 0) return { stopped: true, barrier_dmg: 0 };
+  const origDmg = P.damage;
+  const stopPow = armorStoppingPower(state, barrier.puncture, P);
+  const minAbs = G(state, "MS13_WALL_BULLET_TRANSFER_MIN");
+  let stopFrac = clamp(Math.max(minAbs, stopPow / Math.max(getPenetrationPower(state, P), 1)), 0, 1);
+  if (origDmg * (1 - stopFrac) < G(state, "MS13_BULLET_OVERPEN_MIN_REMAINING")) {
+    stopFrac = 1;
+  }
+  const barrierDmg = origDmg * stopFrac * barrier.bullet_damage_ratio;
+  if (stopFrac >= 1) {
+    P.damage = 0;
+    return { stopped: true, barrier_dmg: barrierDmg };
+  }
+  P.damage = origDmg * (1 - stopFrac);
+  const deform = Math.min(G(state, "MS13_BULLET_DEFORM") * stopFrac * getDestabilisationFactor(state, P), P.integrity - 5);
+  if (deform > 0) P.integrity = Math.max(1, P.integrity - deform);
+  return { stopped: false, barrier_dmg: barrierDmg };
+}
+
+function hitHuman(state, P, armor, rng, enableBoneSplinter) {
+  const startDmg = P.damage;
+  if (startDmg <= 0) {
+    return { limb: 0, organ: 0, total: 0, bullet_spent: 0, remaining: 0, armor_shed: 0, organs: {}, status: "ALIVE", energy_violation: false };
+  }
+
+  // Power armor check (human_armor.dm:12-39): intercepts if incoming_ap < zone_subarmor!
+  if (armor.is_pa) {
+    if (P.armor_penetration < armor.subarmor_piercing) {
+      P.damage = 0;
+      return {
+        limb: 0, organ: 0, total: 0, bullet_spent: 0, remaining: 0, armor_shed: startDmg,
+        organs: {}, status: "ALIVE", energy_violation: false, pa_stopped: true
+      };
+    }
+  }
+
+  let remaining = startDmg;
+  let wound = 0;
+  let armorShed = 0;
+  const organDamage = {};
+
+  // 1. Outer layer: worn clothing armor (sandbox candidate: PUNCTURE = thickness, subarmor = material quality)
+  if (!armor.is_pa && armor.puncture > 0) {
+    const power = getPenetrationPower(state, P);
+    const sub = Math.max(armor.subarmor_piercing || 0, 0);
+    let armorStop = armor.puncture * G(state, "MS13_BULLET_STOPPING_PER_ARMOR") * (0.75 + sub * 0.0125);
+    const base = Math.max(1, G(state, "MS13_BULLET_HARDNESS_BASELINE"));
+    const neededVel = G(state, "MS13_BULLET_VELOCITY_MAX") * sub / (sub + base);
+    const vel = getVelocity(state, P);
+    if (vel < neededVel) {
+      armorStop *= Math.pow(neededVel / vel, 2);
+    } else if (vel > neededVel && sub < 35) {
+      const softness = 1 - sub / 35;
+      armorStop /= (1 + (vel - neededVel) * softness);
+    }
+    const armorShare = Math.min(1, armorStop / Math.max(power, 1));
+    if (armorShare >= 1) {
+      const backface = remaining * G(state, "ARMOR_BACKFACE_MULT") * Math.sqrt(power / Math.max(armorStop, 1));
+      P.damage = 0;
+      return {
+        limb: backface, organ: 0, total: backface, bullet_spent: backface,
+        remaining: 0, armor_shed: startDmg - backface, organs: {},
+        status: backface >= 60 ? "WOUNDED" : "ALIVE",
+        energy_violation: backface > startDmg + 0.05
+      };
+    }
+    const shareExp = G(state, "ARMOR_SHARE_EXPONENT");
+    const newRem = remaining * (1 - Math.pow(armorShare, shareExp) * G(state, "ARMOR_SHED_MULT"));
+    armorShed = remaining - newRem;
+    remaining = newRem;
+    if (armor.puncture >= G(state, "ARMOR_DEFORM_MIN_RATING")) {
+      const armorDeform = Math.min(G(state, "ARMOR_DEFORM_MULT") * armorShare * getDestabilisationFactor(state, P), P.integrity - 5);
+      if (armorDeform > 0) P.integrity = Math.max(1, P.integrity - armorDeform);
+    }
+  }
+
+  // 2. Roll crossed chest organs (sorted shallow -> deep, shuffled within same depth)
+  const organs = state.anatomy.organs;
+  const crossed = [];
+  for (const O of organs) {
+    if (rng() * 100 < O.hit_chance) crossed.push(O);
+  }
+  for (let i = crossed.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [crossed[i], crossed[j]] = [crossed[j], crossed[i]];
+  }
+  crossed.sort((a, b) => a.depth - b.depth);
+
+  // 3. bullet_width passive pass-through dump (bullet_penetration.dm:146-153)
+  const width = Math.max(P.bullet_width, 0.5);
+  if (width > 1 && remaining > 0) {
+    const passDump = remaining * clamp((width - 1) * G(state, "WIDTH_PASS_DUMP_MULT"), 0, 0.35);
+    remaining -= passDump;
+    wound += passDump;
+  }
+
+  // 4. Walk soft tissue + crossed organs
+  const organShare = G(state, "MS13_BULLET_ORGAN_SHARE");
+  const layers = [{ is_organ: false, puncture: state.anatomy.chest_soft_tissue_armor.value }, ...crossed.map(o => ({ is_organ: true, org: o, puncture: o.puncture }))];
+  let deepest = layers[0];
+
+  for (const layer of layers) {
+    const stop = armorStoppingPower(state, layer.puncture, P) * width;
+    const share = stop / Math.max(stop + remaining * getVelocity(state, P) * getOwnHardnessRatio(state, P), 1);
+    const soaked = remaining * share;
+    remaining -= soaked;
+    if (layer.is_organ) {
+      organDamage[layer.org.id] = (organDamage[layer.org.id] || 0) + soaked * organShare;
+      wound += soaked * (1 - organShare);
+    } else {
+      wound += soaked;
+    }
+    deepest = layer;
+    const deform = Math.min(G(state, "MS13_BULLET_DEFORM") * share, P.integrity - 1);
+    if (deform > 0) P.integrity = Math.max(1, P.integrity - deform);
+  }
+
+  if (remaining < G(state, "MS13_BULLET_OVERPEN_MIN_REMAINING")) {
+    if (deepest.is_organ) {
+      organDamage[deepest.org.id] = (organDamage[deepest.org.id] || 0) + remaining * organShare;
+      wound += remaining * (1 - organShare);
+    } else {
+      wound += remaining;
+    }
+    remaining = 0;
+  }
+
+  // 5. Organ splash (bullet_penetration.dm:187-199) — strictly energy-conserving
+  const finalOrgans = {};
+  const onPathSet = new Set(crossed.map(o => o.id));
+  const splashShare = G(state, "MS13_BULLET_SPLASH_SHARE");
+  const splashMult = G(state, "MS13_BULLET_SPLASH_CHANCE_MULT");
+  for (const oid of Object.keys(organDamage)) {
+    const amt = organDamage[oid];
+    let left = amt;
+    for (const O of organs) {
+      if (onPathSet.has(O.id)) continue;
+      if (rng() * 100 >= O.hit_chance * splashMult) continue;
+      const sp = Math.min(left, amt * splashShare);
+      if (sp <= 0) break;
+      finalOrgans[O.id] = (finalOrgans[O.id] || 0) + sp;
+      left -= sp;
+    }
+    finalOrgans[oid] = (finalOrgans[oid] || 0) + left;
+  }
+
+  let bulletOrganTotal = 0;
+  for (const k of Object.keys(finalOrgans)) bulletOrganTotal += finalOrgans[k];
+  const bulletSpent = wound + bulletOrganTotal;
+  const energyViolation = (bulletSpent + armorShed + remaining) > (startDmg + 0.15);
+
+  // 6. Optional bone fracture splintering (bone.dm:127-148)
+  if (enableBoneSplinter && finalOrgans.ribcage > 0) {
+    const boneMax = organs.find(o => o.id === "ribcage").maxHealth;
+    // In DD, ribcage fracture triggers if damage >= maxHealth or high brute triggers break_bones
+    if (finalOrgans.ribcage > boneMax) {
+      const excess = finalOrgans.ribcage - boneMax;
+      finalOrgans.ribcage = boneMax;
+      const neighbors = organs.filter(o => o.id !== "ribcage");
+      const count = Math.min(4, Math.ceil(excess / 5));
+      for (let i = 0; i < count; i++) {
+        const pick = neighbors[Math.floor(rng() * neighbors.length)];
+        finalOrgans[pick.id] = (finalOrgans[pick.id] || 0) + excess / count;
+      }
+    }
+  }
+
+  let organTotal = 0;
+  for (const k of Object.keys(finalOrgans)) organTotal += finalOrgans[k];
+  const total = wound + organTotal;
+
+  // Approximate 20s survivability status matching our live rig observations
+  let status = "ALIVE";
+  const heartDmg = finalOrgans.heart || 0;
+  const lungDmg = finalOrgans.lungs || 0;
+  const aortaDmg = finalOrgans.aorta || 0;
+  if (heartDmg >= 45 || total >= 100) status = "DEAD";
+  else if (total >= 80 || heartDmg >= 30 || lungDmg >= 45 || aortaDmg >= 8) status = "CRIT";
+  else if (total >= 42 || aortaDmg >= 1.5 || heartDmg >= 7 || lungDmg >= 20) status = "WOUNDED";
+
+  P.damage = remaining;
+  return {
+    limb: wound, organ: organTotal, total, bullet_spent: bulletSpent,
+    remaining, armor_shed: armorShed, organs: finalOrgans, status, energy_violation: energyViolation
+  };
+}
+
+// ============================================================================
+// 3. STATE, SIMULATION RUNNER & SANITY CHECKER
+// ============================================================================
+let state = cloneState(DM_BASELINE);
+let activeTab = "globals";
+let entityCategory = "bullets";
+let selectedEntityIdx = 0;
+let selectedCell = { armorId: "combat", bulletId: "a308" };
+
+function runScenario(fn, seedBase) {
+  const mode = document.querySelector('input[name="simMode"]:checked').value;
+  const trials = mode === "avg" ? 50 : 1;
+  const rng = makeRng(seedBase);
+  let last = null;
+  let sumLimb = 0, sumOrg = 0, sumTot = 0, sumRem = 0, sumShed = 0, sumRear = 0, sumFront = 0;
+  const orgSums = {};
+  const statusRank = { ALIVE: 0, WOUNDED: 1, CRIT: 2, DEAD: 3 };
+  let worstStatus = "ALIVE";
+  let anyEnergyViolation = false;
+  let anyPaStopped = false;
+
+  for (let t = 0; t < trials; t++) {
+    const r = fn(rng);
+    last = r;
+    sumLimb += r.limb || 0;
+    sumOrg += r.organ || 0;
+    sumTot += r.total || 0;
+    sumRem += r.remaining || 0;
+    sumShed += r.armor_shed || 0;
+    sumRear += r.rear || 0;
+    sumFront += r.front || 0;
+    if (r.status && statusRank[r.status] > statusRank[worstStatus]) worstStatus = r.status;
+    if (r.energy_violation) anyEnergyViolation = true;
+    if (r.pa_stopped) anyPaStopped = true;
+    if (r.organs) {
+      for (const k of Object.keys(r.organs)) orgSums[k] = (orgSums[k] || 0) + r.organs[k];
+    }
+  }
+  const avgOrgans = {};
+  for (const k of Object.keys(orgSums)) avgOrgans[k] = orgSums[k] / trials;
+
+  return {
+    limb: sumLimb / trials,
+    organ: sumOrg / trials,
+    total: sumTot / trials,
+    remaining: sumRem / trials,
+    armor_shed: sumShed / trials,
+    rear: sumRear / trials,
+    front: sumFront / trials,
+    organs: avgOrgans,
+    status: worstStatus,
+    energy_violation: anyEnergyViolation,
+    pa_stopped: anyPaStopped,
+    trials,
+  };
+}
+
+function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, ""); }
+
+function recomputeAll() {
+  const seed = parseInt(document.getElementById("seedInput").value, 10) || 1337;
+  const boneSplinter = document.getElementById("chkBoneSplinter").checked;
+  const bullets = state.bullets;
+  const armors = state.armors;
+
+  // 1. Direct Shots (8 tiles)
+  const direct = {};
+  const bugs = [];
+  armors.forEach((a, ai) => {
+    direct[a.id] = {};
+    bullets.forEach((b, bi) => {
+      const res = runScenario((rng) => {
+        const P = createProjectile(b);
+        return hitHuman(state, P, a, rng, boneSplinter);
+      }, seed + ai * 97 + bi * 13);
+      res.bugReasons = [];
+      if (res.energy_violation) res.bugReasons.push("Energy budget exceeded initial bullet damage");
+      if (a.is_pa && b.id === "a50MG" && res.total === 0) res.bugReasons.push("Power Armor stopped .50 BMG for 0 damage (legacy armor_penetration == 0)");
+      direct[a.id][b.id] = res;
+    });
+  });
+
+  // Sanity checks on Direct table
+  armors.forEach((a, ai) => {
+    if (ai === 0) return;
+    bullets.forEach((b) => {
+      const cur = direct[a.id][b.id];
+      const unarm = direct["none"][b.id];
+      const prev = direct[armors[ai - 1].id][b.id];
+      if (!a.is_pa && cur.total > unarm.total + 0.5) {
+        cur.bugReasons.push(`Deals more damage (${fmt(cur.total)}) than Unarmored (${fmt(unarm.total)})`);
+      }
+      if (!a.is_pa && !armors[ai - 1].is_pa && cur.total > prev.total + 0.5) {
+        cur.bugReasons.push(`Heavier tier (${a.label}: ${fmt(cur.total)}) takes more damage than lighter tier (${armors[ai - 1].label}: ${fmt(prev.total)})`);
+      }
+      if (cur.bugReasons.length) bugs.push({ table: "Direct", row: a.label, col: b.label, reasons: cur.bugReasons });
+    });
+  });
+
+  // 3. Barriers
+  const barrierRes = {};
+  state.barriers.forEach((bar, bi) => {
+    barrierRes[bar.id] = {};
+    bullets.forEach((b, ci) => {
+      const res = runScenario((rng) => {
+        const P = createProjectile(b);
+        const br = hitBarrier(state, P, bar);
+        if (br.stopped) return { total: 0, limb: 0, organ: 0, remaining: 0, armor_shed: b.damage, organs: {}, status: "ALIVE" };
+        return hitHuman(state, P, armors[0], rng, boneSplinter);
+      }, seed + 1000 + bi * 97 + ci * 13);
+      res.bugReasons = [];
+      if (res.total > direct["none"][b.id].total + 0.5) {
+        res.bugReasons.push(`Behind ${bar.label} (${fmt(res.total)}) deals more damage than Direct Unarmored (${fmt(direct["none"][b.id].total)})`);
+      }
+      if (bi > 0 && res.total > barrierRes[state.barriers[bi - 1].id][b.id].total + 0.5) {
+        res.bugReasons.push(`Heavier cover (${bar.label}: ${fmt(res.total)}) lets more damage through than lighter cover (${state.barriers[bi - 1].label}: ${fmt(barrierRes[state.barriers[bi - 1].id][b.id].total)})`);
+      }
+      if (res.bugReasons.length) bugs.push({ table: "Barriers", row: bar.label, col: b.label, reasons: res.bugReasons });
+      barrierRes[bar.id][b.id] = res;
+    });
+  });
+
+  // 4. Walls
+  const wallRes = {};
+  state.walls.forEach((w, wi) => {
+    wallRes[w.id] = {};
+    bullets.forEach((b, ci) => {
+      const res = runScenario((rng) => {
+        const P = createProjectile(b);
+        const br = hitBarrier(state, P, w);
+        if (br.stopped) return { total: 0, limb: 0, organ: 0, remaining: 0, armor_shed: b.damage, organs: {}, status: "ALIVE" };
+        return hitHuman(state, P, armors[0], rng, boneSplinter);
+      }, seed + 2000 + wi * 97 + ci * 13);
+      res.bugReasons = [];
+      if (res.total > direct["none"][b.id].total + 0.5) {
+        res.bugReasons.push(`Behind ${w.label} (${fmt(res.total)}) > Direct Unarmored (${fmt(direct["none"][b.id].total)})`);
+      }
+      if (wi > 0 && res.total > wallRes[state.walls[wi - 1].id][b.id].total + 0.5) {
+        res.bugReasons.push(`Stronger wall (${w.label}) > weaker wall (${state.walls[wi - 1].label})`);
+      }
+      if (res.bugReasons.length) bugs.push({ table: "Walls", row: w.label, col: b.label, reasons: res.bugReasons });
+      wallRes[w.id][b.id] = res;
+    });
+  });
+
+  // 5. Behind Another Human
+  const shieldArmors = ["none", "leather", "metal", "combat", "adv_combat"].map(id => armors.find(a => a.id === id));
+  const shieldRes = {};
+  shieldArmors.forEach((sa, si) => {
+    shieldRes[sa.id] = {};
+    bullets.forEach((b, ci) => {
+      const res = runScenario((rng) => {
+        const P = createProjectile(b);
+        const front = hitHuman(state, P, sa, rng, boneSplinter);
+        const rear = P.damage > 0 ? hitHuman(state, P, armors[0], rng, boneSplinter) : { total: 0 };
+        return { total: rear.total, rear: rear.total, front: front.total };
+      }, seed + 3000 + si * 97 + ci * 13);
+      shieldRes[sa.id][b.id] = res;
+    });
+  });
+
+  // 6. Long Range (30 tiles) — live DM has no per-tile speed decay wired yet
+  const lrCases = [
+    { id: "lr_leather", label: "Leather / No Cover", armor: "leather", barrier: null },
+    { id: "lr_metal", label: "Metal / No Cover", armor: "metal", barrier: null },
+    { id: "lr_combat", label: "Combat / No Cover", armor: "combat", barrier: null },
+    { id: "lr_leather_pallet", label: "Leather / Light Cover", armor: "leather", barrier: "pallet" },
+    { id: "lr_metal_sandbag", label: "Metal / Medium Cover", armor: "metal", barrier: "sandbag" },
+    { id: "lr_combat_sandbag", label: "Combat / Medium Cover", armor: "combat", barrier: "sandbag" },
+  ];
+  const lrRes = {};
+  lrCases.forEach((lc, li) => {
+    lrRes[lc.id] = {};
+    const armorObj = armors.find(a => a.id === lc.armor);
+    const barObj = lc.barrier ? state.barriers.find(x => x.id === lc.barrier) : null;
+    bullets.forEach((b, ci) => {
+      const res = runScenario((rng) => {
+        const P = createProjectile(b);
+        if (barObj) {
+          const br = hitBarrier(state, P, barObj);
+          if (br.stopped) return { total: 0 };
+        }
+        return hitHuman(state, P, armorObj, rng, boneSplinter);
+      }, seed + 4000 + li * 97 + ci * 13);
+      lrRes[lc.id][b.id] = res;
+    });
+  });
+
+  renderSummary(bugs);
+  renderDirectTable(direct);
+  renderInspector(direct);
+  renderSimpleTable("tblBarriers", state.barriers, barrierRes);
+  renderSimpleTable("tblWalls", state.walls, wallRes);
+  renderShieldTable(shieldArmors, shieldRes);
+  renderSimpleTable("tblLongRange", lrCases, lrRes);
+}
+
+// ============================================================================
+// 4. RENDERING
+// ============================================================================
+function countModified() {
+  return collectDiffs().length;
+}
+
+function renderSummary(bugs) {
+  const mods = countModified();
+  const mode = document.querySelector('input[name="simMode"]:checked').value;
+  document.getElementById("summaryStrip").innerHTML = `
+    <div class="pill ${bugs.length ? "bad" : "good"}">Sanity Violations: <strong>${bugs.length}</strong></div>
+    <div class="pill ${mods ? "mod" : ""}">Modified DM Vars: <strong>${mods}</strong></div>
+    <div class="pill">Mode: <strong>${mode === "avg" ? "50-Shot Average" : "Single Shot RNG"}</strong></div>
+  `;
+}
+
+function renderDirectTable(direct) {
+  const bullets = state.bullets;
+  let html = `<table><thead><tr><th>Armor (PUNC / Subarmor DT)</th>${bullets.map(b => `<th>${b.label}<span class="subval">${b.damage}dmg / w:${b.bullet_width}</span></th>`).join("")}</tr></thead><tbody>`;
+  for (const a of state.armors) {
+    const tag = a.is_pa ? `PA DT:${a.subarmor_piercing}` : `PUNC:${a.puncture} / DT:${a.subarmor_piercing}`;
+    html += `<tr><td>${a.label}<span class="subval">${tag}</span></td>`;
+    for (const b of bullets) {
+      const r = direct[a.id][b.id];
+      const isSel = selectedCell.armorId === a.id && selectedCell.bulletId === b.id;
+      const cls = `clickable ${r.bugReasons.length ? "bug" : ""} ${isSel ? "selected" : ""}`;
+      const title = r.bugReasons.length ? r.bugReasons.join(" | ") : "Click to inspect organs";
+      html += `<td class="${cls}" title="${escapeHtml(title)}" data-aid="${a.id}" data-bid="${b.id}">
+        <strong>${fmt(r.total)}</strong> <span class="st-${r.status}">${r.status}</span>
+        <span class="subval">${fmt(r.limb)}+${fmt(r.organ)}</span>
+      </td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody></table>`;
+  const el = document.getElementById("tblDirect");
+  el.innerHTML = html;
+  el.querySelectorAll("td.clickable").forEach(td => {
+    td.addEventListener("click", () => {
+      selectedCell = { armorId: td.dataset.aid, bulletId: td.dataset.bid };
+      renderDirectTable(direct);
+      renderInspector(direct);
+    });
+  });
+}
+
+function renderInspector(direct) {
+  const a = state.armors.find(x => x.id === selectedCell.armorId) || state.armors[0];
+  const b = state.bullets.find(x => x.id === selectedCell.bulletId) || state.bullets[0];
+  const r = direct[a.id][b.id];
+  document.getElementById("inspTitle").textContent = `${b.label} (${b.damage} dmg) -> ${a.label}`;
+
+  const orgEntries = Object.entries(r.organs).filter(([, v]) => v > 0.05).sort((x, y) => y[1] - x[1]);
+  const orgRows = orgEntries.length
+    ? `<table><thead><tr><th>Organ</th><th>Avg Damage</th><th>Max HP</th><th>% of Organ HP</th></tr></thead><tbody>` +
+      orgEntries.map(([oid, dmg]) => {
+        const o = state.anatomy.organs.find(x => x.id === oid);
+        const pct = o ? Math.round((dmg / o.maxHealth) * 100) : 0;
+        return `<tr><td>${o ? o.label : oid}</td><td>${fmt(dmg)}</td><td>${o ? o.maxHealth : "?"}</td><td>${pct}%</td></tr>`;
+      }).join("") + `</tbody></table>`
+    : `<div style="color:var(--muted);font-size:12px;">No internal organs damaged (stopped by armor or missed all organs).</div>`;
+
+  const warnHtml = r.bugReasons.length
+    ? `<ul class="warn-list">${r.bugReasons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+    : "";
+
+  document.getElementById("inspBody").innerHTML = `
+    <div class="insp-grid">
+      <div class="stat-box"><div class="k">Total Body Damage</div><div class="v">${fmt(r.total)} <span class="st-${r.status}" style="font-size:12px">${r.status}</span></div></div>
+      <div class="stat-box"><div class="k">Limb / Organ Split</div><div class="v">${fmt(r.limb)} / ${fmt(r.organ)}</div></div>
+      <div class="stat-box"><div class="k">Shed by Armor</div><div class="v">${fmt(r.armor_shed)}</div></div>
+      <div class="stat-box"><div class="k">Exited (Overpen)</div><div class="v">${fmt(r.remaining)} / ${b.damage}</div></div>
+    </div>
+    ${orgRows}
+    ${warnHtml}
+  `;
+}
+
+function renderSimpleTable(containerId, rows, resMap) {
+  const bullets = state.bullets;
+  let html = `<table><thead><tr><th>Target</th>${bullets.map(b => `<th>${b.label}</th>`).join("")}</tr></thead><tbody>`;
+  for (const row of rows) {
+    const ptag = row.puncture !== undefined ? `PUNC:${row.puncture}` : "";
+    html += `<tr><td>${row.label}${ptag ? `<span class="subval">${ptag}</span>` : ""}</td>`;
+    for (const b of bullets) {
+      const r = resMap[row.id][b.id];
+      const hasBug = r.bugReasons && r.bugReasons.length > 0;
+      const title = hasBug ? r.bugReasons.join(" | ") : "";
+      html += `<td class="${hasBug ? "bug" : ""}" title="${escapeHtml(title)}">${fmt(r.total)}</td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody></table>`;
+  document.getElementById(containerId).innerHTML = html;
+}
+
+function renderShieldTable(shieldArmors, resMap) {
+  const bullets = state.bullets;
+  let html = `<table><thead><tr><th>Front Human</th>${bullets.map(b => `<th>${b.label}</th>`).join("")}</tr></thead><tbody>`;
+  for (const sa of shieldArmors) {
+    html += `<tr><td>${sa.label} Human</td>`;
+    for (const b of bullets) {
+      const r = resMap[sa.id][b.id];
+      html += `<td><strong>${fmt(r.rear)}</strong><span class="subval">(${fmt(r.front)})</span></td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody></table>`;
+  document.getElementById("tblHumanShield").innerHTML = html;
+}
+
+// ============================================================================
+// 5. SIDEBAR CONTROLS (1:1 DM-BOUND, TYPE/STEP/BOUNDS ENFORCED)
+// ============================================================================
+function renderSidebar() {
+  const body = document.getElementById("sidebarBody");
+  if (activeTab === "globals") {
+    let html = "";
+    for (const key of Object.keys(state.globals)) {
+      const g = state.globals[key];
+      const base = DM_BASELINE.globals[key].value;
+      const isMod = g.value !== base;
+      const badge = g.kind === "proc_const" ? `<span class="badge-proc">Proc Constant</span>` : "";
+      html += `
+        <div class="ctrl ${isMod ? "modified" : ""}">
+          <div class="ctrl-top">
+            <span class="ctrl-name">${g.name}${badge}</span>
+            <span class="ctrl-def">def: ${base}</span>
+          </div>
+          <div class="ctrl-meta">${g.file}:${g.line} &mdash; ${g.desc}</div>
+          <div class="ctrl-inputs">
+            <input type="range" min="${g.min}" max="${g.max}" step="${g.step}" value="${g.value}" data-gkey="${key}" />
+            <input type="number" min="${g.min}" max="${g.max}" step="${g.step}" value="${g.value}" data-gkey="${key}" />
+          </div>
+        </div>`;
+    }
+    body.innerHTML = html;
+    body.querySelectorAll("[data-gkey]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const k = inp.dataset.gkey;
+        const g = state.globals[k];
+        const v = cleanNum(clamp(parseFloat(inp.value) || g.min, g.min, g.max), g.step);
+        g.value = v;
+        body.querySelectorAll(`[data-gkey="${k}"]`).forEach(other => { if (other !== inp) other.value = v; });
+        inp.closest(".ctrl").classList.toggle("modified", v !== DM_BASELINE.globals[k].value);
+        recomputeAll();
+      });
+    });
+    return;
+  }
+
+  // Entity Stats tab
+  const cats = [
+    ["bullets", "Bullets (9)"],
+    ["armors", "Wearable Armor (9)"],
+    ["barriers", "Cover / Barriers (4)"],
+    ["walls", "Walls (3)"],
+    ["anatomy", "Human Chest Anatomy"],
+  ];
+  const list = entityCategory === "anatomy"
+    ? [{ label: "Chest Soft Tissue" }, ...state.anatomy.organs]
+    : state[entityCategory];
+  if (selectedEntityIdx >= list.length) selectedEntityIdx = 0;
+
+  let html = `
+    <div class="entity-picker">
+      <select id="catSelect">${cats.map(([v, l]) => `<option value="${v}" ${v === entityCategory ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <select id="entSelect">${list.map((e, i) => `<option value="${i}" ${i === selectedEntityIdx ? "selected" : ""}>${e.label}</option>`).join("")}</select>
+    </div>`;
+
+  const fields = getEntityFields(entityCategory, selectedEntityIdx);
+  for (const f of fields) {
+    const isMod = f.get() !== f.base;
+    html += `
+      <div class="ctrl ${isMod ? "modified" : ""}">
+        <div class="ctrl-top">
+          <span class="ctrl-name">${f.label}</span>
+          <span class="ctrl-def">def: ${f.base}</span>
+        </div>
+        <div class="ctrl-meta">${f.file} &mdash; ${f.typepath} :: <code>${f.varname}</code></div>
+        <div class="ctrl-inputs">
+          <input type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.get()}" data-fid="${f.id}" />
+          <input type="number" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.get()}" data-fid="${f.id}" />
+        </div>
+      </div>`;
+  }
+  body.innerHTML = html;
+
+  document.getElementById("catSelect").addEventListener("change", (e) => {
+    entityCategory = e.target.value; selectedEntityIdx = 0; renderSidebar();
+  });
+  document.getElementById("entSelect").addEventListener("change", (e) => {
+    selectedEntityIdx = parseInt(e.target.value, 10); renderSidebar();
+  });
+  body.querySelectorAll("[data-fid]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const f = fields.find(x => x.id === inp.dataset.fid);
+      const v = cleanNum(clamp(parseFloat(inp.value) || 0, f.min, f.max), f.step);
+      f.set(v);
+      body.querySelectorAll(`[data-fid="${f.id}"]`).forEach(other => { if (other !== inp) other.value = v; });
+      inp.closest(".ctrl").classList.toggle("modified", v !== f.base);
+      recomputeAll();
+    });
+  });
+}
+
+function getEntityFields(cat, idx) {
+  if (cat === "bullets") {
+    const b = state.bullets[idx], base = DM_BASELINE.bullets[idx];
+    return [
+      { id: "damage", label: "damage", varname: "damage", file: b.file, typepath: b.typepath, min: 1, max: 300, step: 1, base: base.damage, get: () => b.damage, set: v => b.damage = v },
+      { id: "speed", label: "speed (lower = faster)", varname: "speed", file: b.file, typepath: b.typepath, min: 0.2, max: 1.8, step: 0.05, base: base.speed, get: () => b.speed, set: v => b.speed = v },
+      { id: "bullet_punc", label: "default_armor PUNCTURE", varname: "default_armor[PUNCTURE]", file: b.file, typepath: b.typepath, min: 10, max: 400, step: 5, base: base.bullet_punc, get: () => b.bullet_punc, set: v => b.bullet_punc = v },
+      { id: "bullet_mass", label: "bullet_mass", varname: "bullet_mass", file: b.file, typepath: b.typepath, min: 1, max: 10, step: 1, base: base.bullet_mass, get: () => b.bullet_mass, set: v => b.bullet_mass = v },
+      { id: "bullet_width", label: "bullet_width", varname: "bullet_width", file: b.file, typepath: b.typepath, min: 0.8, max: 2.0, step: 0.01, base: base.bullet_width, get: () => b.bullet_width, set: v => b.bullet_width = v },
+      { id: "armor_penetration", label: "armor_penetration (legacy)", varname: "armor_penetration", file: b.file, typepath: b.typepath, min: 0, max: 100, step: 5, base: base.armor_penetration, get: () => b.armor_penetration, set: v => b.armor_penetration = v },
+    ];
+  }
+  if (cat === "armors") {
+    const a = state.armors[idx], base = DM_BASELINE.armors[idx];
+    if (a.is_pa) {
+      return [
+        { id: "subarmor_piercing", label: "subarmor PIERCING (DT)", varname: "subarmor[PIERCING]", file: a.file, typepath: a.subarmor_typepath, min: 0, max: 100, step: 5, base: base.subarmor_piercing, get: () => a.subarmor_piercing, set: v => a.subarmor_piercing = v },
+      ];
+    }
+    const fields = [
+      { id: "puncture", label: "default_armor PUNCTURE", varname: "default_armor[PUNCTURE]", file: a.file, typepath: a.typepath, min: 0, max: 250, step: 5, base: base.puncture, get: () => a.puncture, set: v => a.puncture = v },
+    ];
+    if (a.subarmor_typepath) {
+      fields.push({ id: "subarmor_piercing", label: "subarmor PIERCING (DT)", varname: "subarmor[PIERCING]", file: a.file, typepath: a.subarmor_typepath, min: 0, max: 100, step: 5, base: base.subarmor_piercing, get: () => a.subarmor_piercing, set: v => a.subarmor_piercing = v });
+    }
+    return fields;
+  }
+  if (cat === "barriers" || cat === "walls") {
+    const o = state[cat][idx], base = DM_BASELINE[cat][idx];
+    return [
+      { id: "puncture", label: "default_armor PUNCTURE", varname: "default_armor[PUNCTURE]", file: o.file, typepath: o.typepath, min: 0, max: 250, step: 5, base: base.puncture, get: () => o.puncture, set: v => o.puncture = v },
+      { id: "bdr", label: "bullet_damage_ratio", varname: "bullet_damage_ratio", file: o.file, typepath: o.typepath, min: 0, max: 1, step: 0.05, base: base.bullet_damage_ratio, get: () => o.bullet_damage_ratio, set: v => o.bullet_damage_ratio = v },
+    ];
+  }
+  if (cat === "anatomy") {
+    if (idx === 0) {
+      const st = state.anatomy.chest_soft_tissue_armor, base = DM_BASELINE.anatomy.chest_soft_tissue_armor;
+      return [
+        { id: "soft_tissue_armor", label: "soft_tissue_armor", varname: "soft_tissue_armor", file: st.file, typepath: st.typepath, min: 1, max: 60, step: 1, base: base.value, get: () => st.value, set: v => st.value = v },
+      ];
+    }
+    const o = state.anatomy.organs[idx - 1], base = DM_BASELINE.anatomy.organs[idx - 1];
+    return [
+      { id: "puncture", label: "default_armor PUNCTURE", varname: "default_armor[PUNCTURE]", file: o.file, typepath: o.typepath, min: 0, max: 60, step: 1, base: base.puncture, get: () => o.puncture, set: v => o.puncture = v },
+      { id: "hit_chance", label: "bullet_hit_chance (%)", varname: "bullet_hit_chance", file: o.file, typepath: o.typepath, min: 0, max: 100, step: 1, base: base.hit_chance, get: () => o.hit_chance, set: v => o.hit_chance = v },
+      { id: "maxHealth", label: "maxHealth", varname: "maxHealth", file: o.file, typepath: o.typepath, min: 10, max: 150, step: 5, base: base.maxHealth, get: () => o.maxHealth, set: v => o.maxHealth = v },
+    ];
+  }
+  return [];
+}
+
+// ============================================================================
+// 6. DIFF COLLECTION & DROP-IN BYOND DM EXPORT
+// ============================================================================
+function collectDiffs() {
+  const diffs = [];
+  for (const k of Object.keys(state.globals)) {
+    const g = state.globals[k], b = DM_BASELINE.globals[k];
+    if (g.value !== b.value) {
+      diffs.push({ file: g.file, line: g.line, kind: g.kind, typepath: null, varname: k, oldVal: b.value, newVal: g.value, label: g.name });
+    }
+  }
+  state.bullets.forEach((x, i) => {
+    const b = DM_BASELINE.bullets[i];
+    for (const f of ["damage", "speed", "bullet_punc", "bullet_mass", "bullet_width", "armor_penetration"]) {
+      if (x[f] !== b[f]) diffs.push({ file: x.file, kind: f === "bullet_punc" ? "typeinfo_punc" : "var", typepath: x.typepath, varname: f === "bullet_punc" ? "PUNCTURE" : f, oldVal: b[f], newVal: x[f] });
+    }
+  });
+  state.armors.forEach((x, i) => {
+    const b = DM_BASELINE.armors[i];
+    if (!x.is_pa && x.puncture !== b.puncture) {
+      diffs.push({ file: x.file, kind: "macro_punc", typepath: x.typepath, varname: "PUNCTURE", oldVal: b.puncture, newVal: x.puncture });
+    }
+    if (x.subarmor_typepath && x.subarmor_piercing !== b.subarmor_piercing) {
+      diffs.push({
+        file: x.file,
+        kind: x.is_pa ? "subarmor_pierce" : "macro_subarmor_pierce",
+        typepath: x.subarmor_typepath,
+        varname: "PIERCING",
+        oldVal: b.subarmor_piercing,
+        newVal: x.subarmor_piercing
+      });
+    }
+  });
+  for (const cat of ["barriers", "walls"]) {
+    state[cat].forEach((x, i) => {
+      const b = DM_BASELINE[cat][i];
+      if (x.puncture !== b.puncture) diffs.push({ file: x.file, kind: "typeinfo_punc", typepath: x.typepath, varname: "PUNCTURE", oldVal: b.puncture, newVal: x.puncture });
+      if (x.bullet_damage_ratio !== b.bullet_damage_ratio) diffs.push({ file: x.file, kind: "var", typepath: x.typepath, varname: "bullet_damage_ratio", oldVal: b.bullet_damage_ratio, newVal: x.bullet_damage_ratio });
+    });
+  }
+  if (state.anatomy.chest_soft_tissue_armor.value !== DM_BASELINE.anatomy.chest_soft_tissue_armor.value) {
+    const st = state.anatomy.chest_soft_tissue_armor;
+    diffs.push({ file: st.file, kind: "var", typepath: st.typepath, varname: "soft_tissue_armor", oldVal: DM_BASELINE.anatomy.chest_soft_tissue_armor.value, newVal: st.value });
+  }
+  state.anatomy.organs.forEach((o, i) => {
+    const b = DM_BASELINE.anatomy.organs[i];
+    if (o.puncture !== b.puncture) diffs.push({ file: o.file, kind: "typeinfo_punc", typepath: o.typepath, varname: "PUNCTURE", oldVal: b.puncture, newVal: o.puncture });
+    if (o.hit_chance !== b.hit_chance) diffs.push({ file: o.file, kind: "var", typepath: o.typepath, varname: "bullet_hit_chance", oldVal: b.hit_chance, newVal: o.hit_chance });
+    if (o.maxHealth !== b.maxHealth) diffs.push({ file: o.file, kind: "var", typepath: o.typepath, varname: "maxHealth", oldVal: b.maxHealth, newVal: o.maxHealth });
+  });
+  return diffs;
+}
+
+function generateDMExport() {
+  const diffs = collectDiffs();
+  if (!diffs.length) return "// No values modified from live DM defaults.";
+  const nv = (v) => Number(Number(v).toFixed(4));
+
+  const byFile = {};
+  for (const d of diffs) {
+    (byFile[d.file] ||= []).push(d);
+  }
+  const lines = ["// ============================================================", "// Exported from ballistics_sandbox.html (modified values only)", "// ============================================================", ""];
+  for (const file of Object.keys(byFile).sort()) {
+    lines.push(`// --- ${file} ---`);
+    const fileDiffs = byFile[file];
+    const byType = {};
+    for (const d of fileDiffs) {
+      if (d.kind === "define") {
+        lines.push(`#define ${d.varname} ${nv(d.newVal)} // was ${nv(d.oldVal)} (line ${d.line})`);
+      } else if (d.kind === "proc_const") {
+        lines.push(`// [Proc Constant at ${file}:${d.line}] ${d.label}: ${nv(d.oldVal)} -> ${nv(d.newVal)}`);
+      } else if (d.kind === "macro_punc") {
+        lines.push(`// In ${d.typepath}: update PUNCTURE = ${nv(d.newVal)} (was ${nv(d.oldVal)})`);
+      } else if (d.kind === "macro_subarmor_pierce") {
+        lines.push(`// In ${d.typepath}: update PIERCING = ${nv(d.newVal)} (was ${nv(d.oldVal)})`);
+      } else {
+        (byType[d.typepath] ||= []).push(d);
+      }
+    }
+    for (const tp of Object.keys(byType)) {
+      const tdiffs = byType[tp];
+      const punc = tdiffs.find(x => x.kind === "typeinfo_punc");
+      if (punc) {
+        lines.push(`TYPEINFO_DEF(${tp})`);
+        lines.push(`\t// Update PUNCTURE = ${nv(punc.newVal)} (was ${nv(punc.oldVal)}) in default_armor`);
+      }
+      const vars = tdiffs.filter(x => x.kind === "var" || x.kind === "subarmor_pierce");
+      if (vars.length) {
+        lines.push(tp);
+        for (const v of vars) {
+          if (v.kind === "subarmor_pierce") {
+            lines.push(`\t// In subarmor: PIERCING = ${nv(v.newVal)} (was ${nv(v.oldVal)})`);
+          } else {
+            lines.push(`\t${v.varname} = ${nv(v.newVal)} // was ${nv(v.oldVal)}`);
+          }
+        }
+      }
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// ============================================================================
+// 7. EVENTS & INIT
+// ============================================================================
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    activeTab = tab.dataset.tab;
+    renderSidebar();
+  });
+});
+
+document.querySelectorAll('input[name="simMode"]').forEach(r => r.addEventListener("change", recomputeAll));
+document.getElementById("seedInput").addEventListener("input", recomputeAll);
+document.getElementById("chkBoneSplinter").addEventListener("change", recomputeAll);
+document.getElementById("btnReroll").addEventListener("click", () => {
+  document.getElementById("seedInput").value = Math.floor(Math.random() * 99999) + 1;
+  recomputeAll();
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = cloneState(DM_BASELINE);
+  renderSidebar();
+  recomputeAll();
+});
+
+document.getElementById("btnExportDM").addEventListener("click", () => {
+  document.getElementById("modalTitle").textContent = `Export Modified DM (${countModified()} changes)`;
+  document.getElementById("exportText").value = generateDMExport();
+  document.getElementById("exportModal").classList.add("open");
+});
+
+document.getElementById("btnCloseModal").addEventListener("click", () => {
+  document.getElementById("exportModal").classList.remove("open");
+});
+
+document.getElementById("btnCopyExport").addEventListener("click", () => {
+  const ta = document.getElementById("exportText");
+  ta.select();
+  navigator.clipboard?.writeText(ta.value);
+});
+
+document.getElementById("btnSaveJSON").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ballistics_sandbox_session.json";
+  a.click();
+});
+
+document.getElementById("btnLoadJSON").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && parsed.globals && parsed.bullets && parsed.armors) {
+        state = parsed;
+        renderSidebar();
+        recomputeAll();
+      }
+    } catch (err) {
+      alert("Invalid JSON session file: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+renderSidebar();
+recomputeAll();
+</script>
+</body>
+</html>

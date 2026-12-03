@@ -769,16 +769,16 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 	persistent_unit_corpses = TRUE
 	// Absolute values: health, melee bounds, structure damage, movement delay, healing/sec, biomass.
 	strain_stats = list(
-		MS13_HIVE_ROLE_SCOUT = list("health" = 35, "damage_lower" = 14, "damage_upper" = 28, "obj_damage" = 15, "move_delay" = 1, "regeneration" = 2, "cost" = 20),
-		MS13_HIVE_ROLE_SOLDIER = list("health" = 135, "damage_lower" = 30, "damage_upper" = 45, "obj_damage" = 30, "move_delay" = 3, "regeneration" = 2, "cost" = 20),
+		MS13_HIVE_ROLE_SCOUT = list("health" = 35, "damage_lower" = 20, "damage_upper" = 30, "obj_damage" = 15, "move_delay" = 1, "regeneration" = 2, "cost" = 20),
+		MS13_HIVE_ROLE_SOLDIER = list("health" = 135, "damage_lower" = 30, "damage_upper" = 45, "obj_damage" = 30, "move_delay" = 2.5, "regeneration" = 2, "cost" = 20),
 		MS13_HIVE_ROLE_RANGED = list("health" = 115, "damage_lower" = 20, "damage_upper" = 30, "obj_damage" = 20, "move_delay" = 3, "regeneration" = 2, "cost" = 45),
-		MS13_HIVE_ROLE_HEAVY = list("health" = 280, "damage_lower" = 50, "damage_upper" = 80, "obj_damage" = 90, "move_delay" = 5, "regeneration" = 2, "cost" = 90, "ram_damage" = 150),
-		MS13_HIVE_ROLE_INFECTOR = list("health" = 100, "damage_lower" = 15, "damage_upper" = 30, "obj_damage" = 20, "move_delay" = 3, "regeneration" = 2, "cost" = 60),
+		MS13_HIVE_ROLE_HEAVY = list("health" = 300, "damage_lower" = 50, "damage_upper" = 80, "obj_damage" = 90, "move_delay" = 5, "regeneration" = 2, "cost" = 90, "ram_damage" = 150),
+		MS13_HIVE_ROLE_INFECTOR = list("health" = 100, "damage_lower" = 15, "damage_upper" = 30, "obj_damage" = 20, "move_delay" = 2, "regeneration" = 2, "cost" = 60),
 		"hauler" = list("health" = 135, "damage_lower" = 20, "damage_upper" = 30, "obj_damage" = 25, "move_delay" = 3, "regeneration" = 2, "cost" = 45),
-		"climber" = list("health" = 85, "damage_lower" = 20, "damage_upper" = 30, "obj_damage" = 20, "move_delay" = 1, "regeneration" = 2, "cost" = 40),
-		"ambusher" = list("health" = 140, "damage_lower" = 25, "damage_upper" = 45, "obj_damage" = 30, "move_delay" = 2, "regeneration" = 2, "cost" = 55),
+		"climber" = list("health" = 85, "damage_lower" = 30, "damage_upper" = 40, "obj_damage" = 20, "move_delay" = 1, "regeneration" = 2, "cost" = 40),
+		"ambusher" = list("health" = 140, "damage_lower" = 35, "damage_upper" = 45, "obj_damage" = 30, "move_delay" = 2, "regeneration" = 2, "cost" = 55),
 		"siege" = list("health" = 400, "damage_lower" = 45, "damage_upper" = 90, "obj_damage" = 130, "move_delay" = 6, "regeneration" = 2, "cost" = 150, "ram_damage" = 220),
-		"regenerator" = list("health" = 275, "damage_lower" = 35, "damage_upper" = 70, "obj_damage" = 90, "move_delay" = 4, "regeneration" = 8, "cost" = 120, "ram_damage" = 120),
+		"regenerator" = list("health" = 275, "damage_lower" = 55, "damage_upper" = 70, "obj_damage" = 90, "move_delay" = 4, "regeneration" = 8, "cost" = 120, "ram_damage" = 120),
 		"suicide" = list("health" = 80, "damage_lower" = 10, "damage_upper" = 20, "obj_damage" = 25, "move_delay" = 2, "regeneration" = 2, "cost" = 70),
 	)
 	terrain_name = "necromorph corruption"
@@ -917,25 +917,25 @@ GLOBAL_LIST_EMPTY(ms13_terrain_hiveminds)
 /obj/projectile/ms13_hivemind/blob
 	name = "caustic glob"
 	icon_state = "glob_projectile"
-	damage = 22
+	damage = 30
 
 /obj/projectile/ms13_hivemind/flock
 	name = "gnesis bolt"
 	icon = 'goon/icons/mob/featherzone.dmi'
 	icon_state = "stunbolt"
-	damage = 22
+	damage = 28
 
 /obj/projectile/ms13_hivemind/necromorph
 	name = "bone spine"
 	icon = 'mojave/icons/wip/terrain_hivemind/ds13_lurker.dmi'
 	icon_state = "spine_projectile"
-	damage = 22
+	damage = 25
 
 /obj/projectile/ms13_hivemind/eris
 	name = "machine-hive glob"
 	icon = 'mojave/icons/wip/terrain_hivemind/eris_hivemind.dmi'
 	icon_state = "goo_proj"
-	damage = 22
+	damage = 28
 
 /obj/projectile/ms13_hivemind/xenomorph
 	name = "acid spit"

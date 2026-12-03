@@ -13,7 +13,7 @@
 #define MS13_BONE_SKULL_EXTERNAL_DAMAGE_MODIFIER 0.2
 
 /// Sturdier than vessel (20) or muscle (30) - bone is the hardest tissue to actually destroy.
-#define MS13_BONE_MAX_HEALTH 40
+#define MS13_BONE_MAX_HEALTH 50
 /// pick_weight() slot vs vessel (10) and muscle (15).
 #define MS13_BONE_RELATIVE_SIZE 12
 /// Scales damage bone actually takes once it's the one picked - other organs default to 0.5 (_organ.dm),

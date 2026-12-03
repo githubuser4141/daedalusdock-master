@@ -11,9 +11,9 @@
 
 /// The spinal cord, behind everything else in the chest: tougher than a limb nerve, and both legs go with it.
 #define MS13_SPINE_MAX_HEALTH 20
-#define MS13_SPINE_BULLET_HIT_CHANCE 10
+#define MS13_SPINE_BULLET_HIT_CHANCE 14
 /// Each brachial plexus, up at the shoulder; its arm goes with it.
-#define MS13_PLEXUS_BULLET_HIT_CHANCE 6
+#define MS13_PLEXUS_BULLET_HIT_CHANCE 15
 
 /// Fragile next to the rest of the limb: muscle is 30, bone 40.
 #define MS13_NERVE_MAX_HEALTH 15
