@@ -634,19 +634,24 @@
 	shutter.attack_hand(driver)
 	TEST_ASSERT(!shutter.shutters_closed && !shutter.blocks_vision, "Opening a window shutter did not restore visibility.")
 
-	// Windshield tiles keep outside light; the boxed-in rear tiles are lit only by the cabin light.
+	// Windshield tiles keep all the outside light; it fades into the boxed-in rear tiles, which never get it whole.
+	var/list/shares = front_left.vehicle.daylight_shares()
 	for(var/obj/structure/ms13_vehicle_frame/frame as anything in front_left.vehicle.frames)
-		var/sealed = front_left.vehicle.is_light_sealed(frame)
-		TEST_ASSERT_EQUAL(sealed, frame.forward_offset < 0, "Truck frame at [frame.forward_offset],[frame.right_offset] had the wrong light sealing.")
-		if(sealed)
-			TEST_ASSERT_EQUAL(frame.interior_light.alpha, 255, "A sealed truck tile did not cover the outside lightmap.")
-			TEST_ASSERT_EQUAL(frame.interior_light.blend_mode, BLEND_OVERLAY, "A sealed truck tile blended outside light in.")
-			TEST_ASSERT_EQUAL(frame.interior_light_block.alpha, 255, "A sealed truck tile let additive outside light through.")
+		var/share = shares[frame] || 0
+		if(frame.forward_offset >= 0)
+			TEST_ASSERT_EQUAL(share, 1, "Truck windshield tile at [frame.forward_offset],[frame.right_offset] was not fully daylit.")
+			continue
+		TEST_ASSERT(share < 1, "Boxed-in truck tile at [frame.forward_offset],[frame.right_offset] got the full daylight.")
+		var/list/scale = frame.interior_light.color
+		var/list/bloom_scale = frame.interior_light_block.color
+		TEST_ASSERT(scale[1] + scale[5] + scale[9] + scale[13] < 4, "A boxed-in truck tile let the whole outside lightmap in.")
+		TEST_ASSERT_EQUAL(json_encode(bloom_scale), json_encode(scale), "A boxed-in truck tile scaled additive outside light differently.")
+	var/closed_share = shares[door.parent_frame] || 0
 	door.open()
-	TEST_ASSERT(!front_left.vehicle.is_light_sealed(door.parent_frame), "An open door still sealed its tile against outside light.")
+	TEST_ASSERT_EQUAL(front_left.vehicle.daylight_shares()[door.parent_frame], 1, "An open door did not let full daylight onto its tile.")
 	TEST_ASSERT(!front_left.vehicle.is_weather_sealed(door.parent_frame), "An open door still kept the weather out.")
 	door.close()
-	TEST_ASSERT(front_left.vehicle.is_light_sealed(door.parent_frame), "Closing the door did not seal its tile again.")
+	TEST_ASSERT_EQUAL(front_left.vehicle.daylight_shares()[door.parent_frame] || 0, closed_share, "Closing the door did not shut its daylight out again.")
 
 	// Everyone in the closed-up truck is out of the weather, windshield or not.
 	var/datum/particle_weather/dust_storm/storm = new
@@ -780,13 +785,13 @@
 		TEST_ASSERT(vehicle.is_light_sealed(frame), "M113 tile [frame.forward_offset],[frame.right_offset] let outside light in.")
 	var/list/lit_colors = list()
 	for(var/obj/structure/ms13_vehicle_frame/frame as anything in vehicle.frames)
-		lit_colors[frame] = frame.interior_light.color
+		lit_colors[frame] = json_encode(frame.interior_light_add.color)
 	for(var/obj/structure/ms13_vehicle_part/interior_light/fixture in vehicle.parts)
 		fixture.on = FALSE
 	vehicle.update_interior_lighting()
 	var/darker = FALSE
 	for(var/obj/structure/ms13_vehicle_frame/frame as anything in vehicle.frames)
-		if(frame.interior_light.color != lit_colors[frame])
+		if(json_encode(frame.interior_light_add.color) != lit_colors[frame])
 			darker = TRUE
 	TEST_ASSERT(darker, "Switching off the cabin lights did not change the cabin lighting.")
 	var/obj/structure/window/ms13_vehicle_wall/solid/door/m113/ramp_door

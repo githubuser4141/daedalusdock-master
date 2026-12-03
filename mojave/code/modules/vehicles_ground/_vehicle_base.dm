@@ -203,30 +203,37 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 			continue
 		if(visible)
 			viewer.images -= frame.interior_light
+			viewer.images -= frame.interior_light_add
 			viewer.images -= frame.interior_light_block
 		else
 			viewer.images |= frame.interior_light
+			viewer.images |= frame.interior_light_add
 			viewer.images |= frame.interior_light_block
 
-/// Can outside light reach frame? False only when every exterior edge of it is closed light-proof hull.
-/// A tile with no exterior edge of its own gets light through the tiles round it, where nothing light-proof stands between.
-/datum/ms13_ground_vehicle/proc/is_light_sealed(obj/structure/ms13_vehicle_frame/frame, list/checked)
-	if(!outer_edges_closed(frame, TRUE))
-		return FALSE
-	var/list/inward = list()
-	for(var/edge_dir in GLOB.cardinals)
-		var/obj/structure/ms13_vehicle_frame/next = get_frame_at(get_step(frame, edge_dir))
-		if(!next)
-			return TRUE
-		inward[next] = edge_dir
-	LAZYINITLIST(checked)
-	checked[frame] = TRUE
-	for(var/obj/structure/ms13_vehicle_frame/next as anything in inward)
-		if(checked[next] || edge_blocks_light(frame, inward[next]) || edge_blocks_light(next, turn(inward[next], 180)))
-			continue
-		if(!is_light_sealed(next, checked))
-			return FALSE
-	return TRUE
+/// How much outside light reaches each frame, 0-1, keyed by frame (absent: none). All of it under an open top or
+/// on a tile open to the outside, fading a quarter a tile in from there, like daylight through a house's doorway.
+/datum/ms13_ground_vehicle/proc/daylight_shares()
+	. = list()
+	var/list/edge = list()
+	for(var/obj/structure/ms13_vehicle_frame/frame as anything in frames)
+		if(open_top || !outer_edges_closed(frame, TRUE))
+			.[frame] = 1
+			edge += frame
+	var/share = 1
+	while(length(edge) && (share -= 0.25) > 0)
+		var/list/next_edge = list()
+		for(var/obj/structure/ms13_vehicle_frame/frame as anything in edge)
+			for(var/edge_dir in GLOB.cardinals)
+				var/obj/structure/ms13_vehicle_frame/next = get_frame_at(get_step(frame, edge_dir))
+				if(!next || .[next] || edge_blocks_light(frame, edge_dir) || edge_blocks_light(next, turn(edge_dir, 180)))
+					continue
+				.[next] = share
+				next_edge += next
+		edge = next_edge
+
+/// Does no outside light reach frame at all?
+/datum/ms13_ground_vehicle/proc/is_light_sealed(obj/structure/ms13_vehicle_frame/frame)
+	return !daylight_shares()[frame]
 
 /datum/ms13_ground_vehicle/proc/edge_blocks_light(obj/structure/ms13_vehicle_frame/frame, edge_dir)
 	for(var/obj/structure/window/ms13_vehicle_wall/wall as anything in frame.mounted_walls)
@@ -261,30 +268,49 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 	return vehicle?.is_weather_sealed(vehicle.get_frame_at(get_turf(thing)))
 
 /**
- * Lights the cabin for the people inside. A sealed tile ignores the lightmap outside and shows only
- * ambient plus fixture light; an open tile keeps outside light and gets fixture light added on top.
+ * Lights the cabin for the people inside: outside light scaled by its daylight share, then ambient (for the share
+ * the daylight misses) plus fixture light added. Blended across tile corners, as the world's own lighting is.
  */
 /datum/ms13_ground_vehicle/proc/update_interior_lighting()
 	var/list/lit_fixtures = list()
 	for(var/obj/structure/ms13_vehicle_part/interior_light/fixture in parts)
 		if(fixture.is_lit())
 			lit_fixtures += fixture
+	var/list/shares = daylight_shares()
+	var/list/daylight = list()
+	var/list/added = list()
 	for(var/obj/structure/ms13_vehicle_frame/frame as anything in frames)
-		var/red = 0
-		var/green = 0
-		var/blue = 0
+		var/share = shares[frame] || 0
+		daylight[frame] = list(share, share, share)
+		var/ambient = interior_ambient_light * (1 - share)
+		var/list/light = list(ambient, ambient, ambient)
 		for(var/obj/structure/ms13_vehicle_part/interior_light/fixture as anything in lit_fixtures)
-			var/list/added = fixture.light_at(frame)
-			red += added[1]
-			green += added[2]
-			blue += added[3]
-		if(is_light_sealed(frame))
-			red += interior_ambient_light
-			green += interior_ambient_light
-			blue += interior_ambient_light
-			frame.set_interior_light(TRUE, red, green, blue)
-		else
-			frame.set_interior_light(FALSE, red, green, blue)
+			var/list/fixture_light = fixture.light_at(frame)
+			for(var/channel in 1 to 3)
+				light[channel] += fixture_light[channel]
+		added[frame] = light
+	for(var/obj/structure/ms13_vehicle_frame/frame as anything in frames)
+		frame.set_interior_light(corner_means(frame, daylight), corner_means(frame, added))
+
+/// Lighting color matrix for frame's tile: each corner (SW, SE, NW, NE, as lighting_object.dm orders them) the mean
+/// of values (frame -> list(r, g, b)) over the frames sharing that corner.
+/datum/ms13_ground_vehicle/proc/corner_means(obj/structure/ms13_vehicle_frame/frame, list/values)
+	. = list()
+	var/turf/home = get_turf(frame)
+	for(var/corner in list(SOUTHWEST, SOUTHEAST, NORTHWEST, NORTHEAST))
+		var/list/own = values[frame]
+		var/list/sum = own.Copy()
+		var/count = 1
+		for(var/turf/tile in list(get_step(home, corner & (NORTH|SOUTH)), get_step(home, corner & (EAST|WEST)), get_step(home, corner)))
+			var/obj/structure/ms13_vehicle_frame/other = get_frame_at(tile)
+			var/list/value = other && values[other]
+			if(!value)
+				continue
+			count++
+			for(var/channel in 1 to 3)
+				sum[channel] += value[channel]
+		. += list(sum[1] / count, sum[2] / count, sum[3] / count, 0)
+	. += list(0, 0, 0, 1)
 
 /// Engines and the configured number of intact wheels/tracks provide motive power. Losing either prevents
 /// new throttle, but does not cancel existing momentum.
@@ -846,6 +872,8 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 		if(istype(passenger, /obj/structure/chair/ms13_vehicle_seat))
 			passenger.setDir(turn(passenger.dir, seat_turn))
 	update_underneath(manifest)
+	// Corner light is laid out by compass direction, which turned with the hull.
+	update_interior_lighting()
 	alert_watchers()
 	crush_mines()
 	return TRUE
@@ -879,11 +907,12 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 	/// What add_segment() builds the rest of the footprint out of - a type that doesn't assemble itself again.
 	var/segment_type = /obj/structure/ms13_vehicle_frame
 	var/roof_hull_breached = FALSE
-	/// Lighting-plane cover shown only to occupants: replaces or adds to outside light on this tile.
+	/// Lighting-plane covers shown only to occupants: one scales outside light down to what gets in, one adds the cabin's own.
 	var/image/interior_light
+	var/image/interior_light_add
 	/// The hull panels on this frame's edges, so the checks on one tile needn't look through the whole hull's.
 	var/list/obj/structure/window/ms13_vehicle_wall/mounted_walls
-	/// Blanks the additive lighting plane here while the tile is sealed, so bright lamps outside can't bleed in.
+	/// Scales the additive (bloom) lighting plane the same way, so bright lamps outside can't bleed in.
 	var/image/interior_light_block
 	/// Position relative to the vehicle's pivot, in vehicle-local (forward, right) tiles - see
 	/// get_relative_turf(). Zero for the pivot itself.
@@ -903,35 +932,30 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 	GLOB.ms13_vehicle_roofs |= roof
 	for(var/client/viewer as anything in GLOB.clients)
 		viewer.images |= roof
-	// Above area base lighting (LIGHTING_PRIMARY_LAYER), which is what lights Mojave's outdoors.
-	interior_light = image('icons/effects/alphacolors.dmi', src, layer = LIGHTING_PRIMARY_LAYER + 5)
-	interior_light.plane = LIGHTING_PLANE
-	interior_light.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
-	interior_light.invisibility = INVISIBILITY_LIGHTING
-	interior_light.alpha = 0
-	interior_light_block = image('icons/effects/alphacolors.dmi', src, layer = LIGHTING_PRIMARY_LAYER + 5)
-	interior_light_block.plane = LIGHTING_PLANE_ADDITIVE
-	interior_light_block.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
-	interior_light_block.invisibility = INVISIBILITY_LIGHTING
-	interior_light_block.color = "#000000"
-	interior_light_block.alpha = 0
+	// Above area base lighting (LIGHTING_PRIMARY_LAYER), which is what lights Mojave's outdoors. The "light" state
+	// blends its four corner colors across the tile, as every lit turf does.
+	// Until the vehicle first lights it: outside light kept whole, nothing added.
+	interior_light = ms13_cabin_light_image(LIGHTING_PLANE, BLEND_MULTIPLY, list(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1))
+	interior_light_add = ms13_cabin_light_image(LIGHTING_PLANE, BLEND_ADD, list(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1))
+	interior_light_add.layer += 1
+	interior_light_block = ms13_cabin_light_image(LIGHTING_PLANE_ADDITIVE, BLEND_MULTIPLY, list(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1))
 
-/// sealed: the tile shows exactly this light. Otherwise the light is added to whatever reaches it from outside.
-/obj/structure/ms13_vehicle_frame/proc/set_interior_light(sealed, red, green, blue)
-	var/light_color = rgb(min(red, 1) * 255, min(green, 1) * 255, min(blue, 1) * 255)
-	if(sealed)
-		interior_light.blend_mode = BLEND_OVERLAY
-		interior_light.color = light_color
-		interior_light.alpha = 255
-		interior_light_block.alpha = 255
+/obj/structure/ms13_vehicle_frame/proc/ms13_cabin_light_image(plane, blend_mode, start_color)
+	var/image/cover = image(LIGHTING_ICON, src, "light", LIGHTING_PRIMARY_LAYER + 5)
+	cover.plane = plane
+	cover.blend_mode = blend_mode
+	cover.color = start_color
+	cover.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
+	cover.invisibility = INVISIBILITY_LIGHTING
+	return cover
+
+/// Takes corner color matrices (see corner_means()): daylight scales the light from outside, added is laid over it.
+/obj/structure/ms13_vehicle_frame/proc/set_interior_light(list/daylight, list/added)
+	if(!interior_light)
 		return
-	interior_light_block.alpha = 0
-	if(red + green + blue <= 0)
-		interior_light.alpha = 0
-		return
-	interior_light.blend_mode = BLEND_ADD
-	interior_light.color = light_color
-	interior_light.alpha = 255
+	interior_light.color = daylight
+	interior_light_block.color = daylight
+	interior_light_add.color = added
 
 /obj/structure/ms13_vehicle_frame/proc/update_roof_damage()
 	if(!roof)
@@ -968,9 +992,11 @@ GLOBAL_LIST_EMPTY(ms13_vehicle_exterior_part_images)
 			viewer.mob.clear_ms13_vehicle_interior_mask()
 		viewer.images -= roof
 		viewer.images -= interior_light
+		viewer.images -= interior_light_add
 		viewer.images -= interior_light_block
 	roof = null
 	interior_light = null
+	interior_light_add = null
 	interior_light_block = null
 	var/was_pivot = vehicle?.pivot == src
 	if(was_pivot)
