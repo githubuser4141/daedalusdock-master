@@ -90,7 +90,7 @@
 			continue
 
 		var/obj/item/bodypart/parent = I.ownerlimb
-		if(parent.bodypart_flags & BP_NO_PAIN)
+		if(!parent || (parent.bodypart_flags & BP_NO_PAIN))
 			continue
 
 		LAZYINITLIST(organ_pain_zones)

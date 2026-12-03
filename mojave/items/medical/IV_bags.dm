@@ -20,31 +20,27 @@
 	attached = null
 	. = ..()
 
+/obj/item/reagent_containers/blood/ms13/proc/rip_out()
+	if(!attached)
+		return
+	visible_message("The IV needle rips out of \the [attached], leaving an open bleeding wound!")
+	balloon_alert_to_viewers("\The IV needle rips out of \the [attached], leaving an open bleeding wound!")
+	var/list/arm_zones = shuffle(list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM))
+	var/obj/item/bodypart/chosen_limb = attached.get_bodypart(arm_zones[1]) || attached.get_bodypart(arm_zones[2]) || attached.get_bodypart(BODY_ZONE_CHEST)
+	if(chosen_limb)
+		chosen_limb.receive_damage(3, sharpness = SHARP_POINTY)
+		chosen_limb.adjustBleedStacks(2)
+	attached = null
+	icon_state = "iv_empty"
+	update_appearance()
+
 /obj/item/reagent_containers/blood/ms13/unequipped(mob/user, silent)
 	. = ..()
-	if(attached)
-		visible_message("The IV needle rips out of \the [attached], leaving an open bleeding wound!")
-		balloon_alert_to_viewers("\The IV needle rips out of \the [src], leaving an open bleeding wound!")
-		var/list/arm_zones = shuffle(list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM))
-		var/obj/item/bodypart/chosen_limb = attached.get_bodypart(arm_zones[1]) || attached.get_bodypart(arm_zones[2]) || attached.get_bodypart(BODY_ZONE_CHEST)
-		chosen_limb.receive_damage(3)
-		attached = null
-		icon_state = "iv_empty"
-		update_appearance()
+	rip_out()
 
 /obj/item/reagent_containers/blood/ms13/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
-	if(attached)
-		visible_message("The IV needle rips out of \the [attached], leaving an open bleeding wound!")
-		balloon_alert_to_viewers("\The IV needle rips out of \the [src], leaving an open bleeding wound!")
-		var/list/arm_zones = shuffle(list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM))
-		var/obj/item/bodypart/chosen_limb = attached.get_bodypart(arm_zones[1]) || attached.get_bodypart(arm_zones[2]) || attached.get_bodypart(BODY_ZONE_CHEST)
-		chosen_limb.receive_damage(3)
-		attached = null
-		icon_state = "iv_empty"
-		update_appearance()
-
-#warn Find a way to force "cutting/piercing" wounds
+	rip_out()
 
 /obj/item/reagent_containers/blood/ms13/MouseDrop(mob/living/target)
 	if(!ishuman(usr) || !usr.canUseTopic(src, USE_CLOSE) || !isliving(target))
@@ -64,14 +60,7 @@
 		return PROCESS_KILL
 
 	if(!(get_dist(src, attached) <= 1 && isturf(attached.loc)) && attached)
-		visible_message("The IV needle rips out of \the [attached], leaving an open bleeding wound!")
-		balloon_alert_to_viewers("\The IV needle rips out of \the [src], leaving an open bleeding wound!")
-		var/list/arm_zones = shuffle(list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM))
-		var/obj/item/bodypart/chosen_limb = attached.get_bodypart(arm_zones[1]) || attached.get_bodypart(arm_zones[2]) || attached.get_bodypart(BODY_ZONE_CHEST)
-		chosen_limb.receive_damage(3)
-		attached = null
-		icon_state = "iv_empty"
-		update_appearance()
+		rip_out()
 		return PROCESS_KILL
 
 	if(!reagents.total_volume)
