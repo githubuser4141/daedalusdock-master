@@ -22,7 +22,8 @@
 	var/obj/projectile/bullet/ms13/c45/slow = allocate(/obj/projectile/bullet/ms13/c45)
 	TEST_ASSERT_EQUAL(ms13_armor_stopping_power(5, slow), sheet_stop, "Sheet metal resisted a slow .45 harder than its armor says.")
 	TEST_ASSERT(ms13_armor_stopping_power(65, slow) > ms13_armor_stopping_power(65), "Armor plate resisted a slow .45 no harder than a fast round.")
-	TEST_ASSERT_EQUAL(ms13_armor_stopping_power(65, rifle), ms13_armor_stopping_power(65), "Armor plate resisted a fast rifle round harder than its armor says.")
+	var/obj/projectile/bullet/ms13/a556/fast = allocate(/obj/projectile/bullet/ms13/a556)
+	TEST_ASSERT_EQUAL(ms13_armor_stopping_power(65, fast), ms13_armor_stopping_power(65), "Armor plate resisted a fast rifle round harder than its armor says.")
 
 	var/fast_fraction = ms13_bullet_stop_fraction(log_stop, 0.1, rifle)
 	rifle.speed *= 3

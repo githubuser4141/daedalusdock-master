@@ -88,4 +88,38 @@
 			var/obj/projectile/round = allocate(round_type)
 			if(ms13_armor_stopping_power(text2num(rating), round) < round.get_penetration_power())
 				Fail("[rating] armor no longer stops [round_type]: its power is [round(round.get_penetration_power(), 0.1)].")
+
+/// AP pistol rounds get through armor a .44 can't, and land less of a blow when they don't; rounds fly at their class's speed.
+/datum/unit_test/ms13_round_classes
+	name = "BULLETS: Rounds Fit Their Class"
+
+/datum/unit_test/ms13_round_classes/Run()
+	var/obj/projectile/magnum = allocate(/obj/projectile/bullet/ms13/m44)
+	for(var/ap_type in list(/obj/projectile/bullet/ms13/c9mm/ap, /obj/projectile/bullet/ms13/c10mm/ap, /obj/projectile/bullet/ms13/c45/ap))
+		for(var/material in list(/datum/ballistic_material/fiber, /datum/ballistic_material/ballistic_steel, /datum/ballistic_material/composite))
+			var/datum/ballistic_armor/layer = new(material, BA_THICKNESS_MEDIUM)
+			var/obj/projectile/ap = allocate(ap_type)
+			if(layer.get_round_power(ap) <= layer.get_round_power(magnum))
+				Fail("[ap_type] did no better than a .44 against [material]: [layer.get_round_power(ap)] to [layer.get_round_power(magnum)].")
+			qdel(layer)
+		for(var/material in subtypesof(/datum/ballistic_material))
+			for(var/tier in BA_THICKNESS_LOW to BA_THICKNESS_EXTREME)
+				// Fresh armor for each, so the first round's wear doesn't help the second.
+				var/datum/ballistic_armor/ap_layer = new(material, tier)
+				var/datum/ballistic_armor/magnum_layer = new(material, tier)
+				var/ap_blow = ap_layer.resolve(allocate(ap_type), FALSE)
+				var/magnum_blow = magnum_layer.resolve(allocate(/obj/projectile/bullet/ms13/m44), FALSE)
+				if(!isnull(ap_blow) && !isnull(magnum_blow) && ap_blow > magnum_blow)
+					Fail("[ap_type] landed a [ap_blow] blow on [material] tier [tier], more than a .44's [magnum_blow].")
+				qdel(ap_layer)
+				qdel(magnum_layer)
+
+	var/obj/projectile/short_rifle = allocate(/obj/projectile/bullet/ms13/a762)
+	var/obj/projectile/long_rifle = allocate(/obj/projectile/bullet/ms13/a308)
+	if(short_rifle.get_velocity() >= long_rifle.get_velocity())
+		Fail("A 7.62 flies as fast as a .308.")
+	var/obj/projectile/grenade = allocate(/obj/projectile/bullet/ms13/a40mm)
+	var/obj/projectile/pistol = allocate(/obj/projectile/bullet/ms13/c9mm)
+	if(grenade.get_velocity() >= pistol.get_velocity())
+		Fail("A 40mm grenade flies as fast as a pistol round.")
 #endif

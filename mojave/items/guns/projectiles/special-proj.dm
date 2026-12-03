@@ -9,6 +9,8 @@
 	shrapnel_type = null
 	sharpness = NONE
 	bullet_width = WIDTH_AUTOCANNON
+	// Lobbed from a low-pressure launcher: slower than any pistol round.
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_SNAIL
 
 /obj/projectile/bullet/ms13/a40mm/scrap
 	name ="40mm scrap round"

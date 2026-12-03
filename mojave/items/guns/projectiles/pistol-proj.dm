@@ -1,6 +1,8 @@
 // Every round is set to its class's reference round (docs/BALLISTICS_SPEC.md, Phase 1 record): energy (damage), speed,
 // weight (bullet_mass), width and hardness (BULLET_HARDNESS). The standard load is soft-pointed, fmj a little harder,
 // ap hard, junk slower and hv faster; energy goes with speed squared, so junk carries less and hv more.
+// Pistol ap is the spec's high-speed pistol: a light, fast steel core, narrower than the case. It gets through
+// soft and hard armor better than a .44 for less energy, so less of a blow when it's stopped.
 
 //.45
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/c45)
@@ -27,6 +29,10 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/c45/ap)
 	default_armor = BULLET_HARDNESS(1.4, BULLET_TIP_SHARP)
 /obj/projectile/bullet/ms13/c45/ap
 	bulletTipType = BULLET_SHARP
+	damage = 30
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE_VFAST
+	bullet_mass = 0.3
+	bullet_width = WIDTH_20CAL
 
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/c45/hv)
 	default_armor = BULLET_HARDNESS(0.95, BULLET_TIP_ROUNDED)
@@ -85,6 +91,10 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/c9mm/fmj)
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/c9mm/ap)
 	default_armor = BULLET_HARDNESS(1.4, BULLET_TIP_SHARP)
 /obj/projectile/bullet/ms13/c9mm/ap
+	damage = 30
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE_VFAST
+	bullet_mass = 0.25
+	bullet_width = WIDTH_20CAL
 
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/c9mm/hv)
 	default_armor = BULLET_HARDNESS(1.05, BULLET_TIP_SHARP)
@@ -113,6 +123,10 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/c10mm/ap)
 	default_armor = BULLET_HARDNESS(1.4, BULLET_TIP_SHARP)
 /obj/projectile/bullet/ms13/c10mm/ap
 	subtractible_armour_penetration = 30
+	damage = 30
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE_VFAST
+	bullet_mass = 0.28
+	bullet_width = WIDTH_20CAL
 
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/c10mm/fmj)
 	default_armor = BULLET_HARDNESS(1.05, BULLET_TIP_SHARP)

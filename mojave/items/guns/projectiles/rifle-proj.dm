@@ -8,6 +8,8 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/a762)
 	name = "7.62 bullet"
 	icon_state = "bigroilfe_bullet"
 	damage = 70
+	// A shorter case than the .308's: slower.
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_SMG
 	bullet_mass = 1.6
 	bullet_width = WIDTH_30CAL
 
@@ -15,6 +17,8 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/a762/junk)
 	default_armor = BULLET_HARDNESS(0.85, BULLET_TIP_SHARP)
 
 /obj/projectile/bullet/ms13/a762/junk
+	damage = 54
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_MAGNUM
 
 TYPEINFO_DEF(/obj/projectile/bullet/ms13/a762/ap)
 	default_armor = BULLET_HARDNESS(1.7, BULLET_TIP_SHARP)
@@ -30,7 +34,8 @@ TYPEINFO_DEF(/obj/projectile/bullet/ms13/a762/hv)
 	default_armor = BULLET_HARDNESS(1.15, BULLET_TIP_SHARP)
 
 /obj/projectile/bullet/ms13/a762/hv
-	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE_VFAST
+	damage = 95
+	speed = BULLET_SPEED_BASELINE + BULLET_SPEED_RIFLE
 
 #warn standard: ap is more armored, junk is slower, hv is faster fmj, standard is softpoint, fmj is fmj
 
