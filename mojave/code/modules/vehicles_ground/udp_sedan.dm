@@ -218,9 +218,9 @@
 		add_car_part(tile, /obj/structure/ms13_vehicle_part/running_gear/wheel/udp_car, -90)
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/udp_car)
-	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 25, LASER = 25, ENERGY = 15, BOMB = 10, BIO = 100, FIRE = 40, ACID = 25)
+	default_armor = list(BLUNT = 30, PUNCTURE = ARMOR_VEHICLE_CIVILIAN_CAR, SLASH = 25, LASER = 25, ENERGY = 15, BOMB = 10, BIO = 100, FIRE = 40, ACID = 25)
 
-/// A car's bodywork: thin pressed steel you can see over, which stops little more than a pistol round.
+/// A car's bodywork: thin pressed steel you can see over, which stops next to nothing.
 /obj/structure/window/ms13_vehicle_wall/udp_car
 	name = "car body"
 	desc = "Thin pressed steel under dull red paint."
@@ -240,7 +240,7 @@ TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/udp_car)
 	exterior = FALSE
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/door/udp_car)
-	default_armor = list(BLUNT = 30, PUNCTURE = 20, SLASH = 25, LASER = 25, ENERGY = 15, BOMB = 10, BIO = 100, FIRE = 40, ACID = 25)
+	default_armor = list(BLUNT = 30, PUNCTURE = ARMOR_VEHICLE_CIVILIAN_CAR, SLASH = 25, LASER = 25, ENERGY = 15, BOMB = 10, BIO = 100, FIRE = 40, ACID = 25)
 
 /// A car door with its window wound up: shut, it's still seen through and lets the light in.
 /obj/structure/window/ms13_vehicle_wall/solid/door/udp_car

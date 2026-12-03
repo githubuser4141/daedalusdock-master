@@ -1,5 +1,5 @@
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall)
-	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_HANDGUNS - 20, SLASH = 50, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 100, FIRE = 60, ACID = 40)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_VEHICLE_LIGHT_MILITARY, SLASH = 50, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 100, FIRE = 60, ACID = 40)
 	default_subarmor = list(CUTTING = 5)
 
 /**
@@ -537,7 +537,7 @@ TYPEINFO_DEF(/obj/item/ms13_vehicle_armor/ceramic)
 // counterparts under the same names.
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/civ96) // mt lb armor
-	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_RIFLES - 20, SLASH = 75, LASER = 50, ENERGY = 40, BOMB = 30, BIO = 100, FIRE = 60, ACID = 50)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_VEHICLE_MID_MILITARY, SLASH = 75, LASER = 50, ENERGY = 40, BOMB = 30, BIO = 100, FIRE = 60, ACID = 50)
 
 /// A vision block or firing port: you only see out with your face to it, and it lets almost no light in.
 /obj/structure/window/ms13_vehicle_wall/civ96
@@ -554,7 +554,7 @@ TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/civ96) // mt lb armor
 	full_hull_art = TRUE
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/civ96) // mt lb armor
-	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_RIFLES - 10, SLASH = 75, LASER = 70, ENERGY = 50, BOMB = 40, BIO = 100, FIRE = 60, ACID = 60)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_VEHICLE_MID_MILITARY, SLASH = 75, LASER = 70, ENERGY = 50, BOMB = 40, BIO = 100, FIRE = 60, ACID = 60)
 
 /// Light armor: stops rifle rounds, not heavy machine guns.
 /obj/structure/window/ms13_vehicle_wall/solid/civ96
@@ -568,16 +568,16 @@ TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/civ96) // mt lb armor
 	full_hull_art = TRUE
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/civ96/tank)
-	default_armor = list(BLUNT = 95, PUNCTURE = 900, SLASH = 100, LASER = 90, ENERGY = 70, BOMB = 70, BIO = 100, FIRE = 80, ACID = 80)
+	default_armor = list(BLUNT = 95, PUNCTURE = ARMOR_VEHICLE_HEAVY_MILITARY, SLASH = 100, LASER = 90, ENERGY = 70, BOMB = 70, BIO = 100, FIRE = 80, ACID = 80)
 
-/// Tank armor: PUNCTURE 900 stops every round in the game, up to a gauss slug, but hits still wear it down.
+/// Tank armor stops every gun round, up to a gauss slug, but hits still wear it down.
 /obj/structure/window/ms13_vehicle_wall/solid/civ96/tank
 	name = "tank armor"
 	max_integrity = 3000
 	bullet_damage_ratio = 0.05
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/door/civ96) // mt lb armor
-	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_RIFLES - 10, SLASH = 75, LASER = 70, ENERGY = 50, BOMB = 40, BIO = 100, FIRE = 60, ACID = 60)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_VEHICLE_MID_MILITARY, SLASH = 75, LASER = 70, ENERGY = 50, BOMB = 40, BIO = 100, FIRE = 60, ACID = 60)
 
 /// A hull hatch. Keeps its art while open, drawn faint so it's still there to click shut.
 /obj/structure/window/ms13_vehicle_wall/solid/door/civ96
@@ -604,7 +604,7 @@ TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/door/civ96) // mt lb 
 	update_appearance()
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/solid/door/civ96/tank)
-	default_armor = list(BLUNT = 95, PUNCTURE = 900, SLASH = 100, LASER = 90, ENERGY = 70, BOMB = 70, BIO = 100, FIRE = 80, ACID = 80)
+	default_armor = list(BLUNT = 95, PUNCTURE = ARMOR_VEHICLE_HEAVY_MILITARY, SLASH = 100, LASER = 90, ENERGY = 70, BOMB = 70, BIO = 100, FIRE = 80, ACID = 80)
 
 /obj/structure/window/ms13_vehicle_wall/solid/door/civ96/tank
 	max_integrity = 2000

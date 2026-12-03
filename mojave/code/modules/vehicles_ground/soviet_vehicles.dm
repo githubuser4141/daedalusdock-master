@@ -681,7 +681,7 @@
 #undef EDGE_RIGHT
 
 TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/civ96/tank)
-	default_armor = list(BLUNT = 95, PUNCTURE = 900, SLASH = 100, LASER = 50, ENERGY = 40, BOMB = 50, BIO = 100, FIRE = 60, ACID = 50)
+	default_armor = list(BLUNT = 95, PUNCTURE = ARMOR_VEHICLE_HEAVY_MILITARY, SLASH = 100, LASER = 50, ENERGY = 40, BOMB = 50, BIO = 100, FIRE = 60, ACID = 50)
 
 /// A tank's vision block is as bulletproof as the armor around it.
 /obj/structure/window/ms13_vehicle_wall/civ96/tank

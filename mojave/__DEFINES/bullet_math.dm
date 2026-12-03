@@ -310,6 +310,18 @@ GLOBAL_LIST_INIT(bulletStandardFragmentAngles, list(
 #define ARMOR_HEAVY_RIFLES 140
 /// .50 BMG, any load.
 #define ARMOR_ANTI_MATERIEL 250
+// Vehicle hulls, by what still gets through with MS13_BULLET_OVERPEN_MIN_REMAINING left. The
+// ms13_vehicle_hull_tiers test checks each against the rounds that bound it.
+/// Pressed steel: even a .22 gets through.
+#define ARMOR_VEHICLE_CIVILIAN_CAR 5
+/// Stops a .22; pistol rounds get through.
+#define ARMOR_VEHICLE_CIVILIAN_TRUCK 10
+/// Stops pistols, .357 and .44; .44 FMJ, 12.7mm and rifles get through.
+#define ARMOR_VEHICLE_LIGHT_MILITARY 36
+/// Stops rifles; AP and high velocity rifle rounds and the .50 get through.
+#define ARMOR_VEHICLE_MID_MILITARY 82
+/// Stops every gun round, gauss included; only tank guns get through.
+#define ARMOR_VEHICLE_HEAVY_MILITARY 900
 // End Armor Ratings
 
 // Begin Bullet Damages

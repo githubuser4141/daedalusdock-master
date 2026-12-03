@@ -47,11 +47,11 @@
 	back.forward_offset = -1
 	vehicle.frames += back
 
-	spawn_wall(dir, "c_windshield", /obj/structure/window/ms13_vehicle_wall/shuttered) // front
-	spawn_wall(turn(dir, 90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered) // left
-	spawn_wall(turn(dir, -90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered) // right
-	back.spawn_wall(turn(dir, 90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered) // left
-	back.spawn_wall(turn(dir, -90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered) // right
+	spawn_wall(dir, "c_windshield", /obj/structure/window/ms13_vehicle_wall/shuttered/utility) // front
+	spawn_wall(turn(dir, 90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered/utility) // left
+	spawn_wall(turn(dir, -90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered/utility) // right
+	back.spawn_wall(turn(dir, 90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered/utility) // left
+	back.spawn_wall(turn(dir, -90), "c_window", /obj/structure/window/ms13_vehicle_wall/shuttered/utility) // right
 	// back.spawn_wall(turn(dir, 180), ...) intentionally skipped - that's the entrance
 
 	var/obj/structure/chair/ms13_vehicle_seat/driver_seat = new(front_turf)
@@ -73,3 +73,35 @@
 	spawn_part(/obj/structure/ms13_vehicle_part/running_gear/wheel, 270)
 	back.spawn_part(/obj/structure/ms13_vehicle_part/running_gear/wheel, 90)
 	back.spawn_part(/obj/structure/ms13_vehicle_part/running_gear/wheel, 270)
+
+TYPEINFO_DEF(/obj/structure/window/ms13_vehicle_wall/shuttered/utility)
+	default_armor = list(BLUNT = 50, PUNCTURE = ARMOR_VEHICLE_CIVILIAN_TRUCK, SLASH = 50, LASER = 30, ENERGY = 20, BOMB = 20, BIO = 100, FIRE = 60, ACID = 40)
+
+/// A utility vehicle's doors and windows: tougher than a car's, still no armor.
+/obj/structure/window/ms13_vehicle_wall/shuttered/utility
+
+#ifdef UNIT_TESTS
+/// Each vehicle class stops the rounds it should and lets through the next ones up.
+/datum/unit_test/ms13_vehicle_hull_tiers
+	name = "VEHICLES: Hulls Stop What Their Class Should"
+
+/datum/unit_test/ms13_vehicle_hull_tiers/Run()
+	var/list/tiers = list(
+		/obj/structure/window/ms13_vehicle_wall/udp_car = list(null, /obj/projectile/bullet/ms13/c22/junk),
+		/obj/structure/window/ms13_vehicle_wall/shuttered/utility = list(/obj/projectile/bullet/ms13/c22/fmj, /obj/projectile/bullet/ms13/c9mm/junk),
+		/obj/structure/window/ms13_vehicle_wall/solid = list(/obj/projectile/bullet/ms13/c10mm/hv, /obj/projectile/bullet/ms13/a556),
+		/obj/structure/window/ms13_vehicle_wall/solid/m113 = list(/obj/projectile/bullet/ms13/c4570/hv, /obj/projectile/bullet/ms13/a308/ap),
+		/obj/structure/window/ms13_vehicle_wall/solid/civ96 = list(/obj/projectile/bullet/ms13/a762/fmj, /obj/projectile/bullet/ms13/a50MG),
+		/obj/structure/window/ms13_vehicle_wall/solid/civ96/tank = list(/obj/projectile/bullet/ms13/gauss, /obj/projectile/bullet/cannonball/ms13_vehicle/medium/sabot),
+	)
+	for(var/hull_type in tiers)
+		var/obj/structure/window/ms13_vehicle_wall/hull = allocate(hull_type)
+		var/list/bounds = tiers[hull_type]
+		if(bounds[1])
+			var/obj/projectile/stopped = allocate(bounds[1])
+			if(stopped.damage * (1 - hull.get_bullet_transfer_fraction(stopped)) >= MS13_BULLET_OVERPEN_MIN_REMAINING)
+				Fail("[stopped] got through [hull_type].")
+		var/obj/projectile/through = allocate(bounds[2])
+		if(through.damage * (1 - hull.get_bullet_transfer_fraction(through)) < MS13_BULLET_OVERPEN_MIN_REMAINING)
+			Fail("[through] could not get through [hull_type].")
+#endif
